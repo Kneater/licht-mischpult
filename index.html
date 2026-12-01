@@ -192,7 +192,15 @@ const regelbar = (g) => g.art === "bestand" || g.art === "neu";
 /* Leuchten, die selbst nicht smart sind, gibt es mit verschiedenen Lampen: Kennzahlen der gewählten Lampe. */
 const lampe = (g) => (g.optionen ? g.optionen[Z.opt[g.id] || 0] : g);
 
-function fehler(text) { const l = $("#lade"); l.hidden = false; l.textContent = text; }
+let ladeFehler = false;               // eine Fehlermeldung steht im Bild und darf nicht vom Ladestand überschrieben werden
+function fehler(text) { ladeFehler = true; const l = $("#lade"); l.hidden = false; l.textContent = text; }
+/* Ein Teilbild kam auch nach mehreren Versuchen nicht an: Meldung zeigen, ein Tipp darauf lädt die Ansicht neu. */
+function ladeFehlerZeigen() {
+  const l = $("#lade"), lokal = ["localhost", "127.0.0.1"].includes(location.hostname);
+  fehler("Ein Teilbild ließ sich nicht laden. Hier tippen, um es noch einmal zu versuchen." + (lokal ? " Fehlt es dauerhaft: Blender/licht_rendern.py ausführen." : ""));
+  l.style.cursor = "pointer";
+  l.onclick = () => bilderLaden();
+}
 
 /* ---------- Lichtfarbe: Farbort eines Temperaturstrahlers, gleiche Helligkeit (Y = 1), lineares sRGB ---------- */
 function planck(T) {
@@ -308,7 +316,18 @@ function glAufbau() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 }
 const nah = (ziel) => { for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(ziel, p, gl.NEAREST); for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(ziel, p, gl.CLAMP_TO_EDGE); };
-const bildLaden = (url) => new Promise((ok, nein) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => nein(new Error(url)); im.src = url; });
+/* Bild laden mit bis zu vier Versuchen: Übers Netz antwortet der Server gelegentlich mit einem vorübergehenden Fehler. */
+function bildLaden(url, versuch = 0) {
+  return new Promise((ok, nein) => {
+    const im = new Image();
+    im.onload = () => ok(im);
+    im.onerror = () => {
+      if (versuch >= 3) nein(new Error(url));
+      else setTimeout(() => bildLaden(url, versuch + 1).then(ok, nein), 400 * 2 ** versuch);
+    };
+    im.src = versuch ? url + (url.includes("?") ? "&" : "?") + "nochmal=" + versuch : url;
+  });
+}
 
 async function lutLaden() {
   const im = await bildLaden("daten/" + M.lut.datei + "?m=" + M.marke);
@@ -327,9 +346,12 @@ function gebraucht() {                                    // Gruppen, die bei di
 }
 function ladeStand() {
   const laedt = ebenen.filter((x) => x === "laedt").length, da = ebenen.filter((x) => x === "da").length, klein = $("#ladeklein");
-  if (!bereit) { $("#lade").textContent = `Lade Teilbilder … ${da} von ${da + laedt}`; klein.hidden = true; return; }
-  klein.hidden = laedt === 0;
-  klein.textContent = laedt === 1 ? "lädt 1 Teilbild …" : `lädt ${laedt} Teilbilder …`;
+  const fehlt = ebenen.filter((x) => x === "fehlt").length;
+  if (!bereit) { if (!ladeFehler) $("#lade").textContent = `Lade Teilbilder … ${da} von ${da + laedt}`; klein.hidden = true; return; }
+  klein.hidden = laedt === 0 && fehlt === 0;
+  klein.textContent = fehlt ? (fehlt === 1 ? "1 Teilbild fehlt" : `${fehlt} Teilbilder fehlen`) + " – hier tippen für einen neuen Versuch" : laedt === 1 ? "lädt 1 Teilbild …" : `lädt ${laedt} Teilbilder …`;
+  klein.style.cursor = fehlt ? "pointer" : "";
+  klein.onclick = fehlt ? () => { ebenen = ebenen.map((x) => (x === "fehlt" ? "leer" : x)); ladeStand(); zeichnen(); } : null;
 }
 function ebeneHolen(i) {
   if (ebenen[i] !== "leer") return null;
@@ -347,7 +369,7 @@ function ebeneHolen(i) {
   }, () => {
     if (nr !== ebenenNr) return;
     ebenen[i] = "fehlt";
-    fehler("Für diese Variante und Ansicht fehlen Teilbilder. Bitte Blender/licht_rendern.py ausführen.");
+    if (bereit) ladeStand(); else ladeFehlerZeigen();   // nach dem Start nur ein Hinweis in der Bildecke
   });
 }
 function nachladen() { return Promise.all(gebraucht().map(ebeneHolen).filter(Boolean)); }
@@ -355,9 +377,9 @@ function nachladen() { return Promise.all(gebraucht().map(ebeneHolen).filter(Boo
 async function bilderLaden() {
   const nr = ++ladeNr, v = variante(), W = v.bild.breite, H = v.bild.hoehe;
   ebenenNr = nr; ebenenBasis = `daten/${v.id}/${Z.a}/`; ebenen = v.gruppen.map(() => "leer");
-  bereit = false;
+  bereit = false; ladeFehler = false;
   const lade = $("#lade");
-  lade.hidden = false; lade.textContent = "Lade Teilbilder …";
+  lade.hidden = false; lade.textContent = "Lade Teilbilder …"; lade.style.cursor = ""; lade.onclick = null;
   $("#ladeklein").hidden = true;
   const c = $("#bild");
   if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
@@ -370,7 +392,7 @@ async function bilderLaden() {
   try {
     [maske] = await Promise.all([bildLaden(ebenenBasis + "maske.png?m=" + M.marke), nachladen()]);
   } catch (e) {
-    if (nr === ladeNr) fehler("Für diese Variante und Ansicht fehlen Teilbilder. Bitte Blender/licht_rendern.py ausführen.");
+    if (nr === ladeNr) ladeFehlerZeigen();
     return;
   }
   if (nr !== ladeNr || ebenen.includes("fehlt")) return;  // überholt, oder die Fehlermeldung steht schon im Bild
