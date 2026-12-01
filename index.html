@@ -51,6 +51,8 @@ canvas { display: block; width: auto; height: auto; max-width: 100%; max-height:
 }
 .lade { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; background: rgba(0, 0, 0, .6); }
 .lade[hidden] { display: none; }
+.ladeklein { position: absolute; left: 10px; top: 10px; z-index: 2; background: rgba(0, 0, 0, .65); border-radius: 6px; padding: 3px 8px; font-size: 12px; color: var(--text2); }
+.ladeklein[hidden] { display: none; }
 .unterbild { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 8px; color: var(--text3); font-size: 12px; }
 aside section, .unten section { background: var(--karte); border: 1px solid var(--rand); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
 .unten section { margin-bottom: 0; }
@@ -117,6 +119,7 @@ a { color: #86b6ef; }
       <div class="bild">
         <canvas id="bild" width="1280" height="960"></canvas>
         <div class="lade" id="lade">Lade …</div>
+        <div class="ladeklein" id="ladeklein" hidden></div>
       </div>
       <div class="unterbild">
         <button id="vergleich" type="button">Zum Vergleich: nur Bestand (gedrückt halten)</button>
@@ -316,39 +319,70 @@ async function lutLaden() {
   gl.uniform1i(U.uLutN, M.lut.n); gl.uniform1f(U.uLutLo, M.lut.lo); gl.uniform1f(U.uLutHi, M.lut.hi);
 }
 
+/* Teilbilder werden erst geladen, wenn ihre Gruppe Licht beiträgt. Übers Netz spart das den größten Teil der Daten:
+   Eine Ansicht des Katalogs hat 25 Teilbilder (rund 46 MB), gebraucht werden meist nur wenige. Leere Ebenen sind schwarz. */
+let ebenen = [], ebenenBasis = "", ebenenNr = 0;          // je Teilbild: "leer" | "laedt" | "da" | "fehlt"
+function gebraucht() {                                    // Gruppen, die bei dieser Reglerstellung etwas beitragen
+  return faktoren().map((f, i) => (f.rgb[0] + f.rgb[1] + f.rgb[2] > 0 ? i : -1)).filter((i) => i >= 0);
+}
+function ladeStand() {
+  const laedt = ebenen.filter((x) => x === "laedt").length, da = ebenen.filter((x) => x === "da").length, klein = $("#ladeklein");
+  if (!bereit) { $("#lade").textContent = `Lade Teilbilder … ${da} von ${da + laedt}`; klein.hidden = true; return; }
+  klein.hidden = laedt === 0;
+  klein.textContent = laedt === 1 ? "lädt 1 Teilbild …" : `lädt ${laedt} Teilbilder …`;
+}
+function ebeneHolen(i) {
+  if (ebenen[i] !== "leer") return null;
+  const nr = ebenenNr, v = variante(), W = v.bild.breite, H = v.bild.hoehe;
+  ebenen[i] = "laedt";
+  ladeStand();
+  return bildLaden(ebenenBasis + v.gruppen[i].id + ".png?m=" + M.marke).then((im) => {
+    if (nr !== ebenenNr) return;                           // inzwischen wurde eine andere Variante oder Ansicht gewählt
+    if (im.width !== W || im.height !== 2 * H) { ebenen[i] = "fehlt"; fehler("Die Teilbilder passen nicht zur Bildgröße im Manifest. Bitte diese Variante neu rechnen."); return; }
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, texTeile);
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, W, 2 * H, 1, gl.RGB, gl.UNSIGNED_BYTE, im);
+    ebenen[i] = "da";
+    ladeStand();
+    zeichnen();
+  }, () => {
+    if (nr !== ebenenNr) return;
+    ebenen[i] = "fehlt";
+    fehler("Für diese Variante und Ansicht fehlen Teilbilder. Bitte Blender/licht_rendern.py ausführen.");
+  });
+}
+function nachladen() { return Promise.all(gebraucht().map(ebeneHolen).filter(Boolean)); }
+
 async function bilderLaden() {
-  const nr = ++ladeNr, v = variante(), basis = `daten/${v.id}/${Z.a}/`, namen = v.gruppen.map((g) => g.id);
-  const W = v.bild.breite, H = v.bild.hoehe;
+  const nr = ++ladeNr, v = variante(), W = v.bild.breite, H = v.bild.hoehe;
+  ebenenNr = nr; ebenenBasis = `daten/${v.id}/${Z.a}/`; ebenen = v.gruppen.map(() => "leer");
   bereit = false;
   const lade = $("#lade");
-  lade.hidden = false;
-  let fertig = 0;
-  const mitZaehler = (name) => bildLaden(basis + name + ".png?m=" + M.marke).then((im) => { if (nr === ladeNr) lade.textContent = `Lade Teilbilder … ${++fertig} von ${namen.length + 1}`; return im; });
-  let bilder, maske;
-  try {
-    [bilder, maske] = await Promise.all([Promise.all(namen.map(mitZaehler)), mitZaehler("maske")]);
-  } catch (e) {
-    if (nr === ladeNr) fehler("Für diese Variante und Ansicht fehlen Teilbilder. Bitte Blender/licht_rendern.py ausführen.");
-    return;
-  }
-  if (nr !== ladeNr) return;                           // inzwischen wurde etwas anderes gewählt
-  if (bilder.some((b) => b.width !== W || b.height !== 2 * H)) { fehler("Die Teilbilder passen nicht zur Bildgröße im Manifest. Bitte diese Variante neu rechnen."); return; }
+  lade.hidden = false; lade.textContent = "Lade Teilbilder …";
+  $("#ladeklein").hidden = true;
   const c = $("#bild");
   if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   if (texTeile) gl.deleteTexture(texTeile);
   texTeile = gl.createTexture();
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, texTeile);
-  gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.RGB8, W, 2 * H, namen.length);
-  bilder.forEach((im, i) => gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, W, 2 * H, 1, gl.RGB, gl.UNSIGNED_BYTE, im));
+  gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.RGB8, W, 2 * H, v.gruppen.length);
   nah(gl.TEXTURE_2D_ARRAY);
+  let maske;
+  try {
+    [maske] = await Promise.all([bildLaden(ebenenBasis + "maske.png?m=" + M.marke), nachladen()]);
+  } catch (e) {
+    if (nr === ladeNr) fehler("Für diese Variante und Ansicht fehlen Teilbilder. Bitte Blender/licht_rendern.py ausführen.");
+    return;
+  }
+  if (nr !== ladeNr || ebenen.includes("fehlt")) return;  // überholt, oder die Fehlermeldung steht schon im Bild
   if (texMaske) gl.deleteTexture(texMaske);
   texMaske = gl.createTexture();
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texMaske);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, maske);
   nah(gl.TEXTURE_2D);
-  gl.uniform1i(U.uH, H); gl.uniform1i(U.uN, namen.length); gl.uniform1i(U.uHimmel, v.gruppen.findIndex((g) => g.art === "himmel"));
+  gl.uniform1i(U.uH, H); gl.uniform1i(U.uN, v.gruppen.length); gl.uniform1i(U.uHimmel, v.gruppen.findIndex((g) => g.art === "himmel"));
   bereit = true;
   lade.hidden = true;
+  ladeStand();
   zeichnen();
 }
 
@@ -441,6 +475,7 @@ function zeichnen() {
   requestAnimationFrame(() => {
     offen = false;
     if (!bereit) return;
+    nachladen();                                         // neu eingeschaltete Gruppen: Teilbild holen, das Bild ergänzt sich dann
     const c = $("#bild");
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, c.width, c.height);
