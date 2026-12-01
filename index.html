@@ -12,182 +12,418 @@
   Die Daten erzeugt Blender/licht_rendern.py. Die Seite braucht einen lokalen Webserver, z. B. über
   "Licht/Mischpult starten.command" – direkt als Datei geöffnet darf der Browser die Bilder nicht auslesen.
   Die Oberfläche ist bewusst immer dunkel: Helligkeit lässt sich nur vor ruhigem, dunklem Umfeld beurteilen.
+  Aufbau: links Variante, Lageplan mit den Kamerastandorten und Kamera; in der Mitte Bild und Kennzahlen;
+  rechts Stimmungen und Leuchten; oben der Regler für die Tageszeit. Schmal steht alles untereinander.
 -->
 <style>
 :root {
   color-scheme: dark;
-  --flaeche: #1a1a19; --karte: #232322; --rand: #383835;
-  --text: #f0efec; --text2: #c3c2b7; --text3: #8f8e86;
-  --akzent: #3987e5; --akzent-dunkel: #184f95; --spur: #0d366b;
+  --grund: #0b0a09;
+  --karte2: rgba(255, 246, 235, .06);
+  --rand: rgba(255, 240, 222, .09); --rand2: rgba(255, 240, 222, .18);
+  --text: #f5f0e9; --text2: #bdb5aa; --text3: #8d857a;
+  --akzent: #ff7d1f; --akzent-hell: #ffb77d; --akzent-flaeche: rgba(255, 125, 31, .15);
+  --spur: rgba(255, 240, 222, .14); --licht: #f3cd98;
+  --links: clamp(290px, 25vw, 380px); --rechts: clamp(312px, 27vw, 396px);
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--flaeche); color: var(--text); font: 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
-.seite { max-width: 1680px; margin: 0 auto; padding: 14px 16px 28px; }
-header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-h1 { font-size: 18px; margin: 0; font-weight: 600; }
-.stand { color: var(--text3); font-size: 12px; }
-.leiste { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 12px; }
-.wahl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.wahl > span { color: var(--text2); font-size: 12px; }
-.knoepfe { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-button { font: inherit; color: var(--text); background: var(--karte); border: 1px solid var(--rand); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
-button:hover { border-color: var(--text3); }
-button[aria-pressed="true"] { background: var(--akzent-dunkel); border-color: var(--akzent); }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
-.haupt { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 16px; align-items: start; }
-/* Das Bild bleibt beim Blättern durch die Regler stehen; seine Höhe richtet sich nach dem Fenster. */
-.links { position: sticky; top: 10px; }
-.bild { position: relative; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; }
-canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: max(240px, calc(100vh - 370px)); border-radius: 8px; background: #000; }
-.unten { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; align-items: start; }
-@media (max-width: 980px) {
-  /* Schmales Fenster: alles untereinander; das Bild bleibt oben stehen, während man durch die Regler blättert. */
-  .haupt { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .links { display: contents; }
-  .bild { position: sticky; top: 0; z-index: 5; background: var(--flaeche); border-radius: 0; padding: 6px 0; }
-  canvas { max-height: max(200px, 42vh); }
-  .unten { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
-  .unterbild { margin-top: 0; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+/* Das warme Leuchten liegt nur in den Ecken der Seite: Rund um das Bild bleibt es neutral dunkel, sonst verfälscht
+   die Umgebung den Eindruck von Helligkeit und Lichtfarbe. */
+body {
+  background: radial-gradient(1100px 620px at 104% -12%, rgba(255, 125, 31, .13), transparent 62%),
+              radial-gradient(900px 560px at -8% 112%, rgba(255, 125, 31, .08), transparent 60%), var(--grund);
+  background-attachment: fixed; color: var(--text);
+  font: 13.5px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-.lade { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; background: rgba(0, 0, 0, .6); }
-.lade[hidden] { display: none; }
-.ladeklein { position: absolute; left: 10px; top: 10px; z-index: 2; background: rgba(0, 0, 0, .65); border-radius: 6px; padding: 3px 8px; font-size: 12px; color: var(--text2); }
-.ladeklein[hidden] { display: none; }
-.unterbild { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 8px; color: var(--text3); font-size: 12px; }
-aside section, .unten section { background: var(--karte); border: 1px solid var(--rand); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
-.unten section { margin-bottom: 0; }
-.gruppe.aus .zeile:not(.immer) { display: none; }   /* Regler erst zeigen, wenn die Gruppe eingeschaltet ist */
-.zeile.immer { grid-template-columns: 70px minmax(0, 1fr); margin-bottom: 2px; }
-select { font: inherit; font-size: 12px; color: var(--text); background: var(--flaeche); border: 1px solid var(--rand); border-radius: 6px; padding: 3px 6px; width: 100%; }
-.rubrik { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 4px; padding-top: 10px; border-top: 2px solid var(--rand); font-size: 13px; font-weight: 600; }
-.rubrik:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.rubrik span { color: var(--text3); font-weight: 400; font-size: 12px; }
-.rubrik + .gruppe { border-top: 0; padding-top: 4px; }
-input[type=text] { font: inherit; color: var(--text); background: var(--flaeche); border: 1px solid var(--rand); border-radius: 6px; padding: 5px 8px; min-width: 0; width: 100%; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--akzent-hell); text-underline-offset: 2px; }
+button { font: inherit; color: var(--text); background: var(--karte2); border: 1px solid var(--rand2); border-radius: 999px; padding: 5px 12px; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+button:hover { border-color: rgba(255, 240, 222, .36); background: rgba(255, 246, 235, .1); }
+button[aria-pressed="true"] { background: var(--akzent-flaeche); border-color: var(--akzent); color: #ffe3c9; }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+svg.z, .zeitmarke svg, .kuerzel svg, .planwahl svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Aufbau: links Variante, Lageplan, Kamera · Mitte Bild und Kennzahlen · rechts Stimmungen und Leuchten ---------- */
+.app {
+  display: grid; grid-template-columns: var(--links) minmax(0, 1fr) var(--rechts); grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "firma zeit stand" "schiene buehne pult"; gap: 12px 16px;
+  height: 100vh; height: 100dvh; max-width: 1920px; margin: 0 auto; padding: 12px 16px 16px;
+}
+.firma { grid-area: firma; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.zeit { grid-area: zeit; }
+.stand { grid-area: stand; align-self: center; text-align: right; color: var(--text3); font-size: 11.5px; }
+.schiene { grid-area: schiene; }
+.buehne { grid-area: buehne; }
+.pult { grid-area: pult; }
+.schiene, .pult { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 240, 222, .2) transparent;
+  /* unten weich ausblenden: zeigt, dass es in der Spalte weitergeht */
+  padding-bottom: 20px; -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
+.buehne { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 240, 222, .2) transparent; }
+.karte, .kachel { background: linear-gradient(180deg, rgba(255, 246, 235, .05), rgba(255, 246, 235, .022)); border: 1px solid var(--rand); border-radius: 16px; }
+.karte { padding: 12px 14px 13px; flex: none; }
+.schiene .karte { padding-left: 12px; padding-right: 12px; }
+.karte h2 { font-size: 12px; font-weight: 600; color: var(--text2); letter-spacing: .01em; margin-bottom: 9px; }
+.karte h2.zweite { margin-top: 15px; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+.legende, .hinweis { color: var(--text3); font-size: 11.5px; }
+.legende { margin-top: 8px; }
+.hinweis { padding: 0 4px; flex: none; }
+
+/* ---------- Kopf ---------- */
+.logo { width: 30px; height: 30px; border-radius: 10px; flex: none; background: radial-gradient(circle at 50% 44%, #ffe0b8 0 13%, #ff8a2e 31%, #7a3206 63%, #1c120b 82%); box-shadow: 0 0 18px rgba(255, 125, 31, .32), inset 0 0 0 1px rgba(255, 240, 222, .14); }
+.firma h1 { font-size: 15px; font-weight: 600; letter-spacing: .01em; line-height: 1.25; }
+.firma p { font-size: 11.5px; color: var(--text3); }
+
+/* ---------- Tageszeit: Regler mit Zeichen an den Stufen ---------- */
+/* Die Bahn steht fest in der Mitte über dem Bild. Der Text hängt links daran und darf in den freien Platz neben
+   dem Titel ragen (--zeit-luft). Er liegt außerhalb des Flusses: Wird er länger oder kürzer, verschiebt sich nichts. */
+.zeit { --bahn-breite: min(400px, 48%); --zeit-luft: max(0px, var(--links) - 174px); position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.zeittext { position: absolute; right: calc(50% + var(--bahn-breite) / 2 + 16px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; text-align: right;
+  max-width: calc((100% - var(--bahn-breite)) / 2 - 16px + var(--zeit-luft)); }
+.zeittext span { font-size: 11.5px; color: var(--text3); }
+.zeittext output { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zeitbahn { position: relative; flex: none; width: var(--bahn-breite); padding-top: 25px; }
+.zeitmarken { position: absolute; left: 0; right: 0; top: 0; height: 25px; }
+.zeitmarke { position: absolute; left: calc(8px + (100% - 16px) * var(--s)); top: 0; transform: translateX(-50%); width: 32px; height: 25px; padding: 2px 0; border: 0; background: none; color: var(--text3); border-radius: 8px; }
+.zeitmarke:hover { background: var(--karte2); color: var(--text); }
+.zeitmarke.an { color: var(--akzent-hell); }
+.zeitmarke svg { width: 20px; height: 20px; display: block; margin: 0 auto; }
+
+/* ---------- Regler ---------- */
+input[type=range] {
+  --bahn: linear-gradient(90deg, var(--akzent) var(--p, 0%), var(--spur) var(--p, 0%)); --bahn-moz: var(--spur); --fortschritt: var(--akzent);
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 18px; margin: 0; background: transparent; cursor: pointer;
+}
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--bahn); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 0; border-radius: 50%; background: #fff6ea; box-shadow: 0 0 0 3px rgba(255, 125, 31, .3), 0 1px 3px rgba(0, 0, 0, .5); }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--bahn-moz); }
+input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--fortschritt); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff6ea; box-shadow: 0 0 0 3px rgba(255, 125, 31, .3), 0 1px 3px rgba(0, 0, 0, .5); }
+/* Tageszeit: die Bahn zeigt den Himmel vom bedeckten Tag über die Dämmerung zur Nacht */
+#tz { --bahn: linear-gradient(90deg, #e3e9f0 0%, #a9bdd6 24%, #d7a47a 43%, #77709f 54%, #252c58 70%, #10132a 100%); --bahn-moz: var(--bahn); --fortschritt: transparent; }
+#tz::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; }
+#tz::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -5px; }
+#tz::-moz-range-track { height: 6px; border-radius: 3px; }
+#tz::-moz-range-thumb { width: 16px; height: 16px; }
+/* Lichtfarbe: von warmweiß nach tageslichtweiß */
+input.farbe { --bahn: linear-gradient(90deg, #ffab5e 0%, #ffd9b0 38%, #fff3e6 62%, #dfe9ff 100%); --bahn-moz: var(--bahn); --fortschritt: transparent; }
+@media (pointer: coarse) {
+  input[type=range] { height: 28px; }
+  input[type=range]::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; }
+  #tz::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -8px; }
+  input[type=range]::-moz-range-thumb { width: 20px; height: 20px; }
+}
+
+/* ---------- Leiste links: Varianten ---------- */
+#varianten { display: flex; flex-direction: column; gap: 4px; }
+.variante { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 7px 8px; border-radius: 12px; background: transparent; border: 1px solid transparent; }
+.variante:hover { background: var(--karte2); border-color: var(--rand); }
+.variante[aria-pressed="true"] { background: var(--akzent-flaeche); border-color: rgba(255, 125, 31, .6); color: var(--text); }
+.kuerzel { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-weight: 600; font-size: 13px; background: var(--karte2); border: 1px solid var(--rand); color: var(--text2); }
+.variante[aria-pressed="true"] .kuerzel { background: var(--akzent); border-color: var(--akzent); color: #1b0d02; }
+.kuerzel svg { width: 17px; height: 17px; }
+.vtext { min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.vtext b { font-weight: 600; font-size: 13px; overflow-wrap: anywhere; }
+.vtext small { font-size: 11.5px; color: var(--text3); overflow-wrap: anywhere; }
+
+/* ---------- Lageplan: Kamerastandorte zum Anklicken ---------- */
+#plan { position: relative; padding: 15px 0; }
+#plan svg { display: block; width: 100%; height: auto; overflow: visible; }
+#plan .boden { fill: rgba(255, 246, 235, .04); }
+#plan .bruest { fill: rgba(150, 185, 255, .13); }
+#plan .moebel { fill: rgba(255, 246, 235, .1); }
+#plan .tisch { fill: rgba(255, 246, 235, .15); }
+#plan .tname { fill: var(--text2); font-size: .8px; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#plan .stuetze { fill: rgba(255, 246, 235, .62); }
+#plan .wand { fill: none; stroke: rgba(255, 246, 235, .55); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: square; }
+#plan .glas { fill: none; stroke: #9db8e8; stroke-width: 2; vector-effect: non-scaling-stroke; }
+#plan .tuer { fill: none; stroke: var(--text3); stroke-width: 1.5; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+#plan .kam { cursor: pointer; outline: none; }
+#plan .kam:focus-visible .kegel { stroke: var(--akzent); stroke-width: 2; }
+#plan .kam.an:focus-visible .punkt { stroke-width: 3; }
+#plan .kegel { fill: rgba(255, 246, 235, .08); stroke: rgba(255, 246, 235, .36); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill .15s; }
+#plan .kam:hover .kegel, #plan .kam:focus-visible .kegel { fill: rgba(255, 246, 235, .24); }
+#plan .punkt { fill: var(--text2); stroke: var(--grund); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+#plan .kam.an { pointer-events: none; }
+#plan .kam.an .kegel { fill: url(#kegelGlut); stroke: none; }
+#plan .kam.an .punkt { fill: var(--akzent); stroke: #ffe3c9; }
+/* Leuchten im Lageplan: Punkt je Leuchte, Linie je Lichtband, Feld je Deckenleuchte, gestrichelt die Richtung
+   eines Strahlers. --w = wie hell (0 bis 1), --lf = Lichtfarbe; beides setzt planLichtZeigen(). */
+#plan .lampe { --w: 0; --lf: #ffd9b0; cursor: pointer; }
+#plan .lampe .feld { fill: var(--lf); fill-opacity: calc(var(--w) * .75); stroke: rgba(255, 246, 235, .2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#plan .lampe.an .feld { stroke: var(--lf); }
+#plan .lampe .glut { fill: url(#lampGlut); opacity: calc(var(--w) * .9); pointer-events: none; }
+#plan .lampe .strahl { stroke: var(--lf); stroke-width: 1.2; stroke-dasharray: 2 2.5; vector-effect: non-scaling-stroke; opacity: calc(var(--w) * .85); pointer-events: none; }
+#plan .lampe .bandglut { stroke: var(--lf); stroke-width: 8; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: calc(var(--w) * .28); pointer-events: none; }
+#plan .lampe .band { stroke: rgba(255, 246, 235, .45); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#plan .lampe .saum { fill: none; stroke: var(--grund); stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#plan .lampe .licht { fill: none; stroke: #8d857a; stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#plan .lampe.an .licht { stroke-width: 7; }
+#plan .lampe .saum { stroke-width: 8; }
+#plan .lampe.an .saum { stroke-width: 10; }
+#plan .lampe .treffer { fill: none; stroke: transparent; stroke-width: 15; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: stroke; }
+#plan .lampe.an .licht, #plan .lampe.an .band { stroke: var(--lf); }
+#plan .lampe:hover .licht, #plan .lampe.zeig .licht { stroke: #fff; stroke-width: 10; }
+#plan .lampe:hover .band, #plan .lampe.zeig .band { stroke: #fff; stroke-width: 5; }
+#plan .lampe:hover .feld, #plan .lampe.zeig .feld { stroke: #fff; stroke-width: 2; }
+@media (pointer: coarse) { #plan .lampe { pointer-events: none; } }      /* am Handy schaltet man in der Liste */
+.planlabel { position: absolute; transform: translateX(-50%); font-size: 10.5px; line-height: 1; color: var(--text3); white-space: nowrap; }
+.planlabel.oben { top: 0; }
+.planlabel.unten { bottom: 0; }
+.planwahl { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.planwahl output { flex: 1; min-width: 0; text-align: center; font-weight: 600; font-size: 13px; }
+.planwahl button { flex: none; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; color: var(--text2); }
+.planwahl svg { width: 16px; height: 16px; }
+
+/* ---------- Kamera ---------- */
+.zeile { display: grid; grid-template-columns: 74px minmax(0, 1fr) 58px; align-items: center; gap: 10px; margin-top: 7px; font-size: 12px; color: var(--text2); }
+.zeile output { font-variant-numeric: tabular-nums; text-align: right; color: var(--text); }
+.kamera .zeile { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; margin-top: 8px; }
+.kamera .zeile:first-of-type { margin-top: 0; }
+.kamera .zeile input { grid-column: 1 / -1; }
+.kamera .knoepfe { margin-top: 12px; }
+.kamera .knoepfe button { font-size: 12px; padding: 4px 10px; }
+
+/* ---------- Mitte: Bild und Kennzahlen ---------- */
+.bild { position: relative; flex: 1 1 0; min-height: 230px; }
+canvas { position: absolute; inset: 0; margin: auto; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 16px; background: #000; box-shadow: 0 0 0 1px var(--rand); }
+.lade { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; background: rgba(8, 7, 6, .72); border-radius: 16px; }
+.ladeklein { position: absolute; left: 12px; top: 12px; z-index: 3; background: rgba(8, 7, 6, .72); border: 1px solid var(--rand); border-radius: 999px; padding: 3px 10px; font-size: 11.5px; color: var(--text2); }
+.unterbild { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; flex: none; }
+.unterbild button { font-size: 12px; }
+.kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr); gap: 10px; flex: none; }
+#zubehoer { grid-column: 1 / -1; margin: -2px 4px 0; }
+#zubehoer:empty { display: none; }
+#lux { display: contents; }
+.kachel { padding: 10px 14px 11px; min-width: 0; }
+.kname { color: var(--text2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kzahl { font-size: 30px; font-weight: 300; line-height: 1.2; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kzahl small { font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--text2); margin-left: 4px; }
+.kunter { color: var(--text3); font-size: 11.5px; line-height: 1.35; margin-top: 3px; }
+.spur { position: relative; height: 4px; border-radius: 2px; background: var(--spur); margin: 7px 0 7px; }
+.fuell { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--licht); }
+.richt { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text); }
+@media (max-width: 999px) { .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }      /* schmale Spalte: zwei Reihen */
+
+/* ---------- Pult rechts ---------- */
+.vtitel { font-size: 15px !important; color: var(--text) !important; margin-bottom: 5px !important; }
+.beschreibung { color: var(--text2); font-size: 12.5px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.beschreibung.offen { display: block; }
+.mehr { background: none; border: 0; border-radius: 6px; padding: 3px 0 0; color: var(--akzent-hell); font-size: 12px; }
+.mehr:hover { background: none; text-decoration: underline; }
+input[type=text] { font: inherit; color: var(--text); background: rgba(0, 0, 0, .28); border: 1px solid var(--rand2); border-radius: 999px; padding: 5px 12px; min-width: 0; width: 100%; }
+input[type=text]::placeholder { color: var(--text3); }
+select { font: inherit; font-size: 12px; color: var(--text); background: rgba(0, 0, 0, .28); border: 1px solid var(--rand2); border-radius: 10px; padding: 4px 8px; width: 100%; }
 .setupNeu { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; margin-bottom: 8px; }
 .setup { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; margin-bottom: 4px; }
 .setup .name { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .setup .name small { color: var(--text3); margin-left: 8px; }
 #setupLink { margin: 6px 0; font-size: 12px; }
-h2 { font-size: 12px; font-weight: 600; color: var(--text2); margin: 0 0 8px; }
-.gruppe { padding: 9px 0; border-top: 1px solid var(--rand); }
+.rubrik { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 4px; padding: 11px 0 3px; border-top: 1px solid var(--rand2); font-size: 13px; font-weight: 600; }
+.rubrik:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.rubrik span { color: var(--text3); font-weight: 400; font-size: 11.5px; }
+.rubrik + .gruppe { border-top: 0; padding-top: 4px; }
+.gruppe { padding: 10px 0; border-top: 1px solid var(--rand); }
 .gruppe:first-of-type { border-top: 0; padding-top: 0; }
 .gruppe:last-of-type { padding-bottom: 0; }
-.kopf { display: flex; align-items: center; gap: 8px; }
-.kopf label { flex: 1; font-weight: 600; cursor: pointer; }
-.zusatz { color: var(--text3); font-size: 12px; margin: 2px 0 5px 24px; }
-.marke { display: inline-block; border: 1px solid var(--rand); border-radius: 4px; padding: 0 5px; font-size: 11px; color: var(--text2); margin-left: 4px; white-space: nowrap; }
-.zeile { display: grid; grid-template-columns: 70px minmax(0, 1fr) 54px; align-items: center; gap: 8px; margin-left: 24px; font-size: 12px; color: var(--text2); }
-.zeile output { font-variant-numeric: tabular-nums; text-align: right; }
-input[type=range] { width: 100%; margin: 3px 0; accent-color: var(--akzent); }
-input[type=checkbox] { accent-color: var(--akzent); width: 16px; height: 16px; margin: 0; flex: none; }
-.kamera .zeile { margin-left: 0; grid-template-columns: 92px minmax(0, 1fr) 54px; }
-.kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-.kachel { border: 1px solid var(--rand); border-radius: 6px; padding: 8px 10px; }
-.kachel .name { color: var(--text2); font-size: 12px; }
-.kachel .zahl { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.kachel .unter { color: var(--text3); font-size: 11px; }
-.messer { display: grid; grid-template-columns: 104px minmax(0, 1fr) 62px; gap: 8px; align-items: center; margin: 7px 0; font-size: 13px; }
-.messer .zahl { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-.spur { position: relative; height: 8px; border-radius: 4px; background: var(--spur); }
-.fuell { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--akzent); }
-.richt { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--text); }
-.legende { color: var(--text3); font-size: 11px; margin-top: 2px; }
-.auto { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rand); }
+.gruppe.zeig { background: rgba(255, 125, 31, .1); box-shadow: -8px 0 0 rgba(255, 125, 31, .1), 8px 0 0 rgba(255, 125, 31, .1); border-radius: 4px; }
+.kopf { display: flex; align-items: center; gap: 10px; }
+.kopf label { flex: 1; min-width: 0; font-weight: 600; cursor: pointer; }
+.kopf .preis { color: var(--text2); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.schalter { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 38px; height: 22px; margin: 0; border-radius: 11px; background: rgba(255, 246, 235, .1); border: 1px solid var(--rand2); cursor: pointer; transition: background .18s, border-color .18s; }
+.schalter::before { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--text2); transition: transform .18s, background .18s; }
+.schalter:checked { background: var(--akzent); border-color: var(--akzent); }
+.schalter:checked::before { transform: translateX(16px); background: #fff6ea; }
+.zusatz { color: var(--text3); font-size: 12px; margin-top: 3px; }
+.marken { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.marke { display: inline-block; border: 1px solid var(--rand2); border-radius: 999px; padding: 1px 8px; font-size: 11px; color: var(--text2); white-space: nowrap; }
+.gruppe.aus .zeile:not(.immer) { display: none; }   /* Regler erst zeigen, wenn die Gruppe eingeschaltet ist */
+.zeile.immer { grid-template-columns: 74px minmax(0, 1fr); }
+.auto { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--rand); }
 .auto:first-of-type { border-top: 0; padding-top: 0; }
 .auto .titel { font-weight: 600; }
+.auto button { font-size: 12px; }
 .auto .was { grid-column: 1 / -1; color: var(--text3); font-size: 12px; }
 .auto .status { grid-column: 1 / -1; color: var(--text2); font-size: 12px; font-variant-numeric: tabular-nums; }
 .auto .status.an::before { content: "● "; color: var(--akzent); }
-.hinweis { color: var(--text3); font-size: 12px; margin: 8px 2px; }
-a { color: #86b6ef; }
+@media (min-width: 1180px) and (max-height: 979px) { .kamera .legende { display: none; } }      /* niedriges Fenster: der Text steht dann als Hinweis an der Überschrift */
+@media (min-width: 1180px) {
+  .rubrik { position: sticky; top: -1px; z-index: 1; background: #131110; margin-left: -4px; margin-right: -4px; padding-left: 4px; padding-right: 4px; }
+}
+
+/* ---------- Unter 1180 px Breite rollt die Seite als Ganzes, das Bild bleibt oben stehen ---------- */
+@media (max-width: 1179px) {
+  html, body { height: auto; }
+  body { background: var(--grund); }
+  .app { height: auto; gap: 10px 14px; padding: 10px 12px 28px; }
+  .buehne, .pult { display: contents; -webkit-mask-image: none; mask-image: none; }
+  .bild { position: sticky; top: 0; z-index: 5; flex: none; min-height: 0; background: var(--grund); padding: 6px 0; }
+  canvas { position: static; margin: 0 auto; max-height: max(200px, 44vh); border-radius: 12px; }
+  .lade { inset: 6px 0; border-radius: 12px; }
+  .ladeklein { top: 16px; }
+  .stand { order: 99; text-align: left; padding: 0 4px; }
+  .kzahl { font-size: 26px; }
+  .gruppe { scroll-margin-top: calc(max(200px, 44vh) + 24px); }      /* nicht unter das stehende Bild rollen */
+}
+/* Mittel (Tablet, schmales Fenster, Vorschaubereich neben einem Chat): Die Leiste links bleibt stehen,
+   rechts folgen Bild, Kennzahlen, Stimmungen und Leuchten untereinander. */
+@media (min-width: 640px) and (max-width: 1179px) {
+  .app { --links: clamp(250px, 42vw, 340px); grid-template-columns: var(--links) minmax(0, 1fr); grid-template-rows: none; grid-template-areas: none; }
+  .firma { grid-area: auto; grid-column: 1; grid-row: 1; }
+  .zeit { grid-area: auto; grid-column: 2; grid-row: 1; }
+  .schiene { grid-area: auto; grid-column: 1; grid-row: 2 / span 8; position: sticky; top: 10px; align-self: start; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+  .bild, .unterbild, .kacheln, .pult > * { grid-column: 2; }
+  .stand { grid-area: auto; grid-column: 2; }
+}
+/* Schmal (Handy): alles untereinander */
+@media (max-width: 639px) {
+  .app { display: flex; flex-direction: column; }
+  .schiene { display: contents; -webkit-mask-image: none; mask-image: none; }
+  .firma { order: 0; }
+  .bild { order: 1; }
+  .zeit { order: 2; }
+  .unterbild { order: 3; }
+  .varianten { order: 4; }
+  .pult > :first-child { order: 5; }          /* Beschreibung der Variante gleich unter der Auswahl */
+  .plan { order: 6; }
+  .kacheln { order: 7; }
+  .pult > * { order: 8; }
+  .kamera { order: 9; }
+  .hinweis { order: 10; }
+  .zeit { flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 14px 12px; background: linear-gradient(180deg, rgba(255, 246, 235, .05), rgba(255, 246, 235, .022)); border: 1px solid var(--rand); border-radius: 16px; }
+  .zeittext { position: static; transform: none; max-width: none; flex-direction: row; justify-content: space-between; align-items: baseline; text-align: left; gap: 10px; }
+  .zeitbahn { flex: none; max-width: none; width: 100%; }
+  #varianten { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 6px; }
+  #varianten::-webkit-scrollbar { display: none; }
+  .variante { flex: 0 0 auto; width: auto; max-width: 250px; border-color: var(--rand); }
+  .vtext b, .vtext small { white-space: nowrap; }
+  #plan { max-width: 460px; margin: 0 auto; }
+}
 </style>
 </head>
 <body>
-<div class="seite">
-  <header>
-    <h1>Licht-Mischpult · Raum 3209</h1>
-    <span class="stand" id="stand"></span>
+<div class="app">
+  <header class="firma">
+    <span class="logo" aria-hidden="true"></span>
+    <div><h1>Licht-Mischpult</h1><p>moxd lab · Raum 3209</p></div>
   </header>
-  <div class="leiste">
-    <div class="wahl"><span>Variante</span><div class="knoepfe" id="varianten"></div></div>
-    <div class="wahl"><span>Ansicht</span><div class="knoepfe" id="ansichten"></div></div>
-    <div class="wahl"><span>Tageszeit</span><div class="knoepfe" id="tageszeiten"></div></div>
-  </div>
-  <div class="haupt">
-    <div class="links">
-      <div class="bild">
-        <canvas id="bild" width="1280" height="960"></canvas>
-        <div class="lade" id="lade">Lade …</div>
-        <div class="ladeklein" id="ladeklein" hidden></div>
-      </div>
-      <div class="unterbild">
-        <button id="vergleich" type="button">Zum Vergleich: nur Bestand (gedrückt halten)</button>
-      </div>
-      <div class="unten">
-        <section>
-          <h2>Beleuchtungsstärke auf den Tischen</h2>
-          <div id="lux"></div>
-          <div class="legende">Strich = 500 Lux, üblicher Richtwert fürs Arbeiten am Tisch</div>
-          <div class="kacheln">
-            <div class="kachel"><div class="name">Leistung neue Leuchten</div><div class="zahl" id="leistung">–</div><div class="unter" id="leistung2"></div></div>
-            <div class="kachel"><div class="name">Anschaffung</div><div class="zahl" id="preis">–</div><div class="unter" id="preis2"></div></div>
-          </div>
-          <div class="legende" id="zubehoer" style="margin-top:8px"></div>
-        </section>
-        <section class="kamera">
-          <h2>Kamera</h2>
-          <div class="zeile"><label for="bel">Belichtung</label><input id="bel" type="range" min="-1" max="9" step="0.1"><output id="belw"></output></div>
-          <div class="zeile"><label for="wb">Weißabgleich</label><input id="wb" type="range" min="2500" max="8000" step="100"><output id="wbw"></output></div>
-          <div class="knoepfe" style="margin-top:8px">
-            <button id="auto" type="button">Belichtung an das Bild anpassen</button>
-            <button id="belStandard" type="button">Standard der Tageszeit</button>
-          </div>
-          <div class="legende" style="margin-top:6px">Akzentlicht allein ist viel dunkler als das Deckenlicht. Stimmungen ohne Deckenlicht sind deshalb heller belichtet, so wie sich auch das Auge an die Dunkelheit gewöhnt.</div>
-        </section>
-      </div>
+
+  <div class="zeit" role="group" aria-label="Tageszeit">
+    <div class="zeittext"><span>Tageszeit</span><output id="tzName" for="tz"></output></div>
+    <div class="zeitbahn">
+      <div class="zeitmarken" id="tzMarken"></div>
+      <input id="tz" type="range" min="0" max="2" step="0.01" value="0" aria-label="Tageszeit">
     </div>
-    <aside>
-      <p class="hinweis" id="beschreibung" style="margin-top:0"></p>
-      <section>
-        <h2>Gespeicherte Stimmungen</h2>
-        <div class="knoepfe" id="stimmungen"></div>
-        <h2 style="margin-top:14px">Eigene Setups</h2>
-        <div class="setupNeu">
-          <input id="setupName" type="text" maxlength="60" placeholder="Name, z. B. Abend gemütlich" aria-label="Name für das Setup">
-          <button id="setupSpeichern" type="button">Speichern</button>
-        </div>
-        <div id="setups"></div>
-        <input id="setupLink" type="text" readonly hidden aria-label="Link zum Setup">
-        <div class="legende" id="setupHinweis" aria-live="polite">Speichert die aktuelle Einstellung unter einem Namen, in diesem Browser. Mit „Link“ lässt sie sich verschicken.</div>
-      </section>
-      <section id="autoBereich" hidden>
-        <h2>Bewegungsmelder (Vorführung)</h2>
-        <div id="automationen"></div>
-        <div class="legende">Bei Bewegung gehen die genannten Gruppen an und nach der Nachlaufzeit wieder aus. Hier läuft der Nachlauf in 6 Sekunden ab. Geschaltet wird später im Smart-Home-System; das Mischpult zeigt nur, wie es aussieht.</div>
-      </section>
-      <section>
-        <h2>Leuchtengruppen</h2>
-        <div id="gruppen"></div>
-      </section>
-      <p class="hinweis" id="hinweis"></p>
-    </aside>
   </div>
+
+  <div class="stand" id="stand"></div>
+
+  <div class="schiene">
+    <section class="karte varianten" aria-label="Variante">
+      <h2>Variante</h2>
+      <div id="varianten"></div>
+    </section>
+    <section class="karte plan" aria-label="Ansicht">
+      <h2>Ansicht</h2>
+      <div id="plan"></div>
+      <div class="planwahl">
+        <button id="ansichtZurueck" type="button" aria-label="vorige Ansicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg></button>
+        <output id="ansichtName"></output>
+        <button id="ansichtVor" type="button" aria-label="nächste Ansicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5"/></svg></button>
+      </div>
+    </section>
+    <section class="karte kamera" aria-label="Kamera">
+      <h2 title="Akzentlicht allein ist viel dunkler als das Deckenlicht. Stimmungen ohne Deckenlicht sind deshalb heller belichtet, so wie sich auch das Auge an die Dunkelheit gewöhnt.">Kamera</h2>
+      <div class="zeile"><label for="bel">Belichtung</label><output id="belw" for="bel"></output><input id="bel" type="range" min="-1" max="9" step="0.1"></div>
+      <div class="zeile"><label for="wb">Weißabgleich</label><output id="wbw" for="wb"></output><input id="wb" type="range" min="2500" max="8000" step="50"></div>
+      <div class="knoepfe">
+        <button id="auto" type="button">Ans Bild anpassen</button>
+        <button id="belStandard" type="button">Zurücksetzen</button>
+      </div>
+      <p class="legende">Akzentlicht allein ist viel dunkler als das Deckenlicht. Stimmungen ohne Deckenlicht sind deshalb heller belichtet, so wie sich auch das Auge an die Dunkelheit gewöhnt.</p>
+    </section>
+    <p class="hinweis" id="hinweis"></p>
+  </div>
+
+  <div class="buehne">
+    <div class="bild">
+      <canvas id="bild" width="1280" height="960"></canvas>
+      <div class="lade" id="lade">Lade …</div>
+      <div class="ladeklein" id="ladeklein" hidden></div>
+    </div>
+    <div class="unterbild">
+      <button id="vergleich" type="button">Zum Vergleich: nur Bestand (gedrückt halten)</button>
+    </div>
+    <div class="kacheln">
+      <div id="lux"></div>
+      <div class="kachel"><div class="kname">Leistung</div><div class="kzahl" id="leistung">–</div><div class="kunter" id="leistung2"></div></div>
+      <div class="kachel"><div class="kname">Anschaffung</div><div class="kzahl" id="preis">–</div><div class="kunter" id="preis2"></div></div>
+      <div class="legende" id="zubehoer"></div>
+    </div>
+  </div>
+
+  <aside class="pult">
+    <section class="karte">
+      <h2 class="vtitel" id="vTitel"></h2>
+      <p class="beschreibung" id="beschreibung"></p>
+      <button class="mehr" id="mehr" type="button" aria-expanded="false" hidden>mehr</button>
+    </section>
+    <section class="karte">
+      <h2>Gespeicherte Stimmungen</h2>
+      <div class="knoepfe" id="stimmungen"></div>
+      <h2 class="zweite">Eigene Setups</h2>
+      <div class="setupNeu">
+        <input id="setupName" type="text" maxlength="60" placeholder="Name, z. B. Abend gemütlich" aria-label="Name für das Setup">
+        <button id="setupSpeichern" type="button">Speichern</button>
+      </div>
+      <div id="setups"></div>
+      <input id="setupLink" type="text" readonly hidden aria-label="Link zum Setup">
+      <div class="legende" id="setupHinweis" aria-live="polite">Speichert die aktuelle Einstellung unter einem Namen, in diesem Browser. Mit „Link“ lässt sie sich verschicken.</div>
+    </section>
+    <section class="karte" id="autoBereich" hidden>
+      <h2>Bewegungsmelder (Vorführung)</h2>
+      <div id="automationen"></div>
+      <div class="legende">Bei Bewegung gehen die genannten Gruppen an und nach der Nachlaufzeit wieder aus. Hier läuft der Nachlauf in 6 Sekunden ab. Geschaltet wird später im Smart-Home-System; das Mischpult zeigt nur, wie es aussieht.</div>
+    </section>
+    <section class="karte">
+      <h2>Leuchten</h2>
+      <div id="gruppen"></div>
+    </section>
+  </aside>
 </div>
 
 <script>
 "use strict";
 const $ = (s) => document.querySelector(s);
 const zahl = (n, d = 0) => n.toLocaleString("de-DE", { maximumFractionDigits: d, minimumFractionDigits: d });
-const MAXN = 32;                      // höchstens so viele Leuchtengruppen je Variante
+const MAXN = 48;                      // höchstens so viele Leuchtengruppen je Variante
 const LUX_MAX = 750, LUX_RICHT = 500;
 
 let M = null;                         // Beschreibung aller Varianten (daten/manifest.json)
-const Z = { v: 0, a: null, tz: null, stimmung: null, an: {}, dim: {}, kelvin: {}, opt: {}, bel: 3.4, wb: 6500, nurBestand: false };
+/* tzPos: Stellung des Tageszeit-Reglers (0 = erste Stufe), tz: Kennung der nächstgelegenen Stufe.
+   bel und wb sind errechnet (siehe kameraRechnen): belS = Zuschlag der Stimmung, belH und wbH = Verstellung von Hand. */
+const Z = { v: 0, a: null, tz: null, tzPos: null, stimmung: null, an: {}, dim: {}, kelvin: {}, opt: {}, bel: 3.4, wb: 6500, belS: 0, belSn: 0, belH: 0, wbH: 0, nurBestand: false };
 let gl, prog, U = {}, texTeile = null, texMaske = null, texLut = null, fbo = null, ladeNr = 0, bereit = false, offen = false;
 
 const variante = () => M.varianten[Z.v];
-const tageszeit = () => M.tageszeiten.find((t) => t.id === Z.tz) || M.tageszeiten[0];
+/* Tageszeit an der Stellung des Reglers. Zwischen zwei Stufen wird gemischt: Tageslicht und Aussicht in gleichen
+   Verhältnisschritten (so nimmt das Licht in der Dämmerung ab), alles andere gleichmäßig. */
+let tzMerk = null;
+function tageszeit() {
+  const T = M.tageszeiten, p = Math.min(T.length - 1, Math.max(0, Z.tzPos ?? 0));
+  if (tzMerk && tzMerk.p === p) return tzMerk.t;
+  const i = Math.max(0, Math.min(T.length - 2, Math.floor(p))), a = T[i], b = T[i + 1] || a, f = p - i;
+  const lin = (k) => a[k] + (b[k] - a[k]) * f, geo = (k) => (a[k] > 0 && b[k] > 0 ? a[k] * (b[k] / a[k]) ** f : lin(k));
+  const t = f <= 0 ? a : f >= 1 ? b : { id: (f < 0.5 ? a : b).id, name: a.name + " / " + b.name, himmel: geo("himmel"),
+    himmel_farbe: a.himmel_farbe.map((c, j) => c + (b.himmel_farbe[j] - c) * f), aussicht: geo("aussicht"),
+    aussen_nacht: lin("aussen_nacht"), belichtung: lin("belichtung"), weissabgleich_k: lin("weissabgleich_k") };
+  tzMerk = { p, t };
+  return t;
+}
 const regelbar = (g) => g.art === "bestand" || g.art === "neu";
 /* Leuchten, die selbst nicht smart sind, gibt es mit verschiedenen Lampen: Kennzahlen der gewählten Lampe. */
 const lampe = (g) => (g.optionen ? g.optionen[Z.opt[g.id] || 0] : g);
@@ -520,17 +756,20 @@ function belichtungAnpassen() {
   l.sort((a, b) => a - b);
   const mitte = l.slice(Math.floor(l.length * 0.05), Math.floor(l.length * 0.95));
   const mittel = mitte.reduce((a, b) => a + b, 0) / mitte.length;      // log2 der mittleren Helligkeit
-  Z.bel = Math.min(9, Math.max(-1, Math.round((Math.log2(M.auto_ziel) - mittel) * 10) / 10));
-  kameraZeigen();
+  Z.belH += Math.round((Math.log2(M.auto_ziel) - mittel) * 10) / 10 - Z.bel;      // gilt als Verstellung von Hand
+  kameraRechnen(); kameraZeigen();
   zeichnen();
 }
 
 /* ---------- Kennzahlen ---------- */
 function kennzahlen(f) {
-  const v = variante();
+  planLichtZeigen(f);
+  const v = variante(), mitEinheit = (z, e) => `${z}<small>${e}</small>`;
   $("#lux").innerHTML = M.regionen.map((r) => {
     const lx = v.gruppen.reduce((s, g, i) => s + f[i].hell * ((g.lux || {})[r.id] || 0), 0);
-    return `<div class="messer"><span>${r.name}</span><div class="spur" role="img" aria-label="${zahl(lx)} Lux von ${LUX_RICHT} Lux Richtwert"><div class="fuell" style="width:${Math.min(100, lx / LUX_MAX * 100)}%"></div><div class="richt" style="left:${LUX_RICHT / LUX_MAX * 100}%"></div></div><span class="zahl">${zahl(lx)} lx</span></div>`;
+    return `<div class="kachel"><div class="kname">${r.name}</div><div class="kzahl">${mitEinheit(zahl(lx), "lx")}</div>` +
+      `<div class="spur" role="img" aria-label="${zahl(lx)} Lux von ${LUX_RICHT} Lux Richtwert"><div class="fuell" style="width:${Math.min(100, lx / LUX_MAX * 100)}%"></div><div class="richt" style="left:${LUX_RICHT / LUX_MAX * 100}%"></div></div>` +
+      `<div class="kunter">Strich = ${LUX_RICHT} lx, Richtwert fürs Arbeiten</div></div>`;
   }).join("");
   let watt = 0, wattFehlt = false, bestandAn = false;
   v.gruppen.forEach((g, i) => {
@@ -538,21 +777,33 @@ function kennzahlen(f) {
     if (g.art === "bestand" && f[i].hell > 0) bestandAn = true;
   });
   const neu = v.gruppen.filter((g) => g.art === "neu");
-  $("#leistung").textContent = neu.length ? zahl(watt) + " W" : "–";
-  $("#leistung2").textContent = (wattFehlt ? "ohne Gruppen ohne Angabe · " : "") + (bestandAn ? "Bestand kommt hinzu (Leistung nicht bekannt)" : neu.length ? "bei dieser Reglerstellung" : "keine neuen Leuchten");
+  $("#leistung").innerHTML = neu.length ? mitEinheit(zahl(watt), "W") : "–";
+  $("#leistung2").textContent = (wattFehlt ? "ohne Gruppen ohne Angabe · " : "") + (!neu.length ? "keine neuen Leuchten" : bestandAn ? "neue Leuchten; der Bestand kommt hinzu (Leistung nicht bekannt)" : "neue Leuchten, bei dieser Reglerstellung");
   const gewaehlt = neu.filter((g) => Z.an[g.id]);      // Anschaffung nur für die eingeschalteten Leuchten
   // Zubehör mit "wenn_smart" zählt nur, wenn eine eingeschaltete Leuchte diesen Funkstandard nutzt
   const zub = (v.zubehoer || []).filter((z) => !z.wenn_smart || gewaehlt.some((g) => z.wenn_smart.includes(lampe(g).smart)));
   const posten = gewaehlt.length ? gewaehlt.map((g) => lampe(g).preis_eur).concat(zub.map((z) => (z.preis_eur == null ? null : z.preis_eur * (z.anzahl || 1)))) : [];
   const ohnePreis = posten.filter((x) => x == null).length;
   const summe = posten.reduce((s, x) => s + (x || 0), 0);
-  $("#preis").textContent = !neu.length ? "–" : !posten.length ? zahl(0, 2) + " €" : ohnePreis === posten.length ? "offen" : zahl(summe, 2) + " €";
+  $("#preis").innerHTML = !neu.length ? "–" : !posten.length ? mitEinheit(zahl(0, 2), "€") : ohnePreis === posten.length ? "offen" : mitEinheit(zahl(summe, 2), "€");
   $("#preis2").textContent = !neu.length ? "nichts anzuschaffen" : !posten.length ? "keine neue Leuchte eingeschaltet" : ohnePreis ? `${ohnePreis} von ${posten.length} Posten ohne Preis` :
-    `${gewaehlt.length} von ${neu.length} neuen Leuchtengruppen eingeschaltet` + (zub.length ? ", mit Zubehör" : "");
+    `${gewaehlt.length} von ${neu.length} neuen Gruppen eingeschaltet` + (zub.length ? ", mit Zubehör" : "");
   $("#zubehoer").innerHTML = zub.length ? "Zubehör: " + zub.map((z) => `${z.anzahl || 1} × ` + (z.bezugsquelle ? `<a href="${z.bezugsquelle}" target="_blank" rel="noopener">${z.name}</a>` : z.name) + (z.preis_eur == null ? "" : ` (${zahl(z.preis_eur * (z.anzahl || 1), 2)} €)`)).join(", ") : "";
 }
 
 /* ---------- Bedienung ---------- */
+/* Zeichen als Strichgrafik im 24er-Raster */
+const SYM = {
+  tag: '<path d="M8.2 3.9V2.7M3.9 8.2H2.7M5.16 5.16l-.85-.85M11.24 5.16l.85-.85"/><path d="M11.35 7.64A3.2 3.2 0 1 0 7.11 11.2"/><path d="M9.2 19.5h8.1a3.6 3.6 0 0 0 .6-7.15 4.9 4.9 0 0 0-9.3-.9A4.05 4.05 0 0 0 9.2 19.5Z"/>',
+  daemmerung: '<path d="M3 17h18M7 20.5h10M7.5 17a4.5 4.5 0 0 1 9 0M12 9.4V7.8M7.76 12.76l-1-1M16.24 12.76l1-1"/>',
+  abend: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+  bestand: '<path d="M4 11 12 4.5 20 11M6.5 9.5V19h11V9.5"/>',
+  katalog: '<rect x="4.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.5"/>',
+};
+const zeichen = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${SYM[name]}</svg>`;
+/* gefüllter Teil der Reglerbahn (Chrome, Safari): Anteil als Prozentwert an das Stylesheet geben */
+const fuell = (el) => el.style.setProperty("--p", ((el.value - el.min) / (el.max - el.min) * 100).toFixed(1) + "%");
+
 function knoepfe(ziel, eintraege, aktiv, wahl) {
   const el = $(ziel);
   el.innerHTML = "";
@@ -563,28 +814,191 @@ function knoepfe(ziel, eintraege, aktiv, wahl) {
     el.appendChild(b);
   });
 }
-function leisteZeigen() {
+
+/* Leiste links: eine Zeile je Variante, mit Kennbuchstabe oder Zeichen */
+function variantenZeigen() {
+  const el = $("#varianten");
+  el.innerHTML = "";
+  M.varianten.forEach((x, i) => {
+    const teile = x.name.split(" · "), buchstabe = teile.length > 1 && teile[0].length === 1 ? teile[0] : null;
+    const neu = x.gruppen.filter((g) => g.art === "neu"), zusatz = buchstabe ? "" : teile.slice(1).join(" · ");
+    const unter = !neu.length ? "der Raum wie heute" : (zusatz ? zusatz + " · " : "") + `${neu.length} Gruppen` + (neu.some((g) => !g.echt) ? " · Platzhalter" : "");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "variante"; b.title = x.name; b.setAttribute("aria-pressed", String(i === Z.v));
+    b.innerHTML = `<span class="kuerzel">${buchstabe || zeichen(neu.length ? "katalog" : "bestand")}</span><span class="vtext"><b>${buchstabe ? teile.slice(1).join(" · ") : teile[0]}</b><small>${unter}</small></span>`;
+    b.addEventListener("click", () => { if (i !== Z.v) varianteSetzen(i); });
+    el.appendChild(b);
+  });
+}
+
+/* Lageplan: vereinfachter Grundriss aus dem Manifest, Fensterfront oben. Jede Kamera ist ein Standpunkt mit Blickkegel;
+   ein Klick auf den Kegel wählt die Ansicht. Fehlen die Angaben, bleibt die Wahl über die beiden Pfeile. */
+function ansichtenListe() { const v = variante(); return M.ansichten.filter((a) => v.ansichten.includes(a.kamera)); }
+function ansichtSetzen(k) { if (k === Z.a) return; Z.a = k; merken(); planZeigen(); bilderLaden(); }
+function ansichtWeiter(d) {
+  const l = ansichtenListe(), i = l.findIndex((a) => a.kamera === Z.a);
+  if (l.length) ansichtSetzen(l[(i + d + l.length) % l.length].kamera);
+}
+function planZeigen() {
+  const G = M.grundriss, el = $("#plan"), liste = ansichtenListe(), akt = liste.find((a) => a.kamera === Z.a);
+  $("#ansichtName").textContent = akt ? akt.name : "";
+  if (!G || liste.some((a) => !a.ort)) { el.hidden = true; return; }
+  const W = G.laenge, T = G.tiefe, R = 0.3, n = (x) => Math.round(x * 1000) / 1000, y = (m) => n(T - m);   // Plan: y nach unten
+  const kasten = (m, kl) => `<rect class="${kl}" x="${n(m.x)}" y="${y(m.y + m.dy)}" width="${n(m.dx)}" height="${n(m.dy)}" rx=".06"/>`;
+  const kegel = (a, r) => {
+    const w = a.blick_grad * Math.PI / 180, h = (a.oeffnung_grad || 90) * Math.PI / 360;
+    const p = (wi) => `${n(a.ort[0] + r * Math.cos(wi))} ${n(T - a.ort[1] - r * Math.sin(wi))}`;
+    return `M${a.ort[0]} ${y(a.ort[1])}L${p(w + h)}A${r} ${r} 0 0 1 ${p(w - h)}Z`;
+  };
+  const fokus = el.contains(document.activeElement), ln = (kl, l) => `<line class="${kl}" x1="${l[0]}" y1="${y(l[1])}" x2="${l[2]}" y2="${y(l[3])}"/>`;
+  // Leuchten der Variante: liegen über den Blickkegeln, damit man sie anklicken kann
+  const lampen = variante().gruppen.filter((g) => g.plan && regelbar(g)).map((g) => {
+    const p = g.plan, punkte = (p.punkte || []).map((q) => `M${q[0]} ${y(q[1])}h0`).join("");      // Strich der Länge 0 = Punkt fester Größe
+    return `<g class="lampe" data-g="${g.id}"><title>${g.name} – Klick schaltet ein oder aus</title>` +
+      (p.felder || []).map((f) => `<rect class="feld" x="${f[0]}" y="${y(f[1] + f[3])}" width="${f[2]}" height="${f[3]}" rx=".04"/>`).join("") +
+      (p.punkte || []).map((q) => `<circle class="glut" clip-path="url(#raumRand)" cx="${q[0]}" cy="${y(q[1])}" r="1.1"/>`).join("") +
+      (p.ziele || []).map((z) => ln("strahl", z)).join("") +
+      (p.linien || []).map((l) => ln("bandglut", l) + ln("band", l) + ln("treffer", l)).join("") +
+      (punkte ? `<path class="saum" d="${punkte}"/><path class="licht" d="${punkte}"/><path class="treffer" d="${punkte}"/>` : "") + "</g>";
+  }).join("");
+  let s = `<svg viewBox="${-R} ${-R} ${n(W + 2 * R)} ${n(T + 2 * R)}" role="group" aria-label="Grundriss mit den Kamerastandorten">`;
+  s += `<defs><clipPath id="raumRand"><rect x="0" y="0" width="${W}" height="${T}"/></clipPath></defs>`;      // der Lichtschein endet an den Wänden
+  s += `<defs><radialGradient id="lampGlut"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd9a8" stop-opacity=".3"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient></defs>`;
+  if (akt) s += `<defs><radialGradient id="kegelGlut" gradientUnits="userSpaceOnUse" cx="${akt.ort[0]}" cy="${y(akt.ort[1])}" r="3.8"><stop offset="0" stop-color="#ff7d1f" stop-opacity=".85"/><stop offset=".55" stop-color="#ff7d1f" stop-opacity=".3"/><stop offset="1" stop-color="#ff7d1f" stop-opacity="0"/></radialGradient></defs>`;
+  s += `<rect class="boden" x="0" y="0" width="${W}" height="${T}"/><rect class="bruest" x="0" y="0" width="${W}" height="${n(T - G.bruestung)}"/>`;
+  s += G.moebel.map((m) => kasten(m, "moebel")).join("");
+  s += G.tische.map((m) => kasten(m, "tisch") + `<text class="tname" x="${n(m.x + 0.5)}" y="${y(m.y + m.dy / 2)}">${m.id}</text>`).join("");
+  s += G.stuetzen.map((p) => `<circle class="stuetze" cx="${p.x}" cy="${y(p.y)}" r="${n(p.d / 2)}"/>`).join("");
+  s += `<path class="wand" d="M0 0V${T}H${G.tuer[0]}M${G.tuer[1]} ${T}H${W}V0"/><path class="glas" d="M0 0H${W}"/><path class="tuer" d="M${G.tuer[0]} ${T}H${G.tuer[1]}"/>`;
+  // die gewählte Kamera zuletzt: Sie liegt oben, ihr langer Kegel fängt aber keine Klicks ab
+  s += liste.filter((a) => a !== akt).concat(akt ? [akt] : []).map((a) => {
+    const an = a === akt;
+    return `<g class="kam${an ? " an" : ""}" data-k="${a.kamera}" tabindex="0" role="button" aria-pressed="${an}" aria-label="Ansicht: ${a.name}"><title>${a.name}</title>` +
+      `<path class="kegel" d="${kegel(a, an ? 3.8 : 2.2)}"/><circle class="punkt" cx="${a.ort[0]}" cy="${y(a.ort[1])}" r=".26"/></g>`;
+  }).join("") + `<g aria-hidden="true">${lampen}</g></svg>`;
+  const prozent = (x) => ((x + R) / (W + 2 * R) * 100).toFixed(1) + "%";
+  s += `<span class="planlabel oben" style="left:50%">Fensterfront</span><span class="planlabel unten" style="left:${prozent((G.tuer[0] + G.tuer[1]) / 2)}">Tür</span><span class="planlabel unten" style="left:50%">Flur</span>`;
+  el.hidden = false;
+  el.innerHTML = s;
+  el.querySelectorAll(".kam").forEach((g) => {
+    g.addEventListener("click", () => ansichtSetzen(g.dataset.k));
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ansichtSetzen(g.dataset.k); } });
+  });
+  if (fokus) { const g = el.querySelector(".kam.an"); if (g) g.focus(); }
+  planLichtZeigen(faktoren());
+}
+/* Leuchten im Lageplan nach der Reglerstellung färben: an oder aus, wie hell, welche Lichtfarbe */
+const FARBSTUFEN = [[2200, 255, 171, 94], [3830, 255, 217, 176], [4870, 255, 243, 230], [6500, 223, 233, 255]];   // wie die Bahn des Reglers "Lichtfarbe"
+function lichtFarbe(k) {
+  const s = FARBSTUFEN;
+  k = Math.min(s[s.length - 1][0], Math.max(s[0][0], k));
+  let i = 0;
+  while (i < s.length - 2 && s[i + 1][0] <= k) i++;
+  const f = (k - s[i][0]) / (s[i + 1][0] - s[i][0]);
+  return "rgb(" + [1, 2, 3].map((j) => Math.round(s[i][j] + (s[i + 1][j] - s[i][j]) * f)).join(",") + ")";
+}
+function planLichtZeigen(f) {
+  const gruppen = variante().gruppen;
+  document.querySelectorAll("#plan .lampe").forEach((el) => {
+    const i = gruppen.findIndex((g) => g.id === el.dataset.g), w = i < 0 ? 0 : Math.min(1, f[i].an ?? f[i].hell);
+    const merk = w.toFixed(2) + "|" + (Z.kelvin[el.dataset.g] || 0);
+    if (el.dataset.merk === merk) return;
+    el.dataset.merk = merk;
+    el.classList.toggle("an", w > 0);
+    el.style.setProperty("--w", w.toFixed(2));
+    el.style.setProperty("--lf", lichtFarbe(Z.kelvin[el.dataset.g] || 2700));
+  });
+}
+/* Klick auf eine Leuchte im Lageplan: Gruppe ein- oder ausschalten und ihre Zeile in der Liste zeigen */
+function gruppeSchalten(id) {
+  Z.an[id] = !Z.an[id];
+  if (Z.stimmung) { Z.stimmung = null; wahlZeigen(); }
+  gruppenZeigen(); merken(); zeichnen();
+  const zeile = document.querySelector(`.gruppe[data-g="${id}"]`);
+  if (!zeile) return;
+  zeile.scrollIntoView({ block: "center", behavior: "smooth" });
+  zeile.classList.add("zeig");
+  setTimeout(() => zeile.classList.remove("zeig"), 1400);
+}
+
+/* Tageszeit-Regler: an jeder Stufe ein Zeichen; dazwischen stufenlos */
+function zeitBauen() {
+  const T = M.tageszeiten, r = $("#tz"), el = $("#tzMarken");
+  r.max = Math.max(1, T.length - 1);
+  r.disabled = T.length < 2;
+  el.innerHTML = "";
+  T.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "zeitmarke"; b.title = t.name; b.setAttribute("aria-label", t.name);
+    b.style.setProperty("--s", T.length > 1 ? i / (T.length - 1) : 0);
+    b.innerHTML = zeichen(t.himmel >= 0.3 ? "tag" : t.himmel >= 1e-3 ? "daemmerung" : "abend");
+    b.addEventListener("click", () => zeitSetzen(i, true));
+    el.appendChild(b);
+  });
+  r.addEventListener("input", () => zeitSetzen(Number(r.value), false));
+  r.addEventListener("change", () => { const p = Number(r.value), nah = Math.round(p); zeitSetzen(Math.abs(p - nah) < 0.07 ? nah : p, true); });   // nahe einer Stufe rastet der Regler ein
+}
+function zeitSetzen(p, fest) {
+  const T = M.tageszeiten;
+  Z.tzPos = Math.min(T.length - 1, Math.max(0, p));
+  Z.tz = T[Math.round(Z.tzPos)].id;
+  kameraRechnen(); zeitZeigen(); kameraZeigen();
+  if (fest) merken();
+  zeichnen();
+}
+function zeitZeigen() {
+  const T = M.tageszeiten, p = Z.tzPos ?? 0, r = $("#tz"), nah = Math.round(p), i = Math.max(0, Math.min(T.length - 2, Math.floor(p)));
+  const name = Math.abs(p - nah) < 0.07 || T.length < 2 ? T[nah].name : `${T[i].name} – ${T[i + 1].name}`;
+  r.value = p; fuell(r);
+  r.setAttribute("aria-valuetext", name);
+  $("#tzName").textContent = name;
+  [...$("#tzMarken").children].forEach((b, j) => b.classList.toggle("an", Math.abs(p - j) < 0.07));
+}
+
+/* Belichtung und Weißabgleich = Vorgabe der Tageszeit + Zuschlag der Stimmung + Verstellung von Hand.
+   Der Zuschlag gilt für Stimmungen ohne Deckenlicht und nur, solange kein Tageslicht den Raum bestimmt:
+   Zum hellen Tag hin läuft er aus. So bleibt eine Stimmung richtig belichtet, wenn man die Tageszeit verschiebt. */
+function nachtAnteil(p = Z.tzPos ?? 0) {
+  const n = M.tageszeiten.findIndex((t) => t.himmel < 0.01);          // erste Stufe ohne nennenswertes Tageslicht
+  return n <= 0 ? 1 : Math.min(1, Math.max(0, p / n));
+}
+function kameraRechnen() {
+  const t = tageszeit(), zuschlag = Z.belSn > 0 ? Z.belS * Math.min(1, nachtAnteil() / Z.belSn) : Z.belS;
+  Z.bel = Math.min(9, Math.max(-1, Math.round((t.belichtung + zuschlag + Z.belH) * 100) / 100));
+  Z.wb = Math.min(8000, Math.max(2500, Math.round((t.weissabgleich_k + Z.wbH) / 10) * 10));
+}
+function belichtungDerStimmung(id, handWeg) {
+  const st = variante().stimmungen.find((x) => x.id === id), T = M.tageszeiten, i = st ? Math.max(0, T.findIndex((t) => t.id === st.tageszeit)) : 0;
+  Z.belS = st && st.belichtung != null ? st.belichtung - T[i].belichtung : 0;
+  Z.belSn = nachtAnteil(i);
+  if (handWeg) Z.belH = 0;
+  kameraRechnen();
+}
+function kameraZeigen() {
+  const b = $("#bel"), w = $("#wb");
+  b.value = Z.bel; fuell(b); $("#belw").textContent = (Z.bel >= 0 ? "+" : "") + zahl(Z.bel, 1);
+  w.value = Z.wb; fuell(w); $("#wbw").textContent = zahl(Z.wb) + " K";
+}
+
+function stimmungenZeigen() {
   const v = variante();
-  knoepfe("#varianten", M.varianten.map((x, i) => ({ id: i, name: x.name })), Z.v, varianteSetzen);
-  knoepfe("#ansichten", M.ansichten.filter((a) => v.ansichten.includes(a.kamera)).map((a) => ({ id: a.kamera, name: a.name })), Z.a, (a) => { Z.a = a; merken(); leisteZeigen(); bilderLaden(); });
-  knoepfe("#tageszeiten", M.tageszeiten, Z.tz, (t) => { tageszeitSetzen(t); leisteZeigen(); zeichnen(); });
   knoepfe("#stimmungen", v.stimmungen.concat([{ id: "_aus", name: "Alles aus" }]), Z.stimmung, (s) => {
     stimmungSetzen(s);
-    const st = v.stimmungen.find((x) => x.id === s);   // Stimmungen ohne Deckenlicht bringen eine hellere Belichtung mit, alle anderen den Standard der Tageszeit
-    Z.bel = st && st.belichtung != null ? st.belichtung : tageszeit().belichtung; kameraZeigen();
-    gruppenZeigen(); leisteZeigen(); zeichnen();
+    belichtungDerStimmung(s, true);      // Stimmungen ohne Deckenlicht bringen eine hellere Belichtung mit
+    kameraZeigen(); gruppenZeigen(); wahlZeigen(); zeichnen();
   });
-  setupsZeigen();
-  $("#beschreibung").textContent = v.beschreibung || "";
+}
+function wahlZeigen() { stimmungenZeigen(); setupsZeigen(); }
+function leisteZeigen() {
+  const v = variante();
+  variantenZeigen(); planZeigen(); zeitZeigen(); wahlZeigen();
+  $("#vTitel").textContent = v.name;
+  const p = $("#beschreibung"), mehr = $("#mehr");
+  p.textContent = v.beschreibung || "";
+  mehr.hidden = !p.classList.contains("offen") && p.scrollHeight <= p.clientHeight + 2;     // "mehr" nur, wenn Text abgeschnitten ist
   const platzhalter = v.gruppen.some((g) => g.art === "neu" && !g.echt);
   $("#hinweis").textContent = (platzhalter ? "Die neuen Leuchten dieser Variante sind Platzhalter mit angenommenen Werten, keine Produkte. " : "") +
     "Die Helligkeit des Bestands ist geschätzt; ein Vergleichswert mit einem Luxmeter auf dem Tisch würde sie absichern.";
-}
-function tageszeitSetzen(id) {
-  Z.tz = id;
-  const t = tageszeit();
-  Z.bel = t.belichtung; Z.wb = t.weissabgleich_k;
-  kameraZeigen(); merken();
 }
 function stimmungSetzen(id) {
   const v = variante(), s = v.stimmungen.find((x) => x.id === id);
@@ -601,11 +1015,14 @@ function stimmungSetzen(id) {
 function varianteSetzen(i) {
   Z.v = i;
   Z.opt = {};
-  const v = variante();
+  const v = variante(), T = M.tageszeiten;
   if (!v.ansichten.includes(Z.a)) Z.a = v.ansichten[0];
   const s = v.stimmungen.find((x) => x.id === Z.stimmung) || v.stimmungen[0];
+  if (Z.tzPos == null) { Z.tzPos = Math.max(0, T.findIndex((t) => t.id === (s ? s.tageszeit : ""))); Z.tz = T[Z.tzPos].id; }
   stimmungSetzen(s ? s.id : "_aus");
-  if (!Z.tz) tageszeitSetzen(s ? s.tageszeit : M.tageszeiten[0].id);
+  belichtungDerStimmung(s ? s.id : "_aus", false);
+  const p = $("#beschreibung");
+  p.classList.remove("offen"); $("#mehr").textContent = "mehr"; $("#mehr").setAttribute("aria-expanded", "false");
   leisteZeigen(); gruppenZeigen(); autoZeigen(); kameraZeigen();
   bilderLaden();
 }
@@ -623,35 +1040,35 @@ function gruppenZeigen() {
       el.appendChild(h);
     }
     const d = document.createElement("div"), o = lampe(g);
-    d.className = "gruppe";
+    d.className = "gruppe"; d.dataset.g = g.id;
     const teile = [];
     if (o.anzahl != null) teile.push(`${zahl(o.anzahl, o.einheit === "m" ? 1 : 0)} ${o.einheit}`);
     if (o.lichtstrom_lm) teile.push(`${zahl(o.lichtstrom_lm)} lm`);
     if (o.leistung_w != null) teile.push(`${zahl(o.leistung_w)} W`);
     if (o.montage) teile.push(o.montage);
-    if (o.preis_eur != null) teile.push(zahl(o.preis_eur, 2) + " €");
     const quellen = [].concat(o.bezugsquelle || []);
     const links = quellen.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">Produktseite${quellen.length > 1 ? " " + (i + 1) : ""}</a>`).join(" · ");
     const marken = (g.art === "bestand" ? '<span class="marke">Bestand</span>' : "") + (g.art === "neu" && !o.echt ? '<span class="marke">Platzhalter</span>' : "") +
       (g.kandidat ? '<span class="marke">zur Auswahl</span>' : "") +
       (o.smart ? `<span class="marke">${o.lampe_kurz ? "Smart über die Lampe" : "Smart Home"}: ${o.smart}</span>` : o.smart === false ? '<span class="marke">nicht smart</span>' : "");
+    const preis = g.art === "neu" && o.preis_eur != null ? `<span class="preis">${zahl(o.preis_eur, 2)} €</span>` : "";
     const auswahl = g.optionen ? `<div class="zeile immer"><label for="lampe_${g.id}">Lampe</label><select id="lampe_${g.id}">` +
       g.optionen.map((x, i) => `<option value="${i}"${i === (Z.opt[g.id] || 0) ? " selected" : ""}>${x.lampe_kurz || x.leuchte} · ${zahl(x.lichtstrom_lm)} lm · ${zahl(x.preis_eur, 2)} €</option>`).join("") + "</select></div>" : "";
-    d.innerHTML = `<div class="kopf"><input type="checkbox" id="an_${g.id}"><label for="an_${g.id}">${g.name}</label></div>
-      <div class="zusatz">${o.leuchte ? o.leuchte + " · " : ""}${teile.join(" · ")}${marken}${links ? "<br>" + links : ""}</div>${auswahl}
+    d.innerHTML = `<div class="kopf"><label for="an_${g.id}">${g.name}</label>${preis}<input type="checkbox" role="switch" class="schalter" id="an_${g.id}"></div>
+      <div class="zusatz">${o.leuchte ? o.leuchte + " · " : ""}${teile.join(" · ")}${links ? " · " + links : ""}</div>${marken ? `<div class="marken">${marken}</div>` : ""}${auswahl}
       <div class="zeile"><label for="dim_${g.id}">Helligkeit</label><input type="range" id="dim_${g.id}" min="0" max="100" step="5"><output></output></div>
-      <div class="zeile"><label for="k_${g.id}">Lichtfarbe</label><input type="range" id="k_${g.id}" min="2200" max="6500" step="100"><output></output></div>`;
+      <div class="zeile"><label for="k_${g.id}">Lichtfarbe</label><input type="range" class="farbe" id="k_${g.id}" min="2200" max="6500" step="100"><output></output></div>`;
     if (o.annahmen) d.querySelector(".zusatz").title = "Annahmen: " + o.annahmen;
     const [an, dim, k] = d.querySelectorAll("input"), [dimW, kW] = d.querySelectorAll("output"), sel = d.querySelector("select");
-    const zeigen = () => { an.checked = Z.an[g.id]; d.classList.toggle("aus", !Z.an[g.id]); dim.value = Math.round(Z.dim[g.id] * 100); k.value = Z.kelvin[g.id]; dimW.textContent = dim.value + " %"; kW.textContent = zahl(Z.kelvin[g.id]) + " K"; };
+    const zeigen = () => { an.checked = Z.an[g.id]; d.classList.toggle("aus", !Z.an[g.id]); dim.value = Math.round(Z.dim[g.id] * 100); fuell(dim); k.value = Z.kelvin[g.id]; dimW.textContent = dim.value + " %"; kW.textContent = zahl(Z.kelvin[g.id]) + " K"; };
     zeigen();
-    const frei = () => { if (Z.stimmung) { Z.stimmung = null; leisteZeigen(); } zeigen(); merken(); zeichnen(); };
+    const frei = () => { if (Z.stimmung) { Z.stimmung = null; wahlZeigen(); } zeigen(); merken(); zeichnen(); };
     an.addEventListener("change", () => { Z.an[g.id] = an.checked; frei(); });
     dim.addEventListener("input", () => { Z.dim[g.id] = dim.value / 100; Z.an[g.id] = dim.value > 0; frei(); });
     k.addEventListener("input", () => { Z.kelvin[g.id] = Number(k.value); frei(); });
     k.addEventListener("dblclick", () => { Z.kelvin[g.id] = g.kelvin; frei(); });
     k.title = "Doppelklick: zurück auf " + zahl(g.kelvin) + " K (so gerechnet)";
-    if (sel) sel.addEventListener("change", () => { Z.opt[g.id] = Number(sel.value); if (Z.stimmung) { Z.stimmung = null; leisteZeigen(); } gruppenZeigen(); merken(); zeichnen(); });
+    if (sel) sel.addEventListener("change", () => { Z.opt[g.id] = Number(sel.value); if (Z.stimmung) { Z.stimmung = null; wahlZeigen(); } gruppenZeigen(); merken(); zeichnen(); });
     el.appendChild(d);
   });
 }
@@ -666,7 +1083,7 @@ function setupPruefen(s) {
   for (const [id, e] of Object.entries(s.g && typeof s.g === "object" ? s.g : {}).slice(0, 64)) {
     if (Array.isArray(e)) g[id] = [zahlIn(e[0], 0.05, 1, 1), zahlIn(e[1], 2200, 6500, null), Math.floor(zahlIn(e[2], 0, 8, 0))];
   }
-  return { n: String(s.n || "Setup").slice(0, 60), v: s.v, tz: typeof s.tz === "string" ? s.tz : null, a: typeof s.a === "string" ? s.a : null,
+  return { n: String(s.n || "Setup").slice(0, 60), v: s.v, tz: typeof s.tz === "string" ? s.tz : null, tp: zahlIn(s.tp, 0, 16, null), a: typeof s.a === "string" ? s.a : null,
            bel: zahlIn(s.bel, -1, 9, null), wb: zahlIn(s.wb, 2500, 8000, null), g };
 }
 function setupsLesen() {
@@ -675,20 +1092,23 @@ function setupsLesen() {
 function setupsSchreiben(liste) {
   try { localStorage.setItem(SETUP_SPEICHER, JSON.stringify(liste)); return true; } catch (e) { return false; }
 }
-/* Aktuelle Einstellung: Variante, Tageszeit, Kamera und je eingeschalteter Gruppe Helligkeit, Lichtfarbe, Lampenwahl. */
+/* Aktuelle Einstellung: Variante, Tageszeit (Stufe und Stellung des Reglers), Kamera und je eingeschalteter Gruppe
+   Helligkeit, Lichtfarbe, Lampenwahl. */
 function setupAufnehmen(name) {
   const v = variante(), g = {};
   v.gruppen.filter(regelbar).forEach((x) => { if (Z.an[x.id]) g[x.id] = [Math.round(Z.dim[x.id] * 100) / 100, Z.kelvin[x.id], Z.opt[x.id] || 0]; });
-  return { n: name, v: v.id, tz: Z.tz, a: Z.a, bel: Z.bel, wb: Z.wb, g };
+  return { n: name, v: v.id, tz: Z.tz, tp: Math.round(Z.tzPos * 100) / 100, a: Z.a, bel: Z.bel, wb: Z.wb, g };
 }
 function setupAnwenden(roh, ausLink) {
   const s = setupPruefen(roh), i = s ? M.varianten.findIndex((x) => x.id === s.v) : -1;
   if (i < 0) { setupHinweis("Dieses Setup passt zu keiner Variante dieser Seite."); return false; }
-  const neuLaden = i !== Z.v || !bereit, altA = Z.a;
+  const neuLaden = i !== Z.v || !bereit, altA = Z.a, T = M.tageszeiten;
   Z.v = i; Z.opt = {};
-  const v = variante();
-  if (s.tz && M.tageszeiten.some((t) => t.id === s.tz)) Z.tz = s.tz;
-  if (!Z.tz) Z.tz = M.tageszeiten[0].id;
+  const v = variante(), iTz = T.findIndex((t) => t.id === s.tz);
+  if (s.tp != null && iTz >= 0 && Math.round(s.tp) === iTz) Z.tzPos = Math.min(T.length - 1, s.tp);    // Stellung zwischen den Stufen
+  else if (iTz >= 0) Z.tzPos = iTz;
+  else if (Z.tzPos == null) Z.tzPos = 0;
+  Z.tz = T[Math.round(Z.tzPos)].id;
   Z.a = v.ansichten.includes(s.a) ? s.a : v.ansichten.includes(Z.a) ? Z.a : v.ansichten[0];
   v.gruppen.filter(regelbar).forEach((x) => {
     const e = s.g[x.id];
@@ -697,8 +1117,11 @@ function setupAnwenden(roh, ausLink) {
     Z.kelvin[x.id] = e && e[1] ? e[1] : x.kelvin;
     Z.opt[x.id] = e && x.optionen && x.optionen[e[2]] ? e[2] : 0;
   });
-  Z.bel = s.bel != null ? s.bel : tageszeit().belichtung;
-  Z.wb = s.wb != null ? s.wb : tageszeit().weissabgleich_k;
+  const t = tageszeit();                                   // das Setup nennt Belichtung und Weißabgleich als feste Werte
+  Z.belS = 0; Z.belSn = 0;
+  Z.belH = (s.bel != null ? s.bel : t.belichtung) - t.belichtung;
+  Z.wbH = (s.wb != null ? s.wb : t.weissabgleich_k) - t.weissabgleich_k;
+  kameraRechnen();
   Z.stimmung = "eigen:" + s.n;
   leisteZeigen(); gruppenZeigen(); autoZeigen(); kameraZeigen(); merken();
   if (neuLaden || Z.a !== altA) bilderLaden(); else zeichnen();
@@ -714,7 +1137,7 @@ function setupSpeichern() {
   Z.stimmung = "eigen:" + name;
   $("#setupName").value = "";
   setupHinweis(`„${name}“ gespeichert.`);
-  leisteZeigen();
+  wahlZeigen();
 }
 function setupLink(s) {
   const code = btoa(unescape(encodeURIComponent(JSON.stringify(s)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -753,12 +1176,8 @@ function setupsZeigen() {
     el.appendChild(d);
   });
 }
-function kameraZeigen() {
-  $("#bel").value = Z.bel; $("#belw").textContent = (Z.bel >= 0 ? "+" : "") + zahl(Z.bel, 1);
-  $("#wb").value = Z.wb; $("#wbw").textContent = zahl(Z.wb) + " K";
-}
 function merken() {
-  try { localStorage.setItem("mischpult", JSON.stringify({ v: variante().id, a: Z.a, tz: Z.tz })); } catch (e) { /* ohne Speicher geht es auch */ }
+  try { localStorage.setItem("mischpult", JSON.stringify({ v: variante().id, a: Z.a, tz: Z.tz, tp: Z.tzPos })); } catch (e) { /* ohne Speicher geht es auch */ }
 }
 
 async function start() {
@@ -771,16 +1190,35 @@ async function start() {
   gl = $("#bild").getContext("webgl2", { antialias: false });
   if (!gl) { fehler("Dieser Browser unterstützt WebGL 2 nicht. Bitte einen aktuellen Browser verwenden."); return; }
   try { glAufbau(); await lutLaden(); } catch (e) { fehler("Die Grafik lässt sich nicht einrichten: " + e.message); return; }
-  $("#stand").textContent = `Daten vom ${M.stand} · Bildwirkung ${M.lut.name}`;
+  $("#stand").textContent = `Stand der Daten: ${M.stand}`;
+  $("#stand").title = `Bildwirkung wie in Blender: ${M.lut.name}`;
   let alt = {};
   try { alt = JSON.parse(localStorage.getItem("mischpult") || "{}"); } catch (e) { /* egal */ }
-  const i = M.varianten.findIndex((v) => v.id === alt.v);
+  const i = M.varianten.findIndex((v) => v.id === alt.v), T = M.tageszeiten;
   Z.a = alt.a || null;
-  if (alt.tz && M.tageszeiten.some((t) => t.id === alt.tz)) tageszeitSetzen(alt.tz);
-  $("#bel").addEventListener("input", (e) => { Z.bel = Number(e.target.value); kameraZeigen(); zeichnen(); });
-  $("#wb").addEventListener("input", (e) => { Z.wb = Number(e.target.value); kameraZeigen(); zeichnen(); });
+  // zuletzt gewählte Tageszeit: Stellung des Reglers, sonst die gespeicherte Stufe
+  const iTz = T.findIndex((t) => t.id === alt.tz);
+  if (typeof alt.tp === "number" && isFinite(alt.tp)) Z.tzPos = Math.min(T.length - 1, Math.max(0, alt.tp));
+  else if (iTz >= 0) Z.tzPos = iTz;
+  if (Z.tzPos != null) Z.tz = T[Math.round(Z.tzPos)].id;
+  zeitBauen();
+  document.addEventListener("input", (e) => { if (e.target.type === "range") fuell(e.target); });
+  $("#bel").addEventListener("input", (e) => { Z.belH += Number(e.target.value) - Z.bel; kameraRechnen(); kameraZeigen(); zeichnen(); });
+  $("#wb").addEventListener("input", (e) => { Z.wbH += Number(e.target.value) - Z.wb; kameraRechnen(); kameraZeigen(); zeichnen(); });
   $("#auto").addEventListener("click", belichtungAnpassen);
-  $("#belStandard").addEventListener("click", () => { Z.bel = tageszeit().belichtung; kameraZeigen(); zeichnen(); });
+  $("#belStandard").addEventListener("click", () => { Z.belH = 0; Z.wbH = 0; kameraRechnen(); kameraZeigen(); zeichnen(); });
+  const zeigen = (wo, id, an) => document.querySelectorAll(`${wo}[data-g="${id}"]`).forEach((x) => x.classList.toggle("zeig", an));
+  $("#plan").addEventListener("click", (e) => { const l = e.target.closest(".lampe"); if (l) gruppeSchalten(l.dataset.g); });
+  for (const [ereignis, an] of [["mouseover", true], ["mouseout", false]]) {      // Maus über Leuchte oder Zeile: das Gegenstück hervorheben
+    $("#plan").addEventListener(ereignis, (e) => { const l = e.target.closest(".lampe"); if (l) zeigen(".gruppe", l.dataset.g, an); });
+    $("#gruppen").addEventListener(ereignis, (e) => { const z = e.target.closest(".gruppe"); if (z && (an || !z.contains(e.relatedTarget))) zeigen("#plan .lampe", z.dataset.g, an); });
+  }
+  $("#ansichtZurueck").addEventListener("click", () => ansichtWeiter(-1));
+  $("#ansichtVor").addEventListener("click", () => ansichtWeiter(1));
+  $("#mehr").addEventListener("click", () => {
+    const auf = $("#beschreibung").classList.toggle("offen");
+    $("#mehr").textContent = auf ? "weniger" : "mehr"; $("#mehr").setAttribute("aria-expanded", String(auf));
+  });
   const vg = $("#vergleich"), halten = (an) => { if (Z.nurBestand !== an) { Z.nurBestand = an; vg.setAttribute("aria-pressed", String(an)); zeichnen(); } };
   vg.addEventListener("pointerdown", () => halten(true));
   for (const e of ["pointerup", "pointerleave", "pointercancel", "blur"]) vg.addEventListener(e, () => halten(false));

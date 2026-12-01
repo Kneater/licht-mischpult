@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-01 11:09",
- "marke": 1796119740,
+ "stand": "2026-12-01 13:42",
+ "marke": 1796128920,
  "auto_ziel": 0.08897,
  "lut": {
   "datei": "lut.png",
@@ -380,19 +380,43 @@
  "ansichten": [
   {
    "kamera": "Ansicht_Tuer",
-   "name": "Von der Tür"
+   "name": "Von der Tür",
+   "ort": [
+    1.55,
+    0.45
+   ],
+   "blick_grad": 42.3,
+   "oeffnung_grad": 91.0
   },
   {
    "kamera": "Ansicht_Fensterecke",
-   "name": "Von der Fensterecke"
+   "name": "Von der Fensterecke",
+   "ort": [
+    0.9,
+    7.6
+   ],
+   "blick_grad": -39.7,
+   "oeffnung_grad": 91.0
   },
   {
    "kamera": "K4",
-   "name": "Zur Fensterfront"
+   "name": "Zur Fensterfront",
+   "ort": [
+    5.07,
+    4.01
+   ],
+   "blick_grad": 89.9,
+   "oeffnung_grad": 107.0
   },
   {
    "kamera": "K1",
-   "name": "Zur Betonwand"
+   "name": "Zur Betonwand",
+   "ort": [
+    4.95,
+    4.15
+   ],
+   "blick_grad": 179.0,
+   "oeffnung_grad": 107.0
   }
  ],
  "regionen": [
@@ -438,6 +462,34 @@
      "lux": {
       "tisch_a": 202.7,
       "tisch_b": 11.3
+     },
+     "plan": {
+      "felder": [
+       [
+        0.8,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        3.8,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        7.55,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        10.64,
+        0.64,
+        1.51,
+        0.26
+       ]
+      ]
      }
     },
     {
@@ -454,6 +506,34 @@
      "lux": {
       "tisch_a": 106.1,
       "tisch_b": 120.1
+     },
+     "plan": {
+      "felder": [
+       [
+        0.8,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        3.8,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        7.55,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        10.64,
+        4.05,
+        1.51,
+        0.26
+       ]
+      ]
      }
     },
     {
@@ -470,6 +550,34 @@
      "lux": {
       "tisch_a": 8.8,
       "tisch_b": 143.6
+     },
+     "plan": {
+      "felder": [
+       [
+        0.74,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        3.74,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        7.49,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        10.58,
+        7.58,
+        1.62,
+        0.14
+       ]
+      ]
      }
     },
     {
@@ -558,6 +666,34 @@
      "lux": {
       "tisch_a": 199.7,
       "tisch_b": 11.2
+     },
+     "plan": {
+      "felder": [
+       [
+        0.8,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        3.8,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        7.55,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        10.64,
+        0.64,
+        1.51,
+        0.26
+       ]
+      ]
      }
     },
     {
@@ -574,6 +710,34 @@
      "lux": {
       "tisch_a": 104.8,
       "tisch_b": 119.1
+     },
+     "plan": {
+      "felder": [
+       [
+        0.8,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        3.8,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        7.55,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        10.64,
+        4.05,
+        1.51,
+        0.26
+       ]
+      ]
      }
     },
     {
@@ -590,6 +754,34 @@
      "lux": {
       "tisch_a": 8.7,
       "tisch_b": 141.8
+     },
+     "plan": {
+      "felder": [
+       [
+        0.74,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        3.74,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        7.49,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        10.58,
+        7.58,
+        1.62,
+        0.14
+       ]
+      ]
      }
     },
     {
@@ -633,7 +825,27 @@
       "tisch_b": 32.7
      },
      "hersteller": null,
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "punkte": [
+       [
+        0.3,
+        4.28
+       ],
+       [
+        2.95,
+        8.0
+       ],
+       [
+        7.55,
+        8.0
+       ],
+       [
+        7.3,
+        0.4
+       ]
+      ]
+     }
     },
     {
      "id": "K_regal_band",
@@ -658,7 +870,23 @@
       "tisch_b": 11.6
      },
      "hersteller": null,
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "linien": [
+       [
+        8.87,
+        0.92,
+        8.87,
+        3.4
+       ],
+       [
+        8.87,
+        5.1,
+        8.87,
+        7.6
+       ]
+      ]
+     }
     },
     {
      "id": "K_voute",
@@ -683,7 +911,17 @@
       "tisch_b": 29.2
      },
      "hersteller": null,
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "linien": [
+       [
+        0.1,
+        6.12,
+        8.6,
+        6.12
+       ]
+      ]
+     }
     },
     {
      "id": "K_tischleuchten",
@@ -708,7 +946,27 @@
       "tisch_b": 48.6
      },
      "hersteller": null,
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "punkte": [
+       [
+        3.5,
+        2.17
+       ],
+       [
+        5.7,
+        2.17
+       ],
+       [
+        3.4,
+        6.03
+       ],
+       [
+        5.6,
+        6.03
+       ]
+      ]
+     }
     }
    ],
    "stimmungen": [
@@ -806,6 +1064,34 @@
      "lux": {
       "tisch_a": 202.2,
       "tisch_b": 11.3
+     },
+     "plan": {
+      "felder": [
+       [
+        0.8,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        3.8,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        7.55,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        10.64,
+        0.64,
+        1.51,
+        0.26
+       ]
+      ]
      }
     },
     {
@@ -822,6 +1108,34 @@
      "lux": {
       "tisch_a": 105.9,
       "tisch_b": 120.0
+     },
+     "plan": {
+      "felder": [
+       [
+        0.8,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        3.8,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        7.55,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        10.64,
+        4.05,
+        1.51,
+        0.26
+       ]
+      ]
      }
     },
     {
@@ -838,6 +1152,34 @@
      "lux": {
       "tisch_a": 8.7,
       "tisch_b": 143.4
+     },
+     "plan": {
+      "felder": [
+       [
+        0.74,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        3.74,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        7.49,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        10.58,
+        7.58,
+        1.62,
+        0.14
+       ]
+      ]
      }
     },
     {
@@ -884,7 +1226,27 @@
       "tisch_b": 11.3
      },
      "hersteller": "IKEA",
-     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)"
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "plan": {
+      "punkte": [
+       [
+        1.95,
+        8.02
+       ],
+       [
+        5.95,
+        8.02
+       ],
+       [
+        7.3,
+        0.4
+       ],
+       [
+        2.2,
+        0.28
+       ]
+      ]
+     }
     },
     {
      "id": "K_wandstrahler",
@@ -912,7 +1274,35 @@
       "tisch_b": 2.9
      },
      "hersteller": "IKEA",
-     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)"
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "plan": {
+      "punkte": [
+       [
+        0.36,
+        4.28
+       ]
+      ],
+      "ziele": [
+       [
+        0.42,
+        4.34,
+        0.0,
+        5.0
+       ],
+       [
+        0.43,
+        4.3,
+        0.0,
+        5.9
+       ],
+       [
+        0.44,
+        4.26,
+        0.0,
+        6.9
+       ]
+      ]
+     }
     },
     {
      "id": "K_stuetzenstrahler",
@@ -940,7 +1330,35 @@
       "tisch_b": 5.5
      },
      "hersteller": "IKEA",
-     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)"
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "plan": {
+      "punkte": [
+       [
+        3.05,
+        8.02
+       ]
+      ],
+      "ziele": [
+       [
+        3.11,
+        7.98,
+        3.48,
+        7.96
+       ],
+       [
+        3.02,
+        7.96,
+        2.6,
+        7.3
+       ],
+       [
+        3.1,
+        7.95,
+        4.3,
+        7.3
+       ]
+      ]
+     }
     },
     {
      "id": "K_klemmspots",
@@ -968,7 +1386,53 @@
       "tisch_b": 5.7
      },
      "hersteller": "IKEA",
-     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)"
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "plan": {
+      "punkte": [
+       [
+        8.6,
+        1.3
+       ],
+       [
+        8.6,
+        2.8
+       ],
+       [
+        8.6,
+        5.5
+       ],
+       [
+        8.6,
+        7.0
+       ]
+      ],
+      "ziele": [
+       [
+        8.6,
+        1.3,
+        8.0,
+        1.3
+       ],
+       [
+        8.6,
+        2.8,
+        8.0,
+        2.8
+       ],
+       [
+        8.6,
+        5.5,
+        8.0,
+        5.5
+       ],
+       [
+        8.6,
+        7.0,
+        8.0,
+        7.0
+       ]
+      ]
+     }
     },
     {
      "id": "K_regal_band",
@@ -995,7 +1459,23 @@
       "tisch_b": 1.6
      },
      "hersteller": "IKEA",
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "linien": [
+       [
+        8.87,
+        0.92,
+        8.87,
+        2.42
+       ],
+       [
+        8.87,
+        5.1,
+        8.87,
+        7.6
+       ]
+      ]
+     }
     }
    ],
    "stimmungen": [
@@ -1109,6 +1589,34 @@
      "lux": {
       "tisch_a": 202.6,
       "tisch_b": 11.2
+     },
+     "plan": {
+      "felder": [
+       [
+        0.8,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        3.8,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        7.55,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        10.64,
+        0.64,
+        1.51,
+        0.26
+       ]
+      ]
      }
     },
     {
@@ -1125,6 +1633,34 @@
      "lux": {
       "tisch_a": 107.3,
       "tisch_b": 120.0
+     },
+     "plan": {
+      "felder": [
+       [
+        0.8,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        3.8,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        7.55,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        10.64,
+        4.05,
+        1.51,
+        0.26
+       ]
+      ]
      }
     },
     {
@@ -1141,6 +1677,34 @@
      "lux": {
       "tisch_a": 8.8,
       "tisch_b": 142.6
+     },
+     "plan": {
+      "felder": [
+       [
+        0.74,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        3.74,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        7.49,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        10.58,
+        7.58,
+        1.62,
+        0.14
+       ]
+      ]
      }
     },
     {
@@ -1186,7 +1750,19 @@
       "tisch_b": 1.1
      },
      "hersteller": "Philips Hue",
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "punkte": [
+       [
+        0.14,
+        1.32
+       ],
+       [
+        0.14,
+        3.19
+       ]
+      ]
+     }
     },
     {
      "id": "K_lichtsaeule",
@@ -1213,7 +1789,15 @@
       "tisch_b": 0.8
      },
      "hersteller": "Philips Hue",
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "punkte": [
+       [
+        0.24,
+        4.28
+       ]
+      ]
+     }
     },
     {
      "id": "K_spots",
@@ -1241,7 +1825,35 @@
       "tisch_b": 0.7
      },
      "hersteller": "IKEA",
-     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)"
+     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+     "plan": {
+      "punkte": [
+       [
+        3.95,
+        0.4
+       ]
+      ],
+      "ziele": [
+       [
+        3.9,
+        0.47,
+        3.1,
+        0.0
+       ],
+       [
+        4.01,
+        0.47,
+        4.7,
+        0.0
+       ],
+       [
+        4.02,
+        0.46,
+        5.4,
+        0.0
+       ]
+      ]
+     }
     },
     {
      "id": "K_fluter",
@@ -1269,7 +1881,15 @@
       "tisch_b": 1.8
      },
      "hersteller": "IKEA",
-     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)"
+     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+     "plan": {
+      "punkte": [
+       [
+        7.3,
+        0.4
+       ]
+      ]
+     }
     },
     {
      "id": "K_bloom",
@@ -1296,7 +1916,23 @@
       "tisch_b": 0.9
      },
      "hersteller": "Philips Hue",
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "punkte": [
+       [
+        3.08,
+        7.99
+       ]
+      ],
+      "ziele": [
+       [
+        3.08,
+        7.99,
+        3.48,
+        7.96
+       ]
+      ]
+     }
     },
     {
      "id": "K_regal_band",
@@ -1323,7 +1959,23 @@
       "tisch_b": 6.9
      },
      "hersteller": "Philips Hue",
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "linien": [
+       [
+        8.76,
+        5.1,
+        8.76,
+        7.6
+       ],
+       [
+        8.97,
+        5.1,
+        8.97,
+        7.6
+       ]
+      ]
+     }
     },
     {
      "id": "K_iris",
@@ -1350,7 +2002,23 @@
       "tisch_b": 1.2
      },
      "hersteller": "Philips Hue",
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "punkte": [
+       [
+        0.24,
+        5.85
+       ]
+      ],
+      "ziele": [
+       [
+        0.24,
+        5.85,
+        0.0,
+        5.85
+       ]
+      ]
+     }
     },
     {
      "id": "K_signe",
@@ -1377,7 +2045,15 @@
       "tisch_b": 0.6
      },
      "hersteller": "Philips Hue",
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "punkte": [
+       [
+        2.21,
+        0.2
+       ]
+      ]
+     }
     },
     {
      "id": "K_play_tisch",
@@ -1404,7 +2080,15 @@
       "tisch_b": 0.1
      },
      "hersteller": "Philips Hue",
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "punkte": [
+       [
+        8.51,
+        0.22
+       ]
+      ]
+     }
     },
     {
      "id": "K_go",
@@ -1431,7 +2115,15 @@
       "tisch_b": 29.6
      },
      "hersteller": "Philips Hue",
-     "lampe_kurz": null
+     "lampe_kurz": null,
+     "plan": {
+      "punkte": [
+       [
+        4.53,
+        6.03
+       ]
+      ]
+     }
     },
     {
      "id": "K_bodenspot",
@@ -1458,7 +2150,23 @@
       "tisch_b": 0.3
      },
      "hersteller": "Ohne Marke",
-     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)"
+     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+     "plan": {
+      "punkte": [
+       [
+        8.05,
+        7.5
+       ]
+      ],
+      "ziele": [
+       [
+        8.05,
+        7.5,
+        8.2,
+        7.72
+       ]
+      ]
+     }
     },
     {
      "id": "K_klemmspot",
@@ -1486,7 +2194,23 @@
       "tisch_b": 0.3
      },
      "hersteller": "IKEA",
-     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)"
+     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+     "plan": {
+      "punkte": [
+       [
+        8.6,
+        2.15
+       ]
+      ],
+      "ziele": [
+       [
+        8.6,
+        2.15,
+        8.05,
+        2.15
+       ]
+      ]
+     }
     }
    ],
    "stimmungen": [
@@ -1591,7 +2315,7 @@
   {
    "id": "E_katalog",
    "name": "Katalog · frei wählen",
-   "beschreibung": "Alle kaufbaren Leuchten aus den Varianten C und D in einem Raum, nach Firma sortiert und einzeln schaltbar. Bei den IKEA-Leuchten wählst du die Lampe (IKEA oder Philips Hue): Die Leuchte selbst ist nicht smart, smart ist nur die Lampe darin. Alle Leuchten stehen gleichzeitig im Raum – ausgeschaltete sieht man als dunkle Körper. Wo C und D denselben Platz nutzten, stehen die Leuchten hier nebeneinander.",
+   "beschreibung": "Alle kaufbaren Leuchten aus den Varianten C und D und dazu günstige IKEA-Leuchten in einem Raum, nach Firma sortiert und einzeln schaltbar. Bei den IKEA-Leuchten wählst du die Lampe – auch eine Birne, die ihr schon habt: Die Leuchte selbst ist nicht smart, smart ist nur die Lampe darin. Alle Leuchten stehen gleichzeitig im Raum – ausgeschaltete sieht man als dunkle Körper. Wo C und D denselben Platz nutzten, stehen die Leuchten hier nebeneinander.",
    "bild": {
     "breite": 1280,
     "hoehe": 960
@@ -1602,8 +2326,8 @@
      "art": "himmel",
      "name": "Tageslicht",
      "lux": {
-      "tisch_a": 82.6,
-      "tisch_b": 497.8
+      "tisch_a": 78.2,
+      "tisch_b": 493.3
      }
     },
     {
@@ -1618,8 +2342,36 @@
      "preis_eur": 0,
      "dimmbar": null,
      "lux": {
-      "tisch_a": 202.5,
-      "tisch_b": 11.2
+      "tisch_a": 197.5,
+      "tisch_b": 11.0
+     },
+     "plan": {
+      "felder": [
+       [
+        0.8,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        3.8,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        7.55,
+        0.64,
+        1.51,
+        0.26
+       ],
+       [
+        10.64,
+        0.64,
+        1.51,
+        0.26
+       ]
+      ]
      }
     },
     {
@@ -1634,8 +2386,36 @@
      "preis_eur": 0,
      "dimmbar": null,
      "lux": {
-      "tisch_a": 107.2,
-      "tisch_b": 120.1
+      "tisch_a": 104.7,
+      "tisch_b": 119.4
+     },
+     "plan": {
+      "felder": [
+       [
+        0.8,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        3.8,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        7.55,
+        4.05,
+        1.51,
+        0.26
+       ],
+       [
+        10.64,
+        4.05,
+        1.51,
+        0.26
+       ]
+      ]
      }
     },
     {
@@ -1650,8 +2430,36 @@
      "preis_eur": 0,
      "dimmbar": null,
      "lux": {
-      "tisch_a": 8.8,
-      "tisch_b": 142.3
+      "tisch_a": 8.3,
+      "tisch_b": 141.7
+     },
+     "plan": {
+      "felder": [
+       [
+        0.74,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        3.74,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        7.49,
+        7.58,
+        1.62,
+        0.14
+       ],
+       [
+        10.58,
+        7.58,
+        1.62,
+        0.14
+       ]
+      ]
      }
     },
     {
@@ -1695,8 +2503,20 @@
      "kelvin": 2700,
      "dimmbar": true,
      "lux": {
-      "tisch_a": 3.0,
-      "tisch_b": 1.0
+      "tisch_a": 2.5,
+      "tisch_b": 0.8
+     },
+     "plan": {
+      "punkte": [
+       [
+        0.14,
+        1.32
+       ],
+       [
+        0.14,
+        3.19
+       ]
+      ]
      }
     },
     {
@@ -1724,6 +2544,14 @@
      "lux": {
       "tisch_a": 0.5,
       "tisch_b": 0.8
+     },
+     "plan": {
+      "punkte": [
+       [
+        0.24,
+        4.28
+       ]
+      ]
      }
     },
     {
@@ -1749,8 +2577,16 @@
      "kelvin": 2700,
      "dimmbar": true,
      "lux": {
-      "tisch_a": 2.9,
+      "tisch_a": 2.8,
       "tisch_b": 0.6
+     },
+     "plan": {
+      "punkte": [
+       [
+        2.36,
+        0.18
+       ]
+      ]
      }
     },
     {
@@ -1778,6 +2614,22 @@
      "lux": {
       "tisch_a": 0.6,
       "tisch_b": 1.2
+     },
+     "plan": {
+      "punkte": [
+       [
+        0.24,
+        5.85
+       ]
+      ],
+      "ziele": [
+       [
+        0.24,
+        5.85,
+        0.0,
+        5.85
+       ]
+      ]
      }
     },
     {
@@ -1805,6 +2657,22 @@
      "lux": {
       "tisch_a": 0.2,
       "tisch_b": 1.0
+     },
+     "plan": {
+      "punkte": [
+       [
+        3.08,
+        7.99
+       ]
+      ],
+      "ziele": [
+       [
+        3.08,
+        7.99,
+        3.48,
+        7.96
+       ]
+      ]
      }
     },
     {
@@ -1830,8 +2698,16 @@
      "kelvin": 2700,
      "dimmbar": true,
      "lux": {
-      "tisch_a": 0.7,
+      "tisch_a": 0.6,
       "tisch_b": 0.1
+     },
+     "plan": {
+      "punkte": [
+       [
+        8.51,
+        0.22
+       ]
+      ]
      }
     },
     {
@@ -1859,6 +2735,14 @@
      "lux": {
       "tisch_a": 0.5,
       "tisch_b": 29.6
+     },
+     "plan": {
+      "punkte": [
+       [
+        4.53,
+        6.03
+       ]
+      ]
      }
     },
     {
@@ -1884,25 +2768,41 @@
      "kelvin": 2700,
      "dimmbar": true,
      "lux": {
-      "tisch_a": 1.9,
-      "tisch_b": 6.9
+      "tisch_a": 1.8,
+      "tisch_b": 6.7
+     },
+     "plan": {
+      "linien": [
+       [
+        8.76,
+        5.1,
+        8.76,
+        7.6
+       ],
+       [
+        8.97,
+        5.1,
+        8.97,
+        7.6
+       ]
+      ]
      }
     },
     {
      "id": "K_ikea_fluter_display",
      "art": "neu",
      "name": "Deckenfluter an der Flurwand beim Display",
-     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit IKEA KAJPLATS E27 1521 lm",
      "echt": true,
      "montage": "Stecker (Kabel 0,8 m)",
      "hersteller": "IKEA",
-     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
      "smart": "Matter über Thread",
      "bezugsquelle": [
       "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
       "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
      ],
-     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
      "kandidat": false,
      "anzahl": 1,
      "einheit": "Stück",
@@ -1913,17 +2813,17 @@
      "dimmbar": true,
      "optionen": [
       {
-       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit IKEA KAJPLATS E27 1521 lm",
        "echt": true,
        "montage": "Stecker (Kabel 0,8 m)",
        "hersteller": "IKEA",
-       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
        "smart": "Matter über Thread",
        "bezugsquelle": [
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
-       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -1935,48 +2835,121 @@
        "faktor": 1.0
       },
       {
-       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe Philips Hue E27 A67 1600 lm",
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit vorhandener Hue-Birne E27",
        "echt": true,
        "montage": "Stecker (Kabel 0,8 m)",
        "hersteller": "IKEA",
-       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "lampe_kurz": "Eigene Hue-Birne E27, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 9.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5299
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue White E27 810 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue White E27, neu (nur warmweiß)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 810,
+       "leistung_w": 7,
+       "preis_eur": 29.979999999999997,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5325
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue Essential E27 Farbe 806 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue Essential E27, neu (mit Farbe)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 29.986670000000004,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5299
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue E27 A67 1600 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue E27 1600 lm, neu (mit Farbe)",
        "smart": "Zigbee (Hue Bridge)",
        "bezugsquelle": [
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
        ],
-       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert, vermutlich etwas weniger); Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Welche Lampenleistung der einfache Fluter höchstens erlaubt, steht nicht auf der IKEA-Seite (Ausführung mit Lesearm: insgesamt 21,6 W). Für 14,99 € gibt es ihn auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert).",
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
        "lichtstrom_lm": 1600,
        "leistung_w": 11.8,
-       "preis_eur": 89.98,
+       "preis_eur": 89.97999999999999,
        "kelvin": 2700,
        "dimmbar": true,
        "faktor": 1.0519
       }
      ],
      "lux": {
-      "tisch_a": 11.9,
+      "tisch_a": 11.6,
       "tisch_b": 1.6
+     },
+     "plan": {
+      "punkte": [
+       [
+        7.3,
+        0.4
+       ]
+      ]
      }
     },
     {
      "id": "K_ikea_fluter_tuer",
      "art": "neu",
      "name": "Deckenfluter neben der Tür",
-     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit IKEA KAJPLATS E27 1521 lm",
      "echt": true,
      "montage": "Stecker (Kabel 0,8 m)",
      "hersteller": "IKEA",
-     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
      "smart": "Matter über Thread",
      "bezugsquelle": [
       "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
       "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
      ],
-     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
      "kandidat": false,
      "anzahl": 1,
      "einheit": "Stück",
@@ -1987,17 +2960,17 @@
      "dimmbar": true,
      "optionen": [
       {
-       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit IKEA KAJPLATS E27 1521 lm",
        "echt": true,
        "montage": "Stecker (Kabel 0,8 m)",
        "hersteller": "IKEA",
-       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
        "smart": "Matter über Thread",
        "bezugsquelle": [
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
-       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -2009,48 +2982,121 @@
        "faktor": 1.0
       },
       {
-       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe Philips Hue E27 A67 1600 lm",
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit vorhandener Hue-Birne E27",
        "echt": true,
        "montage": "Stecker (Kabel 0,8 m)",
        "hersteller": "IKEA",
-       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "lampe_kurz": "Eigene Hue-Birne E27, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 9.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5299
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue White E27 810 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue White E27, neu (nur warmweiß)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 810,
+       "leistung_w": 7,
+       "preis_eur": 29.979999999999997,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5325
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue Essential E27 Farbe 806 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue Essential E27, neu (mit Farbe)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 29.986670000000004,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5299
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue E27 A67 1600 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue E27 1600 lm, neu (mit Farbe)",
        "smart": "Zigbee (Hue Bridge)",
        "bezugsquelle": [
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
        ],
-       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert, vermutlich etwas weniger); Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Welche Lampenleistung der einfache Fluter höchstens erlaubt, steht nicht auf der IKEA-Seite (Ausführung mit Lesearm: insgesamt 21,6 W). Für 14,99 € gibt es ihn auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert).",
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
        "lichtstrom_lm": 1600,
        "leistung_w": 11.8,
-       "preis_eur": 89.98,
+       "preis_eur": 89.97999999999999,
        "kelvin": 2700,
        "dimmbar": true,
        "faktor": 1.0519
       }
      ],
      "lux": {
-      "tisch_a": 9.9,
+      "tisch_a": 9.5,
       "tisch_b": 1.1
+     },
+     "plan": {
+      "punkte": [
+       [
+        2.1,
+        0.3
+       ]
+      ]
      }
     },
     {
      "id": "K_ikea_fluter_fenster_links",
      "art": "neu",
      "name": "Deckenfluter am Fenster, links",
-     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit IKEA KAJPLATS E27 1521 lm",
      "echt": true,
      "montage": "Stecker (Kabel 0,8 m)",
      "hersteller": "IKEA",
-     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
      "smart": "Matter über Thread",
      "bezugsquelle": [
       "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
       "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
      ],
-     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
      "kandidat": false,
      "anzahl": 1,
      "einheit": "Stück",
@@ -2061,17 +3107,17 @@
      "dimmbar": true,
      "optionen": [
       {
-       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit IKEA KAJPLATS E27 1521 lm",
        "echt": true,
        "montage": "Stecker (Kabel 0,8 m)",
        "hersteller": "IKEA",
-       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
        "smart": "Matter über Thread",
        "bezugsquelle": [
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
-       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -2083,23 +3129,88 @@
        "faktor": 1.0
       },
       {
-       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe Philips Hue E27 A67 1600 lm",
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit vorhandener Hue-Birne E27",
        "echt": true,
        "montage": "Stecker (Kabel 0,8 m)",
        "hersteller": "IKEA",
-       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "lampe_kurz": "Eigene Hue-Birne E27, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 9.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5299
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue White E27 810 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue White E27, neu (nur warmweiß)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 810,
+       "leistung_w": 7,
+       "preis_eur": 29.979999999999997,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5325
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue Essential E27 Farbe 806 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue Essential E27, neu (mit Farbe)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 29.986670000000004,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5299
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue E27 A67 1600 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue E27 1600 lm, neu (mit Farbe)",
        "smart": "Zigbee (Hue Bridge)",
        "bezugsquelle": [
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
        ],
-       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert, vermutlich etwas weniger); Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Welche Lampenleistung der einfache Fluter höchstens erlaubt, steht nicht auf der IKEA-Seite (Ausführung mit Lesearm: insgesamt 21,6 W). Für 14,99 € gibt es ihn auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert).",
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
        "lichtstrom_lm": 1600,
        "leistung_w": 11.8,
-       "preis_eur": 89.98,
+       "preis_eur": 89.97999999999999,
        "kelvin": 2700,
        "dimmbar": true,
        "faktor": 1.0519
@@ -2108,23 +3219,31 @@
      "lux": {
       "tisch_a": 0.7,
       "tisch_b": 3.5
+     },
+     "plan": {
+      "punkte": [
+       [
+        1.95,
+        8.02
+       ]
+      ]
      }
     },
     {
      "id": "K_ikea_fluter_fenster_rechts",
      "art": "neu",
      "name": "Deckenfluter am Fenster, rechts",
-     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit IKEA KAJPLATS E27 1521 lm",
      "echt": true,
      "montage": "Stecker (Kabel 0,8 m)",
      "hersteller": "IKEA",
-     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
      "smart": "Matter über Thread",
      "bezugsquelle": [
       "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
       "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
      ],
-     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
      "kandidat": false,
      "anzahl": 1,
      "einheit": "Stück",
@@ -2135,17 +3254,17 @@
      "dimmbar": true,
      "optionen": [
       {
-       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit IKEA KAJPLATS E27 1521 lm",
        "echt": true,
        "montage": "Stecker (Kabel 0,8 m)",
        "hersteller": "IKEA",
-       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
        "smart": "Matter über Thread",
        "bezugsquelle": [
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
-       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -2157,23 +3276,88 @@
        "faktor": 1.0
       },
       {
-       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe Philips Hue E27 A67 1600 lm",
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit vorhandener Hue-Birne E27",
        "echt": true,
        "montage": "Stecker (Kabel 0,8 m)",
        "hersteller": "IKEA",
-       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "lampe_kurz": "Eigene Hue-Birne E27, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 9.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5299
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue White E27 810 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue White E27, neu (nur warmweiß)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 810,
+       "leistung_w": 7,
+       "preis_eur": 29.979999999999997,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5325
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue Essential E27 Farbe 806 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue Essential E27, neu (mit Farbe)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 29.986670000000004,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.5299
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter, 180 cm) mit Philips Hue E27 A67 1600 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue E27 1600 lm, neu (mit Farbe)",
        "smart": "Zigbee (Hue Bridge)",
        "bezugsquelle": [
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
        ],
-       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert, vermutlich etwas weniger); Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Welche Lampenleistung der einfache Fluter höchstens erlaubt, steht nicht auf der IKEA-Seite (Ausführung mit Lesearm: insgesamt 21,6 W). Für 14,99 € gibt es ihn auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert).",
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
        "lichtstrom_lm": 1600,
        "leistung_w": 11.8,
-       "preis_eur": 89.98,
+       "preis_eur": 89.97999999999999,
        "kelvin": 2700,
        "dimmbar": true,
        "faktor": 1.0519
@@ -2182,6 +3366,14 @@
      "lux": {
       "tisch_a": 0.6,
       "tisch_b": 5.0
+     },
+     "plan": {
+      "punkte": [
+       [
+        5.95,
+        8.02
+       ]
+      ]
      }
     },
     {
@@ -2254,8 +3446,36 @@
       }
      ],
      "lux": {
-      "tisch_a": 8.0,
+      "tisch_a": 7.7,
       "tisch_b": 0.9
+     },
+     "plan": {
+      "punkte": [
+       [
+        3.95,
+        0.4
+       ]
+      ],
+      "ziele": [
+       [
+        3.9,
+        0.47,
+        3.1,
+        0.0
+       ],
+       [
+        4.01,
+        0.47,
+        4.7,
+        0.0
+       ],
+       [
+        4.02,
+        0.46,
+        5.4,
+        0.0
+       ]
+      ]
      }
     },
     {
@@ -2329,7 +3549,35 @@
      ],
      "lux": {
       "tisch_a": 1.0,
-      "tisch_b": 2.4
+      "tisch_b": 2.3
+     },
+     "plan": {
+      "punkte": [
+       [
+        0.66,
+        4.28
+       ]
+      ],
+      "ziele": [
+       [
+        0.72,
+        4.34,
+        0.0,
+        5.0
+       ],
+       [
+        0.73,
+        4.3,
+        0.0,
+        5.9
+       ],
+       [
+        0.74,
+        4.26,
+        0.0,
+        6.9
+       ]
+      ]
      }
     },
     {
@@ -2403,7 +3651,35 @@
      ],
      "lux": {
       "tisch_a": 0.3,
-      "tisch_b": 5.4
+      "tisch_b": 5.3
+     },
+     "plan": {
+      "punkte": [
+       [
+        2.8,
+        8.02
+       ]
+      ],
+      "ziele": [
+       [
+        2.86,
+        7.98,
+        3.48,
+        7.96
+       ],
+       [
+        2.77,
+        7.96,
+        2.35,
+        7.3
+       ],
+       [
+        2.85,
+        7.95,
+        4.05,
+        7.3
+       ]
+      ]
      }
     },
     {
@@ -2476,8 +3752,34 @@
       }
      ],
      "lux": {
-      "tisch_a": 2.8,
-      "tisch_b": 0.7
+      "tisch_a": 2.7,
+      "tisch_b": 0.6
+     },
+     "plan": {
+      "punkte": [
+       [
+        8.6,
+        1.3
+       ],
+       [
+        8.6,
+        2.8
+       ]
+      ],
+      "ziele": [
+       [
+        8.6,
+        1.3,
+        8.0,
+        1.3
+       ],
+       [
+        8.6,
+        2.8,
+        8.0,
+        2.8
+       ]
+      ]
      }
     },
     {
@@ -2550,8 +3852,34 @@
       }
      ],
      "lux": {
-      "tisch_a": 0.4,
-      "tisch_b": 3.5
+      "tisch_a": 0.3,
+      "tisch_b": 3.2
+     },
+     "plan": {
+      "punkte": [
+       [
+        8.6,
+        5.5
+       ],
+       [
+        8.6,
+        7.0
+       ]
+      ],
+      "ziele": [
+       [
+        8.6,
+        5.5,
+        8.0,
+        5.5
+       ],
+       [
+        8.6,
+        7.0,
+        8.0,
+        7.0
+       ]
+      ]
      }
     },
     {
@@ -2577,8 +3905,971 @@
      "kelvin": 2700,
      "dimmbar": true,
      "lux": {
-      "tisch_a": 0.9,
+      "tisch_a": 0.8,
       "tisch_b": 1.6
+     },
+     "plan": {
+      "linien": [
+       [
+        8.87,
+        0.92,
+        8.87,
+        2.42
+       ],
+       [
+        8.87,
+        5.1,
+        8.87,
+        7.6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_gennaker_schrank",
+     "art": "neu",
+     "name": "Offene Birnen auf den Schränken (2 × GENNAKER)",
+     "leuchte": "IKEA GENNAKER (Fuß mit Fassung, die Birne steht offen) mit vorhandener Hue-Birne E27",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "hersteller": "IKEA",
+     "lampe_kurz": "Eigene Hue-Birne E27, schon vorhanden",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/gennaker-tischleuchte-weiss-10613278/"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Welche Birnenleistung die Leuchte höchstens erlaubt, habe ich nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+     "kandidat": false,
+     "anzahl": 2,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1612,
+     "leistung_w": 16,
+     "preis_eur": 9.98,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "IKEA GENNAKER (Fuß mit Fassung, die Birne steht offen) mit vorhandener Hue-Birne E27",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Eigene Hue-Birne E27, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/gennaker-tischleuchte-weiss-10613278/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Welche Birnenleistung die Leuchte höchstens erlaubt, habe ich nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "kandidat": false,
+       "anzahl": 2,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1612,
+       "leistung_w": 16,
+       "preis_eur": 9.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA GENNAKER (Fuß mit Fassung, die Birne steht offen) mit Philips Hue White E27 810 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue White E27, neu (nur warmweiß)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/gennaker-tischleuchte-weiss-10613278/",
+        "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Welche Birnenleistung die Leuchte höchstens erlaubt, habe ich nicht nachgelesen.",
+       "kandidat": false,
+       "anzahl": 2,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1620,
+       "leistung_w": 14,
+       "preis_eur": 49.959999999999994,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.005
+      },
+      {
+       "leuchte": "IKEA GENNAKER (Fuß mit Fassung, die Birne steht offen) mit Philips Hue Essential E27 Farbe 806 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue Essential E27, neu (mit Farbe)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/gennaker-tischleuchte-weiss-10613278/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Welche Birnenleistung die Leuchte höchstens erlaubt, habe ich nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "kandidat": false,
+       "anzahl": 2,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1612,
+       "leistung_w": 16,
+       "preis_eur": 49.97334000000001,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA GENNAKER (Fuß mit Fassung, die Birne steht offen) mit IKEA KAJPLATS E27 1521 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/gennaker-tischleuchte-weiss-10613278/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Welche Birnenleistung die Leuchte höchstens erlaubt, habe ich nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "kandidat": false,
+       "anzahl": 2,
+       "einheit": "Stück",
+       "lichtstrom_lm": 3042,
+       "leistung_w": 19.0,
+       "preis_eur": 29.96,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.8871
+      }
+     ],
+     "lux": {
+      "tisch_a": 6.3,
+      "tisch_b": 2.4
+     },
+     "plan": {
+      "punkte": [
+       [
+        0.33,
+        1.32
+       ],
+       [
+        0.33,
+        3.19
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_mittled_schrank",
+     "art": "neu",
+     "name": "Lichtleisten MITTLED auf den Schränken (2 × 60 cm)",
+     "leuchte": "IKEA MITTLED Lichtleisten 60 cm mit smartem Treiber TRÅDFRI",
+     "echt": true,
+     "montage": "Stecker (Treiber); liegt auf",
+     "hersteller": "IKEA",
+     "lampe_kurz": null,
+     "smart": "Zigbee (IKEA)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/mittled-led-lichtleiste-fuer-arbeitsplatte-dimmbar-weiss-60528584/",
+      "https://www.ikea.com/de/de/p/tradfri-treiber-fuer-kabellose-steuerung-smart-grau-50356187/"
+     ],
+     "annahmen": "410 lm je Leiste, nur warmweiß (2700 K), 5,5 W je Leiste laut IKEA. Der Treiber ist für Zigbee 3.0 zertifiziert; dass er an einer Hue-Bridge läuft, ist nicht belegt.",
+     "kandidat": false,
+     "anzahl": 1.2,
+     "einheit": "m",
+     "lichtstrom_lm": 820,
+     "leistung_w": 11.000039307921272,
+     "preis_eur": 59.00003628795234,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 2.9,
+      "tisch_b": 1.1
+     },
+     "plan": {
+      "linien": [
+       [
+        0.22,
+        1.02,
+        0.22,
+        1.62
+       ],
+       [
+        0.22,
+        2.89,
+        0.22,
+        3.49
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_ormanas_schrank",
+     "art": "neu",
+     "name": "Lichtleiste ORMANÄS auf den Schränken (4 m)",
+     "leuchte": "LED-Lichtleiste IKEA ORMANÄS (4 m, kürzbar)",
+     "echt": true,
+     "montage": "Stecker (Netzteil)",
+     "hersteller": "IKEA",
+     "lampe_kurz": null,
+     "smart": "Zigbee (IKEA)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/ormanaes-lichtleiste-led-smart-kabellos-dimmbar-farb-und-weissspektrum-40497395/"
+     ],
+     "annahmen": "nur als Akzent: 160 lm je Meter; Lichtfarbe im Weißbereich laut Seite nicht beziffert, 2700 K angenommen",
+     "kandidat": false,
+     "anzahl": 4.0,
+     "einheit": "m",
+     "lichtstrom_lm": 640,
+     "leistung_w": 5.000000319387224,
+     "preis_eur": 29.99000191568457,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 2.5,
+      "tisch_b": 1.0
+     },
+     "plan": {
+      "linien": [
+       [
+        0.06,
+        0.42,
+        0.06,
+        4.09
+       ],
+       [
+        0.09,
+        4.09,
+        0.09,
+        3.76
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_kabbleka_schrank",
+     "art": "neu",
+     "name": "Lichtleiste KABBLEKA auf den Schränken (3 m, nicht smart)",
+     "leuchte": "IKEA KABBLEKA Lichtleiste (3 m, USB, nicht smart)",
+     "echt": true,
+     "montage": "USB-Stecker; liegt auf oder klebt",
+     "hersteller": "IKEA",
+     "lampe_kurz": null,
+     "smart": false,
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/kabbleka-lichtleiste-led-mit-usb-dimmbar-70594601/"
+     ],
+     "annahmen": "250 lm auf 3 m, warmweiß (2700 K) laut IKEA. Nicht smart: wird am Kabel geschaltet und gedimmt. Ob ein USB-Netzteil beiliegt, habe ich nicht nachgelesen.",
+     "kandidat": false,
+     "anzahl": 3.0,
+     "einheit": "m",
+     "lichtstrom_lm": 250,
+     "leistung_w": 4.5999,
+     "preis_eur": 9.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 1.3,
+      "tisch_b": 0.4
+     },
+     "plan": {
+      "linien": [
+       [
+        0.44,
+        0.75,
+        0.44,
+        3.75
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_fado_tisch",
+     "art": "neu",
+     "name": "Glaskugel FADO auf Tischgruppe A",
+     "leuchte": "IKEA FADO (Glaskugel, 25 cm) mit vorhandener Hue-Birne E27",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "hersteller": "IKEA",
+     "lampe_kurz": "Eigene Hue-Birne E27, schon vorhanden",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/fado-tischleuchte-weiss-80096372/"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 75 % des Lichts dringen durch das Opalglas, gleichmäßig nach allen Seiten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 806,
+     "leistung_w": 8,
+     "preis_eur": 14.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "IKEA FADO (Glaskugel, 25 cm) mit vorhandener Hue-Birne E27",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Eigene Hue-Birne E27, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/fado-tischleuchte-weiss-80096372/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 75 % des Lichts dringen durch das Opalglas, gleichmäßig nach allen Seiten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 14.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA FADO (Glaskugel, 25 cm) mit Philips Hue White E27 810 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue White E27, neu (nur warmweiß)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/fado-tischleuchte-weiss-80096372/",
+        "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 75 % des Lichts dringen durch das Opalglas, gleichmäßig nach allen Seiten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 810,
+       "leistung_w": 7,
+       "preis_eur": 34.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.005
+      },
+      {
+       "leuchte": "IKEA FADO (Glaskugel, 25 cm) mit Philips Hue Essential E27 Farbe 806 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue Essential E27, neu (mit Farbe)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/fado-tischleuchte-weiss-80096372/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 75 % des Lichts dringen durch das Opalglas, gleichmäßig nach allen Seiten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 34.986670000000004,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA FADO (Glaskugel, 25 cm) mit IKEA KAJPLATS E27 1521 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/fado-tischleuchte-weiss-80096372/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 75 % des Lichts dringen durch das Opalglas, gleichmäßig nach allen Seiten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1521,
+       "leistung_w": 9.5,
+       "preis_eur": 24.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.8871
+      }
+     ],
+     "lux": {
+      "tisch_a": 31.4,
+      "tisch_b": 1.0
+     },
+     "plan": {
+      "punkte": [
+       [
+        5.7,
+        2.17
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_tvaerhand_elektronik",
+     "art": "neu",
+     "name": "TVÄRHAND auf dem Elektronik-Platz",
+     "leuchte": "IKEA TVÄRHAND (Birne hängt offen am Bügel) mit vorhandener Hue-Birne E27",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "hersteller": "IKEA",
+     "lampe_kurz": "Eigene Hue-Birne E27, schon vorhanden",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/tvaerhand-tischleuchte-schwarz-bambus-90510894/"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 806,
+     "leistung_w": 8,
+     "preis_eur": 12.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "IKEA TVÄRHAND (Birne hängt offen am Bügel) mit vorhandener Hue-Birne E27",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Eigene Hue-Birne E27, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tvaerhand-tischleuchte-schwarz-bambus-90510894/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 12.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA TVÄRHAND (Birne hängt offen am Bügel) mit Philips Hue White E27 810 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue White E27, neu (nur warmweiß)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tvaerhand-tischleuchte-schwarz-bambus-90510894/",
+        "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Höchstleistung nicht nachgelesen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 810,
+       "leistung_w": 7,
+       "preis_eur": 32.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.005
+      },
+      {
+       "leuchte": "IKEA TVÄRHAND (Birne hängt offen am Bügel) mit Philips Hue Essential E27 Farbe 806 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue Essential E27, neu (mit Farbe)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tvaerhand-tischleuchte-schwarz-bambus-90510894/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": 8,
+       "preis_eur": 32.986670000000004,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA TVÄRHAND (Birne hängt offen am Bügel) mit IKEA KAJPLATS E27 1521 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS E27 (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tvaerhand-tischleuchte-schwarz-bambus-90510894/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1521,
+       "leistung_w": 9.5,
+       "preis_eur": 22.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.8871
+      }
+     ],
+     "lux": {
+      "tisch_a": 0.6,
+      "tisch_b": 1.2
+     },
+     "plan": {
+      "punkte": [
+       [
+        0.52,
+        7.62
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_lampan_fenster",
+     "art": "neu",
+     "name": "LAMPAN auf der Fensterbank",
+     "leuchte": "IKEA LAMPAN (29 cm, Schirm und Fuß aus einem Stück) mit Philips Hue White Ambiance E14 Kerze 500 lm",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "hersteller": "IKEA",
+     "lampe_kurz": "Hue E14 Kerze, neu (Weißtöne)",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/lampan-tischleuchte-weiss-20046988/",
+      "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 65 % des Lichts verlassen die Leuchte, davon der größte Teil durch den weißen Schirm (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 500,
+     "leistung_w": 3.7,
+     "preis_eur": 29.985,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "IKEA LAMPAN (29 cm, Schirm und Fuß aus einem Stück) mit Philips Hue White Ambiance E14 Kerze 500 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue E14 Kerze, neu (Weißtöne)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/lampan-tischleuchte-weiss-20046988/",
+        "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 65 % des Lichts verlassen die Leuchte, davon der größte Teil durch den weißen Schirm (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 500,
+       "leistung_w": 3.7,
+       "preis_eur": 29.985,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA LAMPAN (29 cm, Schirm und Fuß aus einem Stück) mit vorhandener Hue-Birne E14",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Eigene Hue-Birne E14, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/lampan-tischleuchte-weiss-20046988/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 65 % des Lichts verlassen die Leuchte, davon der größte Teil durch den weißen Schirm (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Ob im Labor Hue-Birnen mit E14 vorhanden sind, weiß ich nicht; angenommen sind 500 lm.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 500,
+       "leistung_w": 3.7,
+       "preis_eur": 4.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA LAMPAN (29 cm, Schirm und Fuß aus einem Stück) mit IKEA KAJPLATS E14 806 lm Farbe",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS E14 (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/lampan-tischleuchte-weiss-20046988/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e14-806-lm-smart-farb-und-weissspektrum-rund-opalweiss-40608572/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 65 % des Lichts verlassen die Leuchte, davon der größte Teil durch den weißen Schirm (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Leistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": null,
+       "preis_eur": 12.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.612
+      }
+     ],
+     "lux": {
+      "tisch_a": 0.2,
+      "tisch_b": 0.6
+     },
+     "plan": {
+      "punkte": [
+       [
+        4.9,
+        8.46
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_groenoe_fenster",
+     "art": "neu",
+     "name": "Glasblock GRÖNÖ auf der Fensterbank",
+     "leuchte": "IKEA GRÖNÖ (Block aus Frostglas, 22 cm) mit Philips Hue White Ambiance E14 Kerze 500 lm",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "hersteller": "IKEA",
+     "lampe_kurz": "Hue E14 Kerze, neu (Weißtöne)",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/groenoe-tischleuchte-frostglas-weiss-20373225/",
+      "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts dringen durch das Frostglas, gleichmäßig über Seiten und Oberseite. Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 500,
+     "leistung_w": 3.7,
+     "preis_eur": 32.985,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "IKEA GRÖNÖ (Block aus Frostglas, 22 cm) mit Philips Hue White Ambiance E14 Kerze 500 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue E14 Kerze, neu (Weißtöne)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/groenoe-tischleuchte-frostglas-weiss-20373225/",
+        "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts dringen durch das Frostglas, gleichmäßig über Seiten und Oberseite. Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 500,
+       "leistung_w": 3.7,
+       "preis_eur": 32.985,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA GRÖNÖ (Block aus Frostglas, 22 cm) mit vorhandener Hue-Birne E14",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Eigene Hue-Birne E14, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/groenoe-tischleuchte-frostglas-weiss-20373225/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts dringen durch das Frostglas, gleichmäßig über Seiten und Oberseite. Höchstleistung nicht nachgelesen. Ob im Labor Hue-Birnen mit E14 vorhanden sind, weiß ich nicht; angenommen sind 500 lm.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 500,
+       "leistung_w": 3.7,
+       "preis_eur": 7.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA GRÖNÖ (Block aus Frostglas, 22 cm) mit IKEA KAJPLATS E14 806 lm Farbe",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS E14 (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/groenoe-tischleuchte-frostglas-weiss-20373225/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e14-806-lm-smart-farb-und-weissspektrum-rund-opalweiss-40608572/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts dringen durch das Frostglas, gleichmäßig über Seiten und Oberseite. Höchstleistung nicht nachgelesen. Leistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": null,
+       "preis_eur": 15.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.612
+      }
+     ],
+     "lux": {
+      "tisch_a": 0.2,
+      "tisch_b": 0.4
+     },
+     "plan": {
+      "punkte": [
+       [
+        6.9,
+        8.46
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_blasverk_fenster",
+     "art": "neu",
+     "name": "BLÅSVERK auf der Fensterbank",
+     "leuchte": "IKEA BLÅSVERK (36 cm, gelb, Pilzform) mit Philips Hue White Ambiance E14 Kerze 500 lm",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "hersteller": "IKEA",
+     "lampe_kurz": "Hue E14 Kerze, neu (Weißtöne)",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/blasverk-tischleuchte-gelb-60547974/",
+      "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Form aus dem Produktfoto: gelbe Kappe, darunter ein weißes Band, durch das das Licht austritt. Angenommen: 60 % des Lichts verlassen die Leuchte. Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 500,
+     "leistung_w": 3.7,
+     "preis_eur": 39.985,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "IKEA BLÅSVERK (36 cm, gelb, Pilzform) mit Philips Hue White Ambiance E14 Kerze 500 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue E14 Kerze, neu (Weißtöne)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/blasverk-tischleuchte-gelb-60547974/",
+        "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Form aus dem Produktfoto: gelbe Kappe, darunter ein weißes Band, durch das das Licht austritt. Angenommen: 60 % des Lichts verlassen die Leuchte. Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 500,
+       "leistung_w": 3.7,
+       "preis_eur": 39.985,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA BLÅSVERK (36 cm, gelb, Pilzform) mit vorhandener Hue-Birne E14",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Eigene Hue-Birne E14, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/blasverk-tischleuchte-gelb-60547974/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Form aus dem Produktfoto: gelbe Kappe, darunter ein weißes Band, durch das das Licht austritt. Angenommen: 60 % des Lichts verlassen die Leuchte. Höchstleistung nicht nachgelesen. Ob im Labor Hue-Birnen mit E14 vorhanden sind, weiß ich nicht; angenommen sind 500 lm.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 500,
+       "leistung_w": 3.7,
+       "preis_eur": 14.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA BLÅSVERK (36 cm, gelb, Pilzform) mit IKEA KAJPLATS E14 806 lm Farbe",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS E14 (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/blasverk-tischleuchte-gelb-60547974/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e14-806-lm-smart-farb-und-weissspektrum-rund-opalweiss-40608572/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Form aus dem Produktfoto: gelbe Kappe, darunter ein weißes Band, durch das das Licht austritt. Angenommen: 60 % des Lichts verlassen die Leuchte. Höchstleistung nicht nachgelesen. Leistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": null,
+       "preis_eur": 22.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.612
+      }
+     ],
+     "lux": {
+      "tisch_a": 0.0,
+      "tisch_b": 0.0
+     },
+     "plan": {
+      "punkte": [
+       [
+        1.75,
+        8.46
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_barlast_tisch",
+     "art": "neu",
+     "name": "BARLAST am Ende von Tischgruppe B",
+     "leuchte": "IKEA BARLAST (31 cm, weißer Schirm) mit Philips Hue White Ambiance E14 Kerze 500 lm",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "hersteller": "IKEA",
+     "lampe_kurz": "Hue E14 Kerze, neu (Weißtöne)",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/barlast-tischleuchte-schwarz-weiss-00504557/",
+      "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts verlassen die Leuchte – durch den Schirm, nach oben und nach unten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 500,
+     "leistung_w": 3.7,
+     "preis_eur": 28.995,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "IKEA BARLAST (31 cm, weißer Schirm) mit Philips Hue White Ambiance E14 Kerze 500 lm",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Hue E14 Kerze, neu (Weißtöne)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/barlast-tischleuchte-schwarz-weiss-00504557/",
+        "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts verlassen die Leuchte – durch den Schirm, nach oben und nach unten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 500,
+       "leistung_w": 3.7,
+       "preis_eur": 28.995,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA BARLAST (31 cm, weißer Schirm) mit vorhandener Hue-Birne E14",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Eigene Hue-Birne E14, schon vorhanden",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/barlast-tischleuchte-schwarz-weiss-00504557/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts verlassen die Leuchte – durch den Schirm, nach oben und nach unten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Ob im Labor Hue-Birnen mit E14 vorhanden sind, weiß ich nicht; angenommen sind 500 lm.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 500,
+       "leistung_w": 3.7,
+       "preis_eur": 4.0,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "IKEA BARLAST (31 cm, weißer Schirm) mit IKEA KAJPLATS E14 806 lm Farbe",
+       "echt": true,
+       "montage": "Stecker; steht",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS E14 (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/barlast-tischleuchte-schwarz-weiss-00504557/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e14-806-lm-smart-farb-und-weissspektrum-rund-opalweiss-40608572/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts verlassen die Leuchte – durch den Schirm, nach oben und nach unten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Leistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 806,
+       "leistung_w": null,
+       "preis_eur": 11.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.612
+      }
+     ],
+     "lux": {
+      "tisch_a": 0.5,
+      "tisch_b": 16.6
+     },
+     "plan": {
+      "punkte": [
+       [
+        7.15,
+        6.03
+       ]
+      ]
+     }
+    },
+    {
+     "id": "K_ikea_varmblixt_tisch",
+     "art": "neu",
+     "name": "Glasring VARMBLIXT auf Tischgruppe A (smart)",
+     "leuchte": "IKEA VARMBLIXT Tisch-/Wandleuchte (smart, weißes Glas, 30 cm)",
+     "echt": true,
+     "montage": "Stecker; liegt oder hängt",
+     "hersteller": "IKEA",
+     "lampe_kurz": null,
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/varmblixt-tisch-wandleuchte-led-dimmbar-smart-weisses-glas-farb-und-weissspektrum-70612940/"
+     ],
+     "annahmen": "180 lm laut IKEA; leuchtet als Ring aus Glas gleichmäßig rundum. Nutzt Matter über Thread und läuft damit nicht über eine Hue-Bridge.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 180,
+     "leistung_w": 3.0,
+     "preis_eur": 59.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 6.0,
+      "tisch_b": 0.3
+     },
+     "plan": {
+      "punkte": [
+       [
+        3.4,
+        2.17
+       ]
+      ]
      }
     },
     {
@@ -2650,6 +4941,22 @@
      "lux": {
       "tisch_a": 0.0,
       "tisch_b": 0.3
+     },
+     "plan": {
+      "punkte": [
+       [
+        8.05,
+        7.5
+       ]
+      ],
+      "ziele": [
+       [
+        8.05,
+        7.5,
+        8.2,
+        7.72
+       ]
+      ]
      }
     }
    ],
@@ -2681,7 +4988,7 @@
      },
      "optionen": {
       "K_ikea_spots_flurwand": 1,
-      "K_ikea_fluter_display": 1
+      "K_ikea_fluter_display": 4
      }
     },
     {
@@ -2701,15 +5008,36 @@
       "K_ikea_ormanas": 1.0
      },
      "optionen": {}
+    },
+    {
+     "id": "guenstig",
+     "name": "Günstig mit eigenen Birnen",
+     "tageszeit": "abend",
+     "belichtung": 5.4,
+     "gruppen": {
+      "K_ikea_gennaker_schrank": 1.0,
+      "K_ikea_fluter_display": 1.0,
+      "K_ikea_fluter_tuer": 1.0,
+      "K_ikea_fado_tisch": 1.0,
+      "K_ikea_lampan_fenster": 1.0,
+      "K_ikea_groenoe_fenster": 1.0,
+      "K_ikea_barlast_tisch": 1.0
+     },
+     "optionen": {
+      "K_ikea_fluter_display": 1,
+      "K_ikea_fluter_tuer": 1,
+      "K_ikea_lampan_fenster": 1,
+      "K_ikea_groenoe_fenster": 1,
+      "K_ikea_barlast_tisch": 1
+     }
     }
    ],
    "automationen": [],
    "zubehoer": [
     {
-     "name": "Hue Bridge Pro (für alle Hue-Leuchten und Hue-Lampen)",
+     "name": "Hue Bridge für alle Hue-Leuchten und Hue-Lampen (bei euch vorhanden)",
      "anzahl": 1,
-     "preis_eur": 149.99,
-     "bezugsquelle": "https://www.philips-hue.com/de-de/p/hue-bridge-pro/8720169155114",
+     "preis_eur": 0,
      "wenn_smart": [
       "Zigbee (Hue Bridge)"
      ]
@@ -2734,5 +5062,135 @@
     "K1"
    ]
   }
- ]
+ ],
+ "grundriss": {
+  "laenge": 13.015,
+  "tiefe": 8.64,
+  "bruestung": 8.28,
+  "tuer": [
+   0.72,
+   1.98
+  ],
+  "stuetzen": [
+   {
+    "x": 3.475,
+    "y": 7.96,
+    "d": 0.3
+   },
+   {
+    "x": 9.475,
+    "y": 7.96,
+    "d": 0.3
+   },
+   {
+    "x": 9.475,
+    "y": 0.375,
+    "d": 0.3
+   }
+  ],
+  "moebel": [
+   {
+    "x": 0.0,
+    "y": 0.38,
+    "dx": 0.5,
+    "dy": 1.25,
+    "art": "schrank"
+   },
+   {
+    "x": 0.0,
+    "y": 1.63,
+    "dx": 0.5,
+    "dy": 1.25,
+    "art": "schrank"
+   },
+   {
+    "x": 0.0,
+    "y": 2.88,
+    "dx": 0.5,
+    "dy": 1.25,
+    "art": "schrank"
+   },
+   {
+    "x": 0.0,
+    "y": 4.43,
+    "dx": 0.8,
+    "dy": 1.54,
+    "art": "werkbank"
+   },
+   {
+    "x": 0.0,
+    "y": 6.0,
+    "dx": 0.8,
+    "dy": 1.86,
+    "art": "elektronik"
+   },
+   {
+    "x": 0.85,
+    "y": 7.45,
+    "dx": 0.8,
+    "dy": 0.8,
+    "art": "drucker"
+   },
+   {
+    "x": 8.05,
+    "y": 0.0,
+    "dx": 0.77,
+    "dy": 0.39,
+    "art": "kallax"
+   },
+   {
+    "x": 8.64,
+    "y": 0.83,
+    "dx": 0.45,
+    "dy": 2.65,
+    "art": "regal"
+   },
+   {
+    "x": 8.64,
+    "y": 5.02,
+    "dx": 0.45,
+    "dy": 2.67,
+    "art": "regal"
+   },
+   {
+    "x": 12.56,
+    "y": 0.5,
+    "dx": 0.45,
+    "dy": 7.1,
+    "art": "regalwand"
+   },
+   {
+    "x": 7.93,
+    "y": 0.85,
+    "dx": 0.08,
+    "dy": 2.2,
+    "art": "display"
+   },
+   {
+    "x": 12.32,
+    "y": 0.0,
+    "dx": 0.695,
+    "dy": 0.35,
+    "art": "schacht"
+   }
+  ],
+  "tische": [
+   {
+    "x": 2.37,
+    "y": 1.42,
+    "dx": 4.5,
+    "dy": 1.5,
+    "id": "A",
+    "name": "Tischgruppe A"
+   },
+   {
+    "x": 2.28,
+    "y": 5.28,
+    "dx": 5.25,
+    "dy": 1.5,
+    "id": "B",
+    "name": "Tischgruppe B"
+   }
+  ]
+ }
 }
