@@ -1,0 +1,2738 @@
+{
+ "stand": "2026-12-01 11:09",
+ "marke": 1796119740,
+ "auto_ziel": 0.08897,
+ "lut": {
+  "datei": "lut.png",
+  "n": 48,
+  "lo": -15.0,
+  "hi": 4.5,
+  "name": "AgX / AgX - High Contrast"
+ },
+ "weissabgleich": [
+  {
+   "k": 2500,
+   "m": [
+    0.58071,
+    -0.11649,
+    -0.11601,
+    0.02567,
+    1.22467,
+    -0.09128,
+    0.78826,
+    1.0778,
+    2.03079
+   ]
+  },
+  {
+   "k": 2750,
+   "m": [
+    0.66284,
+    -0.13296,
+    -0.13241,
+    0.02176,
+    1.17803,
+    -0.06305,
+    0.44987,
+    0.65083,
+    2.22188
+   ]
+  },
+  {
+   "k": 3000,
+   "m": [
+    0.7286,
+    -0.14615,
+    -0.14555,
+    0.01848,
+    1.1424,
+    -0.04604,
+    0.24364,
+    0.39104,
+    2.33823
+   ]
+  },
+  {
+   "k": 3250,
+   "m": [
+    0.77563,
+    -0.16483,
+    -0.11804,
+    0.01572,
+    1.11476,
+    -0.0348,
+    0.10565,
+    0.21745,
+    2.41603
+   ]
+  },
+  {
+   "k": 3500,
+   "m": [
+    0.81412,
+    -0.18233,
+    -0.0867,
+    0.01339,
+    1.09288,
+    -0.02686,
+    0.03176,
+    0.11841,
+    2.35114
+   ]
+  },
+  {
+   "k": 3750,
+   "m": [
+    0.84792,
+    -0.19703,
+    -0.06182,
+    0.01136,
+    1.07528,
+    -0.02111,
+    0.02524,
+    0.09345,
+    2.06467
+   ]
+  },
+  {
+   "k": 4000,
+   "m": [
+    0.8769,
+    -0.20403,
+    -0.04265,
+    0.00959,
+    1.06071,
+    -0.0168,
+    0.02028,
+    0.07476,
+    1.84954
+   ]
+  },
+  {
+   "k": 4250,
+   "m": [
+    0.89463,
+    -0.17148,
+    -0.03434,
+    0.00808,
+    1.04926,
+    -0.01329,
+    0.01621,
+    0.05938,
+    1.67386
+   ]
+  },
+  {
+   "k": 4500,
+   "m": [
+    0.91094,
+    -0.14225,
+    -0.02774,
+    0.00672,
+    1.03933,
+    -0.01061,
+    0.01302,
+    0.04757,
+    1.5383
+   ]
+  },
+  {
+   "k": 4750,
+   "m": [
+    0.92562,
+    -0.11713,
+    -0.02215,
+    0.00555,
+    1.03138,
+    -0.00834,
+    0.01036,
+    0.03757,
+    1.42429
+   ]
+  },
+  {
+   "k": 5000,
+   "m": [
+    0.93934,
+    -0.0939,
+    -0.01755,
+    0.00447,
+    1.02413,
+    -0.00657,
+    0.00819,
+    0.02966,
+    1.33372
+   ]
+  },
+  {
+   "k": 5250,
+   "m": [
+    0.9514,
+    -0.07449,
+    -0.0135,
+    0.00355,
+    1.01871,
+    -0.00497,
+    0.00625,
+    0.02253,
+    1.25331
+   ]
+  },
+  {
+   "k": 5500,
+   "m": [
+    0.96276,
+    -0.05638,
+    -0.01005,
+    0.00268,
+    1.01372,
+    -0.00367,
+    0.00463,
+    0.0167,
+    1.1871
+   ]
+  },
+  {
+   "k": 5750,
+   "m": [
+    0.97339,
+    -0.03973,
+    -0.00708,
+    0.00189,
+    1.0093,
+    -0.00259,
+    0.00325,
+    0.01173,
+    1.13117
+   ]
+  },
+  {
+   "k": 6000,
+   "m": [
+    0.98274,
+    -0.02569,
+    -0.00441,
+    0.00124,
+    1.006,
+    -0.00158,
+    0.00202,
+    0.00721,
+    1.08063
+   ]
+  },
+  {
+   "k": 6250,
+   "m": [
+    0.99163,
+    -0.01246,
+    -0.00209,
+    0.0006,
+    1.00288,
+    -0.00073,
+    0.00093,
+    0.00335,
+    1.03742
+   ]
+  },
+  {
+   "k": 6500,
+   "m": [
+    1.0,
+    0.0,
+    -0.0,
+    -0.0,
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "k": 6750,
+   "m": [
+    1.00775,
+    0.01124,
+    0.00185,
+    -0.00053,
+    0.99758,
+    0.00065,
+    -0.00085,
+    -0.003,
+    0.96665
+   ]
+  },
+  {
+   "k": 7000,
+   "m": [
+    1.01464,
+    0.0208,
+    0.00352,
+    -0.00097,
+    0.99576,
+    0.00125,
+    -0.00161,
+    -0.00575,
+    0.93616
+   ]
+  },
+  {
+   "k": 7250,
+   "m": [
+    1.02118,
+    0.02988,
+    0.00503,
+    -0.0014,
+    0.99407,
+    0.00179,
+    -0.00231,
+    -0.00822,
+    0.90915
+   ]
+  },
+  {
+   "k": 7500,
+   "m": [
+    1.02739,
+    0.03849,
+    0.00643,
+    -0.00182,
+    0.99248,
+    0.00226,
+    -0.00292,
+    -0.01041,
+    0.8851
+   ]
+  },
+  {
+   "k": 7750,
+   "m": [
+    1.0333,
+    0.0467,
+    0.00769,
+    -0.00221,
+    0.99101,
+    0.00268,
+    -0.0035,
+    -0.01235,
+    0.86346
+   ]
+  },
+  {
+   "k": 8000,
+   "m": [
+    1.03897,
+    0.05451,
+    0.00884,
+    -0.0026,
+    0.98959,
+    0.00307,
+    -0.00401,
+    -0.01414,
+    0.84398
+   ]
+  }
+ ],
+ "tageszeiten": [
+  {
+   "id": "tag",
+   "name": "Tag (bedeckt)",
+   "himmel": 1.0,
+   "himmel_farbe": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "aussicht": 0.03,
+   "aussen_nacht": 0.0,
+   "belichtung": 4.5,
+   "weissabgleich_k": 6500
+  },
+  {
+   "id": "daemmerung",
+   "name": "Dämmerung",
+   "himmel": 0.0021,
+   "himmel_farbe": [
+    0.5,
+    0.6,
+    1.0
+   ],
+   "aussicht": 3.5,
+   "aussen_nacht": 0.6,
+   "belichtung": 3.3,
+   "weissabgleich_k": 4900
+  },
+  {
+   "id": "abend",
+   "name": "Abend",
+   "himmel": 2e-05,
+   "himmel_farbe": [
+    0.4,
+    0.58,
+    1.0
+   ],
+   "aussicht": 1.0,
+   "aussen_nacht": 1.0,
+   "belichtung": 3.4,
+   "weissabgleich_k": 4600
+  }
+ ],
+ "ansichten": [
+  {
+   "kamera": "Ansicht_Tuer",
+   "name": "Von der Tür"
+  },
+  {
+   "kamera": "Ansicht_Fensterecke",
+   "name": "Von der Fensterecke"
+  },
+  {
+   "kamera": "K4",
+   "name": "Zur Fensterfront"
+  },
+  {
+   "kamera": "K1",
+   "name": "Zur Betonwand"
+  }
+ ],
+ "regionen": [
+  {
+   "id": "tisch_a",
+   "name": "Tischgruppe A"
+  },
+  {
+   "id": "tisch_b",
+   "name": "Tischgruppe B"
+  }
+ ],
+ "varianten": [
+  {
+   "id": "bestand",
+   "name": "Bestand",
+   "beschreibung": "Der Raum wie heute: 8 Einbauleuchten in der Abhangdecke, 4 Leuchten an der Schiene vor den Fenstern.",
+   "bild": {
+    "breite": 1280,
+    "hoehe": 960
+   },
+   "gruppen": [
+    {
+     "id": "Himmel",
+     "art": "himmel",
+     "name": "Tageslicht",
+     "lux": {
+      "tisch_a": 83.5,
+      "tisch_b": 505.0
+     }
+    },
+    {
+     "id": "Bestand_Flurreihe",
+     "art": "bestand",
+     "name": "Decke: Reihe an der Flurwand",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 30000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 202.7,
+      "tisch_b": 11.3
+     }
+    },
+    {
+     "id": "Bestand_Mittelreihe",
+     "art": "bestand",
+     "name": "Decke: mittlere Reihe",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 30000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 106.1,
+      "tisch_b": 120.1
+     }
+    },
+    {
+     "id": "Bestand_Fensterreihe",
+     "art": "bestand",
+     "name": "Schiene vor den Fenstern",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 24000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 8.8,
+      "tisch_b": 143.6
+     }
+    },
+    {
+     "id": "Rettungszeichen",
+     "art": "fest",
+     "name": "Rettungszeichen über der Tür",
+     "lux": {
+      "tisch_a": 0.1,
+      "tisch_b": 0.0
+     }
+    },
+    {
+     "id": "Aussen_Nacht",
+     "art": "aussen",
+     "name": "Laternen und Fenster draußen",
+     "lux": {
+      "tisch_a": 0.0,
+      "tisch_b": 0.0
+     }
+    }
+   ],
+   "stimmungen": [
+    {
+     "id": "arbeiten",
+     "name": "Alles an",
+     "tageszeit": "daemmerung",
+     "belichtung": null,
+     "gruppen": {
+      "Bestand_Flurreihe": 1.0,
+      "Bestand_Mittelreihe": 1.0,
+      "Bestand_Fensterreihe": 1.0
+     },
+     "optionen": {}
+    },
+    {
+     "id": "abend",
+     "name": "Nur Fensterreihe",
+     "tageszeit": "abend",
+     "belichtung": null,
+     "gruppen": {
+      "Bestand_Fensterreihe": 1.0
+     },
+     "optionen": {}
+    }
+   ],
+   "automationen": [],
+   "zubehoer": [],
+   "ansichten": [
+    "Ansicht_Tuer",
+    "Ansicht_Fensterecke",
+    "K4",
+    "K1"
+   ],
+   "rubriken": false,
+   "blatt": true
+  },
+  {
+   "id": "A_stecker",
+   "name": "A · Nur Steckerleuchten",
+   "beschreibung": "Beispiel ohne Montage an Decke oder Stützen: Stehleuchten, LED-Bänder, Tischleuchten.",
+   "bild": {
+    "breite": 1280,
+    "hoehe": 960
+   },
+   "gruppen": [
+    {
+     "id": "Himmel",
+     "art": "himmel",
+     "name": "Tageslicht",
+     "lux": {
+      "tisch_a": 81.8,
+      "tisch_b": 490.0
+     }
+    },
+    {
+     "id": "Bestand_Flurreihe",
+     "art": "bestand",
+     "name": "Decke: Reihe an der Flurwand",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 30000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 199.7,
+      "tisch_b": 11.2
+     }
+    },
+    {
+     "id": "Bestand_Mittelreihe",
+     "art": "bestand",
+     "name": "Decke: mittlere Reihe",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 30000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 104.8,
+      "tisch_b": 119.1
+     }
+    },
+    {
+     "id": "Bestand_Fensterreihe",
+     "art": "bestand",
+     "name": "Schiene vor den Fenstern",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 24000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 8.7,
+      "tisch_b": 141.8
+     }
+    },
+    {
+     "id": "Rettungszeichen",
+     "art": "fest",
+     "name": "Rettungszeichen über der Tür",
+     "lux": {
+      "tisch_a": 0.1,
+      "tisch_b": 0.0
+     }
+    },
+    {
+     "id": "Aussen_Nacht",
+     "art": "aussen",
+     "name": "Laternen und Fenster draußen",
+     "lux": {
+      "tisch_a": 0.0,
+      "tisch_b": 0.0
+     }
+    },
+    {
+     "id": "K_stehleuchten",
+     "art": "neu",
+     "name": "Stehleuchten (4)",
+     "leuchte": "Stehleuchte mit Deckenfluter",
+     "echt": false,
+     "montage": "Stecker",
+     "smart": null,
+     "bezugsquelle": null,
+     "annahmen": null,
+     "kandidat": false,
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 12000,
+     "leistung_w": 120,
+     "preis_eur": null,
+     "kelvin": 3000,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 34.1,
+      "tisch_b": 32.7
+     },
+     "hersteller": null,
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_regal_band",
+     "art": "neu",
+     "name": "LED-Band auf dem Regal-Raumteiler",
+     "leuchte": "LED-Band warmweiß im Aluprofil",
+     "echt": false,
+     "montage": "Stecker (Netzteil)",
+     "smart": null,
+     "bezugsquelle": null,
+     "annahmen": null,
+     "kandidat": false,
+     "anzahl": 4.98,
+     "einheit": "m",
+     "lichtstrom_lm": 4980,
+     "leistung_w": 49.80000032609509,
+     "preis_eur": null,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 7.8,
+      "tisch_b": 11.6
+     },
+     "hersteller": null,
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_voute",
+     "art": "neu",
+     "name": "LED-Band auf der Deckenkante (Voute)",
+     "leuchte": "LED-Band warmweiß im Aluprofil",
+     "echt": false,
+     "montage": "Stecker (Netzteil)",
+     "smart": null,
+     "bezugsquelle": null,
+     "annahmen": null,
+     "kandidat": false,
+     "anzahl": 8.5,
+     "einheit": "m",
+     "lichtstrom_lm": 8500,
+     "leistung_w": 85.0,
+     "preis_eur": null,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 1.0,
+      "tisch_b": 29.2
+     },
+     "hersteller": null,
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_tischleuchten",
+     "art": "neu",
+     "name": "Tischleuchten (4)",
+     "leuchte": "Tischleuchte, klein",
+     "echt": false,
+     "montage": "Stecker oder Akku",
+     "smart": null,
+     "bezugsquelle": null,
+     "annahmen": null,
+     "kandidat": false,
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1400,
+     "leistung_w": 20,
+     "preis_eur": null,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 56.9,
+      "tisch_b": 48.6
+     },
+     "hersteller": null,
+     "lampe_kurz": null
+    }
+   ],
+   "stimmungen": [
+    {
+     "id": "arbeiten",
+     "name": "Arbeiten",
+     "tageszeit": "daemmerung",
+     "belichtung": null,
+     "gruppen": {
+      "Bestand_Flurreihe": 1.0,
+      "Bestand_Mittelreihe": 1.0,
+      "Bestand_Fensterreihe": 1.0,
+      "K_voute": 1.0,
+      "K_regal_band": 1.0
+     },
+     "optionen": {}
+    },
+    {
+     "id": "abend",
+     "name": "Abend",
+     "tageszeit": "abend",
+     "belichtung": null,
+     "gruppen": {
+      "K_stehleuchten": 1.0,
+      "K_regal_band": 1.0,
+      "K_voute": 0.7,
+      "K_tischleuchten": 1.0
+     },
+     "optionen": {}
+    }
+   ],
+   "automationen": [
+    {
+     "id": "tuer",
+     "name": "Jemand kommt herein",
+     "ausloeser": "Bewegungsmelder an der Tür",
+     "gruppen": {
+      "K_stehleuchten": 1.0,
+      "K_voute": 0.7
+     },
+     "einblenden_s": 1.0,
+     "nachlauf_min": 5
+    },
+    {
+     "id": "tische",
+     "name": "Jemand sitzt am Tisch",
+     "ausloeser": "Präsenzmelder über den Tischen",
+     "gruppen": {
+      "K_tischleuchten": 1.0,
+      "K_regal_band": 1.0
+     },
+     "einblenden_s": 2.0,
+     "nachlauf_min": 10
+    }
+   ],
+   "zubehoer": [],
+   "ansichten": [
+    "Ansicht_Tuer",
+    "Ansicht_Fensterecke",
+    "K4",
+    "K1"
+   ],
+   "rubriken": false,
+   "blatt": true
+  },
+  {
+   "id": "C_smart",
+   "name": "C · Smart Home günstig",
+   "beschreibung": "Erster Test mit kaufbaren Leuchten (IKEA, Preise vom 30.11.2026): alles mit Stecker, alle Lampen dimmbar, Lichtfarbe 2200 bis 6500 K einstellbar, steuerbar über Matter/Thread. Ergänzt den Bestand um Stimmungslicht; zum Arbeiten bleibt die Deckenbeleuchtung nötig.",
+   "bild": {
+    "breite": 1280,
+    "hoehe": 960
+   },
+   "gruppen": [
+    {
+     "id": "Himmel",
+     "art": "himmel",
+     "name": "Tageslicht",
+     "lux": {
+      "tisch_a": 82.9,
+      "tisch_b": 499.8
+     }
+    },
+    {
+     "id": "Bestand_Flurreihe",
+     "art": "bestand",
+     "name": "Decke: Reihe an der Flurwand",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 30000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 202.2,
+      "tisch_b": 11.3
+     }
+    },
+    {
+     "id": "Bestand_Mittelreihe",
+     "art": "bestand",
+     "name": "Decke: mittlere Reihe",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 30000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 105.9,
+      "tisch_b": 120.0
+     }
+    },
+    {
+     "id": "Bestand_Fensterreihe",
+     "art": "bestand",
+     "name": "Schiene vor den Fenstern",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 24000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 8.7,
+      "tisch_b": 143.4
+     }
+    },
+    {
+     "id": "Rettungszeichen",
+     "art": "fest",
+     "name": "Rettungszeichen über der Tür",
+     "lux": {
+      "tisch_a": 0.1,
+      "tisch_b": 0.0
+     }
+    },
+    {
+     "id": "Aussen_Nacht",
+     "art": "aussen",
+     "name": "Laternen und Fenster draußen",
+     "lux": {
+      "tisch_a": 0.0,
+      "tisch_b": 0.0
+     }
+    },
+    {
+     "id": "K_deckenfluter",
+     "art": "neu",
+     "name": "Deckenfluter (4)",
+     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+     "echt": true,
+     "montage": "Stecker (Kabel 0,8 m)",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+     "kandidat": false,
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 6084,
+     "leistung_w": 38.0,
+     "preis_eur": 79.92,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 24.3,
+      "tisch_b": 11.3
+     },
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)"
+    },
+    {
+     "id": "K_wandstrahler",
+     "art": "neu",
+     "name": "Standleuchte mit 3 Strahlern auf die Betonwand",
+     "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen KAJPLATS GU10 575 lm",
+     "echt": true,
+     "montage": "Stecker",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+     ],
+     "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+     "kandidat": false,
+     "anzahl": 3,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1725,
+     "leistung_w": 15,
+     "preis_eur": 80.96001,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 1.4,
+      "tisch_b": 2.9
+     },
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)"
+    },
+    {
+     "id": "K_stuetzenstrahler",
+     "art": "neu",
+     "name": "Standleuchte mit 3 Strahlern an Stütze S1",
+     "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen KAJPLATS GU10 575 lm",
+     "echt": true,
+     "montage": "Stecker",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+     ],
+     "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+     "kandidat": false,
+     "anzahl": 3,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1725,
+     "leistung_w": 15,
+     "preis_eur": 80.96001,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.3,
+      "tisch_b": 5.5
+     },
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)"
+    },
+    {
+     "id": "K_klemmspots",
+     "art": "neu",
+     "name": "Klemmspots am Regal-Raumteiler, zur Decke (4)",
+     "leuchte": "Klemmspot IKEA SKURUP mit Lampe KAJPLATS GU10 575 lm",
+     "echt": true,
+     "montage": "Stecker, Klemme 10–45 mm",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/skurup-klemmspot-schwarz-30489027/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+     ],
+     "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+     "kandidat": false,
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 2300,
+     "leistung_w": 20,
+     "preis_eur": 91.92,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 4.6,
+      "tisch_b": 5.7
+     },
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)"
+    },
+    {
+     "id": "K_regal_band",
+     "art": "neu",
+     "name": "LED-Lichtleiste auf dem Regal-Raumteiler (4 m)",
+     "leuchte": "LED-Lichtleiste IKEA ORMANÄS (4 m, kürzbar)",
+     "echt": true,
+     "montage": "Stecker (Netzteil)",
+     "smart": "Zigbee (IKEA)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/ormanaes-lichtleiste-led-smart-kabellos-dimmbar-farb-und-weissspektrum-40497395/"
+     ],
+     "annahmen": "nur als Akzent: 160 lm je Meter; Lichtfarbe im Weißbereich laut Seite nicht beziffert, 2700 K angenommen",
+     "kandidat": false,
+     "anzahl": 4.0,
+     "einheit": "m",
+     "lichtstrom_lm": 640,
+     "leistung_w": 5.0,
+     "preis_eur": 29.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.9,
+      "tisch_b": 1.6
+     },
+     "hersteller": "IKEA",
+     "lampe_kurz": null
+    }
+   ],
+   "stimmungen": [
+    {
+     "id": "arbeiten",
+     "name": "Arbeiten",
+     "tageszeit": "daemmerung",
+     "belichtung": null,
+     "gruppen": {
+      "Bestand_Flurreihe": 1.0,
+      "Bestand_Mittelreihe": 1.0,
+      "Bestand_Fensterreihe": 1.0,
+      "K_deckenfluter": 1.0,
+      "K_wandstrahler": 1.0,
+      "K_stuetzenstrahler": 1.0
+     },
+     "optionen": {}
+    },
+    {
+     "id": "abend",
+     "name": "Abend",
+     "tageszeit": "abend",
+     "belichtung": null,
+     "gruppen": {
+      "K_deckenfluter": 1.0,
+      "K_wandstrahler": 1.0,
+      "K_stuetzenstrahler": 1.0,
+      "K_klemmspots": 0.7,
+      "K_regal_band": 1.0
+     },
+     "optionen": {}
+    }
+   ],
+   "automationen": [
+    {
+     "id": "tuer",
+     "name": "Jemand kommt herein",
+     "ausloeser": "Bewegungsmelder an der Tür",
+     "gruppen": {
+      "K_deckenfluter": 1.0,
+      "K_regal_band": 1.0
+     },
+     "einblenden_s": 1.0,
+     "nachlauf_min": 5
+    },
+    {
+     "id": "tische",
+     "name": "Jemand ist im Tischbereich",
+     "ausloeser": "Bewegungsmelder zwischen den Tischgruppen",
+     "gruppen": {
+      "K_klemmspots": 1.0,
+      "K_wandstrahler": 1.0,
+      "K_stuetzenstrahler": 1.0
+     },
+     "einblenden_s": 1.5,
+     "nachlauf_min": 5
+    }
+   ],
+   "zubehoer": [
+    {
+     "name": "Bewegungsmelder IKEA MYGGSPRAY (Matter über Thread, Batterie)",
+     "anzahl": 2,
+     "preis_eur": 7.99,
+     "bezugsquelle": "https://www.ikea.com/de/de/p/myggspray-funk-bewegungsmelder-smart-70604186/"
+    },
+    {
+     "name": "Hub IKEA DIRIGERA (entfällt, wenn schon ein System mit Thread vorhanden ist)",
+     "anzahl": 1,
+     "preis_eur": 79.99,
+     "bezugsquelle": "https://www.ikea.com/de/de/p/dirigera-hub-fuer-smarte-produkte-weiss-smart-10503406/"
+    }
+   ],
+   "ansichten": [
+    "Ansicht_Tuer",
+    "Ansicht_Fensterecke",
+    "K4",
+    "K1"
+   ],
+   "rubriken": false,
+   "blatt": true
+  },
+  {
+   "id": "D_hue",
+   "name": "D · Hue-Akzente",
+   "beschreibung": "Zwölf Akzentleuchten ohne Montage am Gebäude, jede einzeln schaltbar: Philips Hue und Hue-Lampen in einfachen Steh- und Klemmleuchten (Listenpreise vom 01.12.2026). Die ersten sechs bilden den Vorschlag, die sechs mit der Marke „zur Auswahl“ sind zum Ausprobieren eingebaut. Stimmungslicht – zum Arbeiten bleibt die Deckenbeleuchtung nötig. Gerechnet in Warmweiß; farbiges Licht zeigt das Mischpult nicht.",
+   "bild": {
+    "breite": 1280,
+    "hoehe": 960
+   },
+   "gruppen": [
+    {
+     "id": "Himmel",
+     "art": "himmel",
+     "name": "Tageslicht",
+     "lux": {
+      "tisch_a": 83.1,
+      "tisch_b": 502.4
+     }
+    },
+    {
+     "id": "Bestand_Flurreihe",
+     "art": "bestand",
+     "name": "Decke: Reihe an der Flurwand",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 30000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 202.6,
+      "tisch_b": 11.2
+     }
+    },
+    {
+     "id": "Bestand_Mittelreihe",
+     "art": "bestand",
+     "name": "Decke: mittlere Reihe",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 30000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 107.3,
+      "tisch_b": 120.0
+     }
+    },
+    {
+     "id": "Bestand_Fensterreihe",
+     "art": "bestand",
+     "name": "Schiene vor den Fenstern",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 24000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 8.8,
+      "tisch_b": 142.6
+     }
+    },
+    {
+     "id": "Rettungszeichen",
+     "art": "fest",
+     "name": "Rettungszeichen über der Tür",
+     "lux": {
+      "tisch_a": 0.1,
+      "tisch_b": 0.0
+     }
+    },
+    {
+     "id": "Aussen_Nacht",
+     "art": "aussen",
+     "name": "Laternen und Fenster draußen",
+     "lux": {
+      "tisch_a": 0.0,
+      "tisch_b": 0.0
+     }
+    },
+    {
+     "id": "K_lightbars",
+     "art": "neu",
+     "name": "Play Lightbar auf den Schränken (2)",
+     "leuchte": "Philips Hue Play Lightbar (aus dem 2er-Pack)",
+     "echt": true,
+     "montage": "Stecker; liegt oder steht",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-play-lightbar-doppelpack/7820230P7"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 490 lm bei 2700 K (500 lm bei 4000 K); Leistung 13,2 W für das Paar, je Leiste die Hälfte angenommen; die Leuchtfläche strahlt gleichmäßig in den Halbraum",
+     "kandidat": false,
+     "anzahl": 2,
+     "einheit": "Stück",
+     "lichtstrom_lm": 980,
+     "leistung_w": 13.2,
+     "preis_eur": 149.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 3.5,
+      "tisch_b": 1.1
+     },
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_lichtsaeule",
+     "art": "neu",
+     "name": "Play Floor zwischen Schrank und Werkbank",
+     "leuchte": "Philips Hue Play Floor Stehlampe kompakt",
+     "echt": true,
+     "montage": "Stecker; steht frei",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-hue-play-floor-stehlampe-kompakt/8721103144911"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 880 lm bei 2700 K (925 lm bei 4000 K); Form aus dem Produktfoto: dünner Stab auf kleinem Fuß mit Leuchtstreifen auf einer Seite, der zur Wand zeigt (Stabstärke und Streifenbreite geschätzt)",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 880,
+     "leistung_w": 13,
+     "preis_eur": 139.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.6,
+      "tisch_b": 0.8
+     },
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_spots",
+     "art": "neu",
+     "name": "Standleuchte mit 3 Spots auf Poster und Urkunden",
+     "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen Philips Hue Essential GU10 Farbe",
+     "echt": true,
+     "montage": "Stecker",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
+     ],
+     "annahmen": "345 lm (bei 2700 K und 4000 K gleich) und Abstrahlwinkel 36° laut Hersteller; die Leuchte erlaubt laut IKEA höchstens 8,5 W je Lampe",
+     "kandidat": false,
+     "anzahl": 3,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1035,
+     "leistung_w": 14.100000000000001,
+     "preis_eur": 119.97999,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 6.1,
+      "tisch_b": 0.7
+     },
+     "hersteller": "IKEA",
+     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)"
+    },
+    {
+     "id": "K_fluter",
+     "art": "neu",
+     "name": "Stehleuchte an der Flurwand, strahlt an die Decke",
+     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe Philips Hue E27 A67 1600 lm",
+     "echt": true,
+     "montage": "Stecker (Kabel 0,8 m)",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert, vermutlich etwas weniger); Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Welche Lampenleistung der einfache Fluter höchstens erlaubt, steht nicht auf der IKEA-Seite (Ausführung mit Lesearm: insgesamt 21,6 W). Für 14,99 € gibt es ihn auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1600,
+     "leistung_w": 11.8,
+     "preis_eur": 89.98,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 12.5,
+      "tisch_b": 1.8
+     },
+     "hersteller": "IKEA",
+     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)"
+    },
+    {
+     "id": "K_bloom",
+     "art": "neu",
+     "name": "Bloom am Fuß der Stütze",
+     "leuchte": "Philips Hue Bloom",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-bloom-tischleuchte-weis/8718699770983"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 460 lm bei 2700 K (500 lm bei 4000 K); Neigung der Schale (etwa 40° über der Waagerechten) und breite Abstrahlung aus dem Produktfoto geschätzt, der Hersteller nennt keinen Abstrahlwinkel",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 460,
+     "leistung_w": 6,
+     "preis_eur": 99.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.2,
+      "tisch_b": 0.9
+     },
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_regal_band",
+     "art": "neu",
+     "name": "Flux Lightstrip auf dem Regal-Raumteiler, Fensterseite (5 m)",
+     "leuchte": "Philips Hue Flux Lightstrip (5 m, kürz- und verlängerbar)",
+     "echt": true,
+     "montage": "Stecker (Netzteil); liegt auf oder klebt",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/lightstrips-flux-lightstrip-5-m/8721103088017"
+     ],
+     "annahmen": "2000 lm laut Hersteller bei 6500 K (für Warmweiß nennt er keinen Wert, vermutlich weniger); Licht gleichmäßig über die 5 m verteilt",
+     "kandidat": false,
+     "anzahl": 5.0,
+     "einheit": "m",
+     "lichtstrom_lm": 2000,
+     "leistung_w": 20.0,
+     "preis_eur": 109.99000000000001,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 2.0,
+      "tisch_b": 6.9
+     },
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_iris",
+     "art": "neu",
+     "name": "Iris auf der Werkbank",
+     "leuchte": "Philips Hue Iris",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-iris-tischleuchte-weis/8719514264465"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 520 lm bei 2700 K (570 lm bei 4000 K); Neigung (etwa 50°), breite Abstrahlung und der Anteil, der durch das durchscheinende Gehäuse nach hinten dringt (15 %), sind geschätzt – der Hersteller nennt dazu nichts",
+     "kandidat": true,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 520,
+     "leistung_w": 8.1,
+     "preis_eur": 119.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.7,
+      "tisch_b": 1.2
+     },
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_signe",
+     "art": "neu",
+     "name": "Signe Stehleuchte neben der Tür",
+     "leuchte": "Philips Hue Signe Gradient Stehleuchte",
+     "echt": true,
+     "montage": "Stecker; steht frei",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-gradient-signe-stehleuchte-schwarz/8718696176269"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 1800 lm bei 2700 K (2550 lm bei 4000 K); Form aus dem Produktfoto: dünner Stab auf zylindrischem Fuß mit Leuchtstreifen auf einer Seite, der zur Wand zeigt (Stabstärke, Streifenbreite und Fußhöhe geschätzt)",
+     "kandidat": true,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1800,
+     "leistung_w": 29,
+     "preis_eur": 339.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 2.8,
+      "tisch_b": 0.6
+     },
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_play_tisch",
+     "art": "neu",
+     "name": "Play Tischleuchte auf dem Kallax",
+     "leuchte": "Philips Hue Play Tischleuchte",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-tischleuchte-hue-play/8721103144850"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 380 lm bei 2700 K (400 lm bei 4000 K); Form wie die Stehlampe Play Floor, nur 60,7 cm hoch; der Leuchtstreifen zeigt zur Wand (Stabstärke und Streifenbreite geschätzt)",
+     "kandidat": true,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 380,
+     "leistung_w": 5.8,
+     "preis_eur": 79.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.7,
+      "tisch_b": 0.1
+     },
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_go",
+     "art": "neu",
+     "name": "Go Tischleuchte auf Tischgruppe B",
+     "leuchte": "Philips Hue Go tragbare Tischleuchte",
+     "echt": true,
+     "montage": "Akku mit Ladestation",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-go-tragbare-tischleuchte-weis/8719514404571"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 370 lm bei 2700 K (530 lm bei 4000 K); Verteilung geschätzt: die Hälfte durch den weißen Schirm zur Seite, die Hälfte nach unten; die Akkulaufzeit nennt die Seite nicht eindeutig",
+     "kandidat": true,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 370,
+     "leistung_w": 6,
+     "preis_eur": 169.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.5,
+      "tisch_b": 29.6
+     },
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null
+    },
+    {
+     "id": "K_bodenspot",
+     "art": "neu",
+     "name": "Bodenstrahler unter dem Zierbaum",
+     "leuchte": "Kleiner Bodenstrahler (Beispiel, kein bestimmtes Produkt) mit Lampe Philips Hue Essential GU10 Farbe",
+     "echt": true,
+     "montage": "Stecker; steht am Boden",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
+     ],
+     "annahmen": "345 lm und Abstrahlwinkel 36° laut Hersteller der Lampe; der Bodenstrahler selbst ist ein Beispiel ohne bestimmtes Produkt, sein Preis (etwa 20 €) ist nicht nachgeprüft",
+     "kandidat": true,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 345,
+     "leistung_w": 4.7,
+     "preis_eur": 40.0,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.0,
+      "tisch_b": 0.3
+     },
+     "hersteller": "Ohne Marke",
+     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)"
+    },
+    {
+     "id": "K_klemmspot",
+     "art": "neu",
+     "name": "Klemmspot am Regal hinter dem Display, strahlt an die Decke",
+     "leuchte": "Klemmspot IKEA SKURUP mit Lampe Philips Hue Essential GU10 Farbe",
+     "echt": true,
+     "montage": "Stecker, Klemme 10–45 mm",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/skurup-klemmspot-schwarz-30489027/",
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
+     ],
+     "annahmen": "345 lm und Abstrahlwinkel 36° laut Hersteller der Lampe",
+     "kandidat": true,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 345,
+     "leistung_w": 4.7,
+     "preis_eur": 35.98667,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 1.4,
+      "tisch_b": 0.3
+     },
+     "hersteller": "IKEA",
+     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)"
+    }
+   ],
+   "stimmungen": [
+    {
+     "id": "arbeiten",
+     "name": "Arbeiten",
+     "tageszeit": "daemmerung",
+     "belichtung": null,
+     "gruppen": {
+      "Bestand_Flurreihe": 1.0,
+      "Bestand_Mittelreihe": 1.0,
+      "Bestand_Fensterreihe": 1.0,
+      "K_lightbars": 1.0,
+      "K_lichtsaeule": 1.0,
+      "K_spots": 1.0,
+      "K_fluter": 1.0,
+      "K_bloom": 1.0,
+      "K_regal_band": 1.0
+     },
+     "optionen": {}
+    },
+    {
+     "id": "abend",
+     "name": "Abend, Vorschlag",
+     "tageszeit": "abend",
+     "belichtung": 5.4,
+     "gruppen": {
+      "K_lightbars": 1.0,
+      "K_lichtsaeule": 1.0,
+      "K_spots": 1.0,
+      "K_fluter": 1.0,
+      "K_bloom": 1.0,
+      "K_regal_band": 1.0
+     },
+     "optionen": {}
+    },
+    {
+     "id": "abend_alle",
+     "name": "Abend, alle zwölf",
+     "tageszeit": "abend",
+     "belichtung": 5.4,
+     "gruppen": {
+      "K_lightbars": 1.0,
+      "K_lichtsaeule": 1.0,
+      "K_spots": 1.0,
+      "K_fluter": 1.0,
+      "K_bloom": 1.0,
+      "K_regal_band": 1.0,
+      "K_iris": 1.0,
+      "K_signe": 1.0,
+      "K_play_tisch": 1.0,
+      "K_go": 1.0,
+      "K_bodenspot": 1.0,
+      "K_klemmspot": 1.0
+     },
+     "optionen": {}
+    }
+   ],
+   "automationen": [
+    {
+     "id": "tuer",
+     "name": "Jemand kommt herein",
+     "ausloeser": "Bewegung an der Tür (Hue MotionAware oder Bewegungsmelder)",
+     "gruppen": {
+      "K_lightbars": 1.0,
+      "K_lichtsaeule": 1.0,
+      "K_spots": 1.0
+     },
+     "einblenden_s": 1.0,
+     "nachlauf_min": 5
+    },
+    {
+     "id": "tische",
+     "name": "Jemand ist im Tischbereich",
+     "ausloeser": "Präsenzmelder, z. B. ESP32 mit Radarsensor",
+     "gruppen": {
+      "K_fluter": 1.0,
+      "K_bloom": 1.0,
+      "K_regal_band": 1.0
+     },
+     "einblenden_s": 2.0,
+     "nachlauf_min": 10
+    }
+   ],
+   "zubehoer": [
+    {
+     "name": "Hue Bridge Pro (Steuerung; mit „MotionAware“ erkennen die Leuchten selbst Bewegung)",
+     "anzahl": 1,
+     "preis_eur": 149.99,
+     "bezugsquelle": "https://www.philips-hue.com/de-de/p/hue-bridge-pro/8720169155114"
+    }
+   ],
+   "ansichten": [
+    "Ansicht_Tuer",
+    "Ansicht_Fensterecke",
+    "K4",
+    "K1"
+   ],
+   "rubriken": false,
+   "blatt": true
+  },
+  {
+   "id": "E_katalog",
+   "name": "Katalog · frei wählen",
+   "beschreibung": "Alle kaufbaren Leuchten aus den Varianten C und D in einem Raum, nach Firma sortiert und einzeln schaltbar. Bei den IKEA-Leuchten wählst du die Lampe (IKEA oder Philips Hue): Die Leuchte selbst ist nicht smart, smart ist nur die Lampe darin. Alle Leuchten stehen gleichzeitig im Raum – ausgeschaltete sieht man als dunkle Körper. Wo C und D denselben Platz nutzten, stehen die Leuchten hier nebeneinander.",
+   "bild": {
+    "breite": 1280,
+    "hoehe": 960
+   },
+   "gruppen": [
+    {
+     "id": "Himmel",
+     "art": "himmel",
+     "name": "Tageslicht",
+     "lux": {
+      "tisch_a": 82.6,
+      "tisch_b": 497.8
+     }
+    },
+    {
+     "id": "Bestand_Flurreihe",
+     "art": "bestand",
+     "name": "Decke: Reihe an der Flurwand",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 30000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 202.5,
+      "tisch_b": 11.2
+     }
+    },
+    {
+     "id": "Bestand_Mittelreihe",
+     "art": "bestand",
+     "name": "Decke: mittlere Reihe",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 30000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 107.2,
+      "tisch_b": 120.1
+     }
+    },
+    {
+     "id": "Bestand_Fensterreihe",
+     "art": "bestand",
+     "name": "Schiene vor den Fenstern",
+     "anzahl": 4,
+     "einheit": "Stück",
+     "lichtstrom_lm": 24000,
+     "kelvin": 4000.0,
+     "leistung_w": null,
+     "preis_eur": 0,
+     "dimmbar": null,
+     "lux": {
+      "tisch_a": 8.8,
+      "tisch_b": 142.3
+     }
+    },
+    {
+     "id": "Rettungszeichen",
+     "art": "fest",
+     "name": "Rettungszeichen über der Tür",
+     "lux": {
+      "tisch_a": 0.1,
+      "tisch_b": 0.0
+     }
+    },
+    {
+     "id": "Aussen_Nacht",
+     "art": "aussen",
+     "name": "Laternen und Fenster draußen",
+     "lux": {
+      "tisch_a": 0.0,
+      "tisch_b": 0.0
+     }
+    },
+    {
+     "id": "K_hue_lightbars",
+     "art": "neu",
+     "name": "Play Lightbar auf den Schränken (2)",
+     "leuchte": "Philips Hue Play Lightbar (aus dem 2er-Pack)",
+     "echt": true,
+     "montage": "Stecker; liegt oder steht",
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null,
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-play-lightbar-doppelpack/7820230P7"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 490 lm bei 2700 K (500 lm bei 4000 K); Leistung 13,2 W für das Paar, je Leiste die Hälfte angenommen; die Leuchtfläche strahlt gleichmäßig in den Halbraum",
+     "kandidat": false,
+     "anzahl": 2,
+     "einheit": "Stück",
+     "lichtstrom_lm": 980,
+     "leistung_w": 13.2,
+     "preis_eur": 149.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 3.0,
+      "tisch_b": 1.0
+     }
+    },
+    {
+     "id": "K_hue_play_floor",
+     "art": "neu",
+     "name": "Play Floor zwischen Schrank und Werkbank",
+     "leuchte": "Philips Hue Play Floor Stehlampe kompakt",
+     "echt": true,
+     "montage": "Stecker; steht frei",
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null,
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-hue-play-floor-stehlampe-kompakt/8721103144911"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 880 lm bei 2700 K (925 lm bei 4000 K); Form aus dem Produktfoto: dünner Stab auf kleinem Fuß mit Leuchtstreifen auf einer Seite, der zur Wand zeigt (Stabstärke und Streifenbreite geschätzt)",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 880,
+     "leistung_w": 13,
+     "preis_eur": 139.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.5,
+      "tisch_b": 0.8
+     }
+    },
+    {
+     "id": "K_hue_signe",
+     "art": "neu",
+     "name": "Signe Stehleuchte neben der Tür",
+     "leuchte": "Philips Hue Signe Gradient Stehleuchte",
+     "echt": true,
+     "montage": "Stecker; steht frei",
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null,
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-gradient-signe-stehleuchte-schwarz/8718696176269"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 1800 lm bei 2700 K (2550 lm bei 4000 K); Form aus dem Produktfoto: dünner Stab auf zylindrischem Fuß mit Leuchtstreifen auf einer Seite, der zur Wand zeigt (Stabstärke, Streifenbreite und Fußhöhe geschätzt)",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1800,
+     "leistung_w": 29,
+     "preis_eur": 339.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 2.9,
+      "tisch_b": 0.6
+     }
+    },
+    {
+     "id": "K_hue_iris",
+     "art": "neu",
+     "name": "Iris auf der Werkbank",
+     "leuchte": "Philips Hue Iris",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null,
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-iris-tischleuchte-weis/8719514264465"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 520 lm bei 2700 K (570 lm bei 4000 K); Neigung (etwa 50°), breite Abstrahlung und der Anteil, der durch das durchscheinende Gehäuse nach hinten dringt (15 %), sind geschätzt – der Hersteller nennt dazu nichts",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 520,
+     "leistung_w": 8.1,
+     "preis_eur": 119.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.6,
+      "tisch_b": 1.2
+     }
+    },
+    {
+     "id": "K_hue_bloom",
+     "art": "neu",
+     "name": "Bloom am Fuß der Stütze",
+     "leuchte": "Philips Hue Bloom",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null,
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-bloom-tischleuchte-weis/8718699770983"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 460 lm bei 2700 K (500 lm bei 4000 K); Neigung der Schale (etwa 40° über der Waagerechten) und breite Abstrahlung aus dem Produktfoto geschätzt, der Hersteller nennt keinen Abstrahlwinkel",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 460,
+     "leistung_w": 6,
+     "preis_eur": 99.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.2,
+      "tisch_b": 1.0
+     }
+    },
+    {
+     "id": "K_hue_play_tisch",
+     "art": "neu",
+     "name": "Play Tischleuchte auf dem Kallax",
+     "leuchte": "Philips Hue Play Tischleuchte",
+     "echt": true,
+     "montage": "Stecker; steht",
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null,
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-tischleuchte-hue-play/8721103144850"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 380 lm bei 2700 K (400 lm bei 4000 K); Form wie die Stehlampe Play Floor, nur 60,7 cm hoch; der Leuchtstreifen zeigt zur Wand (Stabstärke und Streifenbreite geschätzt)",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 380,
+     "leistung_w": 5.8,
+     "preis_eur": 79.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.7,
+      "tisch_b": 0.1
+     }
+    },
+    {
+     "id": "K_hue_go",
+     "art": "neu",
+     "name": "Go Tischleuchte auf Tischgruppe B",
+     "leuchte": "Philips Hue Go tragbare Tischleuchte",
+     "echt": true,
+     "montage": "Akku mit Ladestation",
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null,
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-go-tragbare-tischleuchte-weis/8719514404571"
+     ],
+     "annahmen": "Lichtstrom laut Hersteller 370 lm bei 2700 K (530 lm bei 4000 K); Verteilung geschätzt: die Hälfte durch den weißen Schirm zur Seite, die Hälfte nach unten; die Akkulaufzeit nennt die Seite nicht eindeutig",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 370,
+     "leistung_w": 6,
+     "preis_eur": 169.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.5,
+      "tisch_b": 29.6
+     }
+    },
+    {
+     "id": "K_hue_flux",
+     "art": "neu",
+     "name": "Flux Lightstrip auf dem Regal-Raumteiler, Fensterseite (5 m)",
+     "leuchte": "Philips Hue Flux Lightstrip (5 m, kürz- und verlängerbar)",
+     "echt": true,
+     "montage": "Stecker (Netzteil); liegt auf oder klebt",
+     "hersteller": "Philips Hue",
+     "lampe_kurz": null,
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/lightstrips-flux-lightstrip-5-m/8721103088017"
+     ],
+     "annahmen": "2000 lm laut Hersteller bei 6500 K (für Warmweiß nennt er keinen Wert, vermutlich weniger); Licht gleichmäßig über die 5 m verteilt",
+     "kandidat": false,
+     "anzahl": 5.0,
+     "einheit": "m",
+     "lichtstrom_lm": 2000,
+     "leistung_w": 20.0,
+     "preis_eur": 109.99000000000001,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 1.9,
+      "tisch_b": 6.9
+     }
+    },
+    {
+     "id": "K_ikea_fluter_display",
+     "art": "neu",
+     "name": "Deckenfluter an der Flurwand beim Display",
+     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+     "echt": true,
+     "montage": "Stecker (Kabel 0,8 m)",
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1521,
+     "leistung_w": 9.5,
+     "preis_eur": 19.98,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1521,
+       "leistung_w": 9.5,
+       "preis_eur": 19.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe Philips Hue E27 A67 1600 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert, vermutlich etwas weniger); Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Welche Lampenleistung der einfache Fluter höchstens erlaubt, steht nicht auf der IKEA-Seite (Ausführung mit Lesearm: insgesamt 21,6 W). Für 14,99 € gibt es ihn auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1600,
+       "leistung_w": 11.8,
+       "preis_eur": 89.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0519
+      }
+     ],
+     "lux": {
+      "tisch_a": 11.9,
+      "tisch_b": 1.6
+     }
+    },
+    {
+     "id": "K_ikea_fluter_tuer",
+     "art": "neu",
+     "name": "Deckenfluter neben der Tür",
+     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+     "echt": true,
+     "montage": "Stecker (Kabel 0,8 m)",
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1521,
+     "leistung_w": 9.5,
+     "preis_eur": 19.98,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1521,
+       "leistung_w": 9.5,
+       "preis_eur": 19.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe Philips Hue E27 A67 1600 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert, vermutlich etwas weniger); Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Welche Lampenleistung der einfache Fluter höchstens erlaubt, steht nicht auf der IKEA-Seite (Ausführung mit Lesearm: insgesamt 21,6 W). Für 14,99 € gibt es ihn auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1600,
+       "leistung_w": 11.8,
+       "preis_eur": 89.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0519
+      }
+     ],
+     "lux": {
+      "tisch_a": 9.9,
+      "tisch_b": 1.1
+     }
+    },
+    {
+     "id": "K_ikea_fluter_fenster_links",
+     "art": "neu",
+     "name": "Deckenfluter am Fenster, links",
+     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+     "echt": true,
+     "montage": "Stecker (Kabel 0,8 m)",
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1521,
+     "leistung_w": 9.5,
+     "preis_eur": 19.98,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1521,
+       "leistung_w": 9.5,
+       "preis_eur": 19.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe Philips Hue E27 A67 1600 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert, vermutlich etwas weniger); Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Welche Lampenleistung der einfache Fluter höchstens erlaubt, steht nicht auf der IKEA-Seite (Ausführung mit Lesearm: insgesamt 21,6 W). Für 14,99 € gibt es ihn auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1600,
+       "leistung_w": 11.8,
+       "preis_eur": 89.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0519
+      }
+     ],
+     "lux": {
+      "tisch_a": 0.7,
+      "tisch_b": 3.5
+     }
+    },
+    {
+     "id": "K_ikea_fluter_fenster_rechts",
+     "art": "neu",
+     "name": "Deckenfluter am Fenster, rechts",
+     "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+     "echt": true,
+     "montage": "Stecker (Kabel 0,8 m)",
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+     ],
+     "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1521,
+     "leistung_w": 9.5,
+     "preis_eur": 19.98,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe IKEA KAJPLATS E27 1521 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Für 14,99 € gibt es sie auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1521,
+       "leistung_w": 9.5,
+       "preis_eur": 19.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "Deckenfluter IKEA TÅGARP (nur Fluter) mit Lampe Philips Hue E27 A67 1600 lm",
+       "echt": true,
+       "montage": "Stecker (Kabel 0,8 m)",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
+       ],
+       "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Lampe; der Schalter der Leuchte muss eingeschaltet bleiben. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert, vermutlich etwas weniger); Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Welche Lampenleistung der einfache Fluter höchstens erlaubt, steht nicht auf der IKEA-Seite (Ausführung mit Lesearm: insgesamt 21,6 W). Für 14,99 € gibt es ihn auch mit zusätzlichem Lesearm (E14); eingebaut ist die einfache Ausführung, 180 cm hoch.",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1600,
+       "leistung_w": 11.8,
+       "preis_eur": 89.98,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0519
+      }
+     ],
+     "lux": {
+      "tisch_a": 0.6,
+      "tisch_b": 5.0
+     }
+    },
+    {
+     "id": "K_ikea_spots_flurwand",
+     "art": "neu",
+     "name": "Standleuchte mit 3 Spots auf Poster und Urkunden",
+     "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen KAJPLATS GU10 575 lm",
+     "echt": true,
+     "montage": "Stecker",
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+     ],
+     "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+     "kandidat": false,
+     "anzahl": 3,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1725,
+     "leistung_w": 15,
+     "preis_eur": 80.96001,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen KAJPLATS GU10 575 lm",
+       "echt": true,
+       "montage": "Stecker",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+       ],
+       "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+       "kandidat": false,
+       "anzahl": 3,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1725,
+       "leistung_w": 15,
+       "preis_eur": 80.96001,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen Philips Hue Essential GU10 Farbe",
+       "echt": true,
+       "montage": "Stecker",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
+       ],
+       "annahmen": "345 lm (bei 2700 K und 4000 K gleich) und Abstrahlwinkel 36° laut Hersteller; die Leuchte erlaubt laut IKEA höchstens 8,5 W je Lampe",
+       "kandidat": false,
+       "anzahl": 3,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1035,
+       "leistung_w": 14.100000000000001,
+       "preis_eur": 119.97999,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.6
+      }
+     ],
+     "lux": {
+      "tisch_a": 8.0,
+      "tisch_b": 0.9
+     }
+    },
+    {
+     "id": "K_ikea_spots_betonwand",
+     "art": "neu",
+     "name": "Standleuchte mit 3 Spots auf die Betonwand",
+     "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen KAJPLATS GU10 575 lm",
+     "echt": true,
+     "montage": "Stecker",
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+     ],
+     "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+     "kandidat": false,
+     "anzahl": 3,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1725,
+     "leistung_w": 15,
+     "preis_eur": 80.96001,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen KAJPLATS GU10 575 lm",
+       "echt": true,
+       "montage": "Stecker",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+       ],
+       "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+       "kandidat": false,
+       "anzahl": 3,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1725,
+       "leistung_w": 15,
+       "preis_eur": 80.96001,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen Philips Hue Essential GU10 Farbe",
+       "echt": true,
+       "montage": "Stecker",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
+       ],
+       "annahmen": "345 lm (bei 2700 K und 4000 K gleich) und Abstrahlwinkel 36° laut Hersteller; die Leuchte erlaubt laut IKEA höchstens 8,5 W je Lampe",
+       "kandidat": false,
+       "anzahl": 3,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1035,
+       "leistung_w": 14.100000000000001,
+       "preis_eur": 119.97999,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.6
+      }
+     ],
+     "lux": {
+      "tisch_a": 1.0,
+      "tisch_b": 2.4
+     }
+    },
+    {
+     "id": "K_ikea_spots_stuetze",
+     "art": "neu",
+     "name": "Standleuchte mit 3 Spots an der Stütze am Fenster",
+     "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen KAJPLATS GU10 575 lm",
+     "echt": true,
+     "montage": "Stecker",
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+     ],
+     "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+     "kandidat": false,
+     "anzahl": 3,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1725,
+     "leistung_w": 15,
+     "preis_eur": 80.96001,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen KAJPLATS GU10 575 lm",
+       "echt": true,
+       "montage": "Stecker",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+       ],
+       "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+       "kandidat": false,
+       "anzahl": 3,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1725,
+       "leistung_w": 15,
+       "preis_eur": 80.96001,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "Standleuchte IKEA NYMÅNE (3 Strahler) mit Lampen Philips Hue Essential GU10 Farbe",
+       "echt": true,
+       "montage": "Stecker",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/nymane-standleuchte-mit-3er-spot-anthrazit-80477734/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
+       ],
+       "annahmen": "345 lm (bei 2700 K und 4000 K gleich) und Abstrahlwinkel 36° laut Hersteller; die Leuchte erlaubt laut IKEA höchstens 8,5 W je Lampe",
+       "kandidat": false,
+       "anzahl": 3,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1035,
+       "leistung_w": 14.100000000000001,
+       "preis_eur": 119.97999,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.6
+      }
+     ],
+     "lux": {
+      "tisch_a": 0.3,
+      "tisch_b": 5.4
+     }
+    },
+    {
+     "id": "K_ikea_klemmspots_display",
+     "art": "neu",
+     "name": "Klemmspots am Regal hinter dem Display, zur Decke (2)",
+     "leuchte": "Klemmspot IKEA SKURUP mit Lampe KAJPLATS GU10 575 lm",
+     "echt": true,
+     "montage": "Stecker, Klemme 10–45 mm",
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/skurup-klemmspot-schwarz-30489027/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+     ],
+     "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+     "kandidat": false,
+     "anzahl": 2,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1150,
+     "leistung_w": 10,
+     "preis_eur": 45.96,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "Klemmspot IKEA SKURUP mit Lampe KAJPLATS GU10 575 lm",
+       "echt": true,
+       "montage": "Stecker, Klemme 10–45 mm",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/skurup-klemmspot-schwarz-30489027/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+       ],
+       "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+       "kandidat": false,
+       "anzahl": 2,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1150,
+       "leistung_w": 10,
+       "preis_eur": 45.96,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "Klemmspot IKEA SKURUP mit Lampe Philips Hue Essential GU10 Farbe",
+       "echt": true,
+       "montage": "Stecker, Klemme 10–45 mm",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/skurup-klemmspot-schwarz-30489027/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
+       ],
+       "annahmen": "345 lm und Abstrahlwinkel 36° laut Hersteller der Lampe",
+       "kandidat": false,
+       "anzahl": 2,
+       "einheit": "Stück",
+       "lichtstrom_lm": 690,
+       "leistung_w": 9.4,
+       "preis_eur": 71.97334,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.6
+      }
+     ],
+     "lux": {
+      "tisch_a": 2.8,
+      "tisch_b": 0.7
+     }
+    },
+    {
+     "id": "K_ikea_klemmspots_fenster",
+     "art": "neu",
+     "name": "Klemmspots am Regal auf der Fensterseite, zur Decke (2)",
+     "leuchte": "Klemmspot IKEA SKURUP mit Lampe KAJPLATS GU10 575 lm",
+     "echt": true,
+     "montage": "Stecker, Klemme 10–45 mm",
+     "hersteller": "IKEA",
+     "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+     "smart": "Matter über Thread",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/skurup-klemmspot-schwarz-30489027/",
+      "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+     ],
+     "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+     "kandidat": false,
+     "anzahl": 2,
+     "einheit": "Stück",
+     "lichtstrom_lm": 1150,
+     "leistung_w": 10,
+     "preis_eur": 45.96,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "Klemmspot IKEA SKURUP mit Lampe KAJPLATS GU10 575 lm",
+       "echt": true,
+       "montage": "Stecker, Klemme 10–45 mm",
+       "hersteller": "IKEA",
+       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/skurup-klemmspot-schwarz-30489027/",
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+       ],
+       "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+       "kandidat": false,
+       "anzahl": 2,
+       "einheit": "Stück",
+       "lichtstrom_lm": 1150,
+       "leistung_w": 10,
+       "preis_eur": 45.96,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "Klemmspot IKEA SKURUP mit Lampe Philips Hue Essential GU10 Farbe",
+       "echt": true,
+       "montage": "Stecker, Klemme 10–45 mm",
+       "hersteller": "IKEA",
+       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/skurup-klemmspot-schwarz-30489027/",
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
+       ],
+       "annahmen": "345 lm und Abstrahlwinkel 36° laut Hersteller der Lampe",
+       "kandidat": false,
+       "anzahl": 2,
+       "einheit": "Stück",
+       "lichtstrom_lm": 690,
+       "leistung_w": 9.4,
+       "preis_eur": 71.97334,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 0.6
+      }
+     ],
+     "lux": {
+      "tisch_a": 0.4,
+      "tisch_b": 3.5
+     }
+    },
+    {
+     "id": "K_ikea_ormanas",
+     "art": "neu",
+     "name": "LED-Lichtleiste ORMANÄS auf dem Regal-Raumteiler (4 m)",
+     "leuchte": "LED-Lichtleiste IKEA ORMANÄS (4 m, kürzbar)",
+     "echt": true,
+     "montage": "Stecker (Netzteil)",
+     "hersteller": "IKEA",
+     "lampe_kurz": null,
+     "smart": "Zigbee (IKEA)",
+     "bezugsquelle": [
+      "https://www.ikea.com/de/de/p/ormanaes-lichtleiste-led-smart-kabellos-dimmbar-farb-und-weissspektrum-40497395/"
+     ],
+     "annahmen": "nur als Akzent: 160 lm je Meter; Lichtfarbe im Weißbereich laut Seite nicht beziffert, 2700 K angenommen",
+     "kandidat": false,
+     "anzahl": 4.0,
+     "einheit": "m",
+     "lichtstrom_lm": 640,
+     "leistung_w": 5.0,
+     "preis_eur": 29.99,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "lux": {
+      "tisch_a": 0.9,
+      "tisch_b": 1.6
+     }
+    },
+    {
+     "id": "K_bodenspot",
+     "art": "neu",
+     "name": "Bodenstrahler unter dem Zierbaum",
+     "leuchte": "Kleiner Bodenstrahler (Beispiel, kein bestimmtes Produkt) mit Lampe Philips Hue Essential GU10 Farbe",
+     "echt": true,
+     "montage": "Stecker; steht am Boden",
+     "hersteller": "Ohne Marke",
+     "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+     "smart": "Zigbee (Hue Bridge)",
+     "bezugsquelle": [
+      "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
+     ],
+     "annahmen": "345 lm und Abstrahlwinkel 36° laut Hersteller der Lampe; der Bodenstrahler selbst ist ein Beispiel ohne bestimmtes Produkt, sein Preis (etwa 20 €) ist nicht nachgeprüft",
+     "kandidat": false,
+     "anzahl": 1,
+     "einheit": "Stück",
+     "lichtstrom_lm": 345,
+     "leistung_w": 4.7,
+     "preis_eur": 40.0,
+     "kelvin": 2700,
+     "dimmbar": true,
+     "optionen": [
+      {
+       "leuchte": "Kleiner Bodenstrahler (Beispiel, kein bestimmtes Produkt) mit Lampe Philips Hue Essential GU10 Farbe",
+       "echt": true,
+       "montage": "Stecker; steht am Boden",
+       "hersteller": "Ohne Marke",
+       "lampe_kurz": "Philips Hue (Zigbee, Hue Bridge)",
+       "smart": "Zigbee (Hue Bridge)",
+       "bezugsquelle": [
+        "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
+       ],
+       "annahmen": "345 lm und Abstrahlwinkel 36° laut Hersteller der Lampe; der Bodenstrahler selbst ist ein Beispiel ohne bestimmtes Produkt, sein Preis (etwa 20 €) ist nicht nachgeprüft",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 345,
+       "leistung_w": 4.7,
+       "preis_eur": 40.0,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.0
+      },
+      {
+       "leuchte": "Kleiner Bodenstrahler (Beispiel, kein bestimmtes Produkt) mit Lampe IKEA KAJPLATS GU10 575 lm",
+       "echt": true,
+       "montage": "Stecker; steht am Boden",
+       "hersteller": "Ohne Marke",
+       "lampe_kurz": "IKEA KAJPLATS (Matter über Thread)",
+       "smart": "Matter über Thread",
+       "bezugsquelle": [
+        "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
+       ],
+       "annahmen": "575 lm laut IKEA, Abstrahlwinkel 38° angenommen (IKEA nennt keinen); der Bodenstrahler selbst ist ein Beispiel ohne bestimmtes Produkt, sein Preis (etwa 20 €) ist nicht nachgeprüft",
+       "kandidat": false,
+       "anzahl": 1,
+       "einheit": "Stück",
+       "lichtstrom_lm": 575,
+       "leistung_w": 5,
+       "preis_eur": 26.99,
+       "kelvin": 2700,
+       "dimmbar": true,
+       "faktor": 1.6667
+      }
+     ],
+     "lux": {
+      "tisch_a": 0.0,
+      "tisch_b": 0.3
+     }
+    }
+   ],
+   "stimmungen": [
+    {
+     "id": "bestand",
+     "name": "Nur Bestand",
+     "tageszeit": "daemmerung",
+     "belichtung": null,
+     "gruppen": {
+      "Bestand_Flurreihe": 1.0,
+      "Bestand_Mittelreihe": 1.0,
+      "Bestand_Fensterreihe": 1.0
+     },
+     "optionen": {}
+    },
+    {
+     "id": "wie_d",
+     "name": "Wie D am Abend",
+     "tageszeit": "abend",
+     "belichtung": 5.4,
+     "gruppen": {
+      "K_hue_lightbars": 1.0,
+      "K_hue_play_floor": 1.0,
+      "K_ikea_spots_flurwand": 1.0,
+      "K_ikea_fluter_display": 1.0,
+      "K_hue_bloom": 1.0,
+      "K_hue_flux": 1.0
+     },
+     "optionen": {
+      "K_ikea_spots_flurwand": 1,
+      "K_ikea_fluter_display": 1
+     }
+    },
+    {
+     "id": "wie_c",
+     "name": "Wie C am Abend",
+     "tageszeit": "abend",
+     "belichtung": 5.4,
+     "gruppen": {
+      "K_ikea_fluter_display": 1.0,
+      "K_ikea_fluter_tuer": 1.0,
+      "K_ikea_fluter_fenster_links": 1.0,
+      "K_ikea_fluter_fenster_rechts": 1.0,
+      "K_ikea_spots_betonwand": 1.0,
+      "K_ikea_spots_stuetze": 1.0,
+      "K_ikea_klemmspots_display": 0.7,
+      "K_ikea_klemmspots_fenster": 0.7,
+      "K_ikea_ormanas": 1.0
+     },
+     "optionen": {}
+    }
+   ],
+   "automationen": [],
+   "zubehoer": [
+    {
+     "name": "Hue Bridge Pro (für alle Hue-Leuchten und Hue-Lampen)",
+     "anzahl": 1,
+     "preis_eur": 149.99,
+     "bezugsquelle": "https://www.philips-hue.com/de-de/p/hue-bridge-pro/8720169155114",
+     "wenn_smart": [
+      "Zigbee (Hue Bridge)"
+     ]
+    },
+    {
+     "name": "Hub IKEA DIRIGERA (für IKEA-Lampen und die Lichtleiste; entfällt, wenn schon ein System mit Thread vorhanden ist)",
+     "anzahl": 1,
+     "preis_eur": 79.99,
+     "bezugsquelle": "https://www.ikea.com/de/de/p/dirigera-hub-fuer-smarte-produkte-weiss-smart-10503406/",
+     "wenn_smart": [
+      "Matter über Thread",
+      "Zigbee (IKEA)"
+     ]
+    }
+   ],
+   "rubriken": true,
+   "blatt": false,
+   "ansichten": [
+    "Ansicht_Tuer",
+    "Ansicht_Fensterecke",
+    "K4",
+    "K1"
+   ]
+  }
+ ]
+}

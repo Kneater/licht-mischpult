@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Licht-Mischpult · moxd lab</title>
+<!--
+  Licht-Mischpult für Raum 3209. Die Seite lädt je Leuchtengruppe ein Teilbild (der Raum, nur von dieser Gruppe
+  beleuchtet, in linearen Helligkeitswerten) und addiert sie im Browser: Bild = Summe (Teilbild × Regler).
+  Danach Belichtung, Weißabgleich und dieselbe Bildwirkung wie in Blender (Tabelle daten/lut.png).
+  Die Daten erzeugt Blender/licht_rendern.py. Die Seite braucht einen lokalen Webserver, z. B. über
+  "Licht/Mischpult starten.command" – direkt als Datei geöffnet darf der Browser die Bilder nicht auslesen.
+  Die Oberfläche ist bewusst immer dunkel: Helligkeit lässt sich nur vor ruhigem, dunklem Umfeld beurteilen.
+-->
+<style>
+:root {
+  color-scheme: dark;
+  --flaeche: #1a1a19; --karte: #232322; --rand: #383835;
+  --text: #f0efec; --text2: #c3c2b7; --text3: #8f8e86;
+  --akzent: #3987e5; --akzent-dunkel: #184f95; --spur: #0d366b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--flaeche); color: var(--text); font: 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.seite { max-width: 1680px; margin: 0 auto; padding: 14px 16px 28px; }
+header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+h1 { font-size: 18px; margin: 0; font-weight: 600; }
+.stand { color: var(--text3); font-size: 12px; }
+.leiste { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 12px; }
+.wahl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wahl > span { color: var(--text2); font-size: 12px; }
+.knoepfe { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+button { font: inherit; color: var(--text); background: var(--karte); border: 1px solid var(--rand); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button:hover { border-color: var(--text3); }
+button[aria-pressed="true"] { background: var(--akzent-dunkel); border-color: var(--akzent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.haupt { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 16px; align-items: start; }
+/* Das Bild bleibt beim Blättern durch die Regler stehen; seine Höhe richtet sich nach dem Fenster. */
+.links { position: sticky; top: 10px; }
+.bild { position: relative; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; }
+canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: max(240px, calc(100vh - 370px)); border-radius: 8px; background: #000; }
+.unten { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; align-items: start; }
+@media (max-width: 980px) {
+  /* Schmales Fenster: alles untereinander; das Bild bleibt oben stehen, während man durch die Regler blättert. */
+  .haupt { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .links { display: contents; }
+  .bild { position: sticky; top: 0; z-index: 5; background: var(--flaeche); border-radius: 0; padding: 6px 0; }
+  canvas { max-height: max(200px, 42vh); }
+  .unten { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .unterbild { margin-top: 0; }
+}
+.lade { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; background: rgba(0, 0, 0, .6); }
+.lade[hidden] { display: none; }
+.unterbild { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 8px; color: var(--text3); font-size: 12px; }
+aside section, .unten section { background: var(--karte); border: 1px solid var(--rand); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.unten section { margin-bottom: 0; }
+.gruppe.aus .zeile:not(.immer) { display: none; }   /* Regler erst zeigen, wenn die Gruppe eingeschaltet ist */
+.zeile.immer { grid-template-columns: 70px minmax(0, 1fr); margin-bottom: 2px; }
+select { font: inherit; font-size: 12px; color: var(--text); background: var(--flaeche); border: 1px solid var(--rand); border-radius: 6px; padding: 3px 6px; width: 100%; }
+.rubrik { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 4px; padding-top: 10px; border-top: 2px solid var(--rand); font-size: 13px; font-weight: 600; }
+.rubrik:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.rubrik span { color: var(--text3); font-weight: 400; font-size: 12px; }
+.rubrik + .gruppe { border-top: 0; padding-top: 4px; }
+input[type=text] { font: inherit; color: var(--text); background: var(--flaeche); border: 1px solid var(--rand); border-radius: 6px; padding: 5px 8px; min-width: 0; width: 100%; }
+.setupNeu { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; margin-bottom: 8px; }
+.setup { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; margin-bottom: 4px; }
+.setup .name { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.setup .name small { color: var(--text3); margin-left: 8px; }
+#setupLink { margin: 6px 0; font-size: 12px; }
+h2 { font-size: 12px; font-weight: 600; color: var(--text2); margin: 0 0 8px; }
+.gruppe { padding: 9px 0; border-top: 1px solid var(--rand); }
+.gruppe:first-of-type { border-top: 0; padding-top: 0; }
+.gruppe:last-of-type { padding-bottom: 0; }
+.kopf { display: flex; align-items: center; gap: 8px; }
+.kopf label { flex: 1; font-weight: 600; cursor: pointer; }
+.zusatz { color: var(--text3); font-size: 12px; margin: 2px 0 5px 24px; }
+.marke { display: inline-block; border: 1px solid var(--rand); border-radius: 4px; padding: 0 5px; font-size: 11px; color: var(--text2); margin-left: 4px; white-space: nowrap; }
+.zeile { display: grid; grid-template-columns: 70px minmax(0, 1fr) 54px; align-items: center; gap: 8px; margin-left: 24px; font-size: 12px; color: var(--text2); }
+.zeile output { font-variant-numeric: tabular-nums; text-align: right; }
+input[type=range] { width: 100%; margin: 3px 0; accent-color: var(--akzent); }
+input[type=checkbox] { accent-color: var(--akzent); width: 16px; height: 16px; margin: 0; flex: none; }
+.kamera .zeile { margin-left: 0; grid-template-columns: 92px minmax(0, 1fr) 54px; }
+.kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.kachel { border: 1px solid var(--rand); border-radius: 6px; padding: 8px 10px; }
+.kachel .name { color: var(--text2); font-size: 12px; }
+.kachel .zahl { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kachel .unter { color: var(--text3); font-size: 11px; }
+.messer { display: grid; grid-template-columns: 104px minmax(0, 1fr) 62px; gap: 8px; align-items: center; margin: 7px 0; font-size: 13px; }
+.messer .zahl { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.spur { position: relative; height: 8px; border-radius: 4px; background: var(--spur); }
+.fuell { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--akzent); }
+.richt { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--text); }
+.legende { color: var(--text3); font-size: 11px; margin-top: 2px; }
+.auto { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rand); }
+.auto:first-of-type { border-top: 0; padding-top: 0; }
+.auto .titel { font-weight: 600; }
+.auto .was { grid-column: 1 / -1; color: var(--text3); font-size: 12px; }
+.auto .status { grid-column: 1 / -1; color: var(--text2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.auto .status.an::before { content: "● "; color: var(--akzent); }
+.hinweis { color: var(--text3); font-size: 12px; margin: 8px 2px; }
+a { color: #86b6ef; }
+</style>
+</head>
+<body>
+<div class="seite">
+  <header>
+    <h1>Licht-Mischpult · Raum 3209</h1>
+    <span class="stand" id="stand"></span>
+  </header>
+  <div class="leiste">
+    <div class="wahl"><span>Variante</span><div class="knoepfe" id="varianten"></div></div>
+    <div class="wahl"><span>Ansicht</span><div class="knoepfe" id="ansichten"></div></div>
+    <div class="wahl"><span>Tageszeit</span><div class="knoepfe" id="tageszeiten"></div></div>
+  </div>
+  <div class="haupt">
+    <div class="links">
+      <div class="bild">
+        <canvas id="bild" width="1280" height="960"></canvas>
+        <div class="lade" id="lade">Lade …</div>
+      </div>
+      <div class="unterbild">
+        <button id="vergleich" type="button">Zum Vergleich: nur Bestand (gedrückt halten)</button>
+      </div>
+      <div class="unten">
+        <section>
+          <h2>Beleuchtungsstärke auf den Tischen</h2>
+          <div id="lux"></div>
+          <div class="legende">Strich = 500 Lux, üblicher Richtwert fürs Arbeiten am Tisch</div>
+          <div class="kacheln">
+            <div class="kachel"><div class="name">Leistung neue Leuchten</div><div class="zahl" id="leistung">–</div><div class="unter" id="leistung2"></div></div>
+            <div class="kachel"><div class="name">Anschaffung</div><div class="zahl" id="preis">–</div><div class="unter" id="preis2"></div></div>
+          </div>
+          <div class="legende" id="zubehoer" style="margin-top:8px"></div>
+        </section>
+        <section class="kamera">
+          <h2>Kamera</h2>
+          <div class="zeile"><label for="bel">Belichtung</label><input id="bel" type="range" min="-1" max="9" step="0.1"><output id="belw"></output></div>
+          <div class="zeile"><label for="wb">Weißabgleich</label><input id="wb" type="range" min="2500" max="8000" step="100"><output id="wbw"></output></div>
+          <div class="knoepfe" style="margin-top:8px">
+            <button id="auto" type="button">Belichtung an das Bild anpassen</button>
+            <button id="belStandard" type="button">Standard der Tageszeit</button>
+          </div>
+          <div class="legende" style="margin-top:6px">Akzentlicht allein ist viel dunkler als das Deckenlicht. Stimmungen ohne Deckenlicht sind deshalb heller belichtet, so wie sich auch das Auge an die Dunkelheit gewöhnt.</div>
+        </section>
+      </div>
+    </div>
+    <aside>
+      <p class="hinweis" id="beschreibung" style="margin-top:0"></p>
+      <section>
+        <h2>Gespeicherte Stimmungen</h2>
+        <div class="knoepfe" id="stimmungen"></div>
+        <h2 style="margin-top:14px">Eigene Setups</h2>
+        <div class="setupNeu">
+          <input id="setupName" type="text" maxlength="60" placeholder="Name, z. B. Abend gemütlich" aria-label="Name für das Setup">
+          <button id="setupSpeichern" type="button">Speichern</button>
+        </div>
+        <div id="setups"></div>
+        <input id="setupLink" type="text" readonly hidden aria-label="Link zum Setup">
+        <div class="legende" id="setupHinweis" aria-live="polite">Speichert die aktuelle Einstellung unter einem Namen, in diesem Browser. Mit „Link“ lässt sie sich verschicken.</div>
+      </section>
+      <section id="autoBereich" hidden>
+        <h2>Bewegungsmelder (Vorführung)</h2>
+        <div id="automationen"></div>
+        <div class="legende">Bei Bewegung gehen die genannten Gruppen an und nach der Nachlaufzeit wieder aus. Hier läuft der Nachlauf in 6 Sekunden ab. Geschaltet wird später im Smart-Home-System; das Mischpult zeigt nur, wie es aussieht.</div>
+      </section>
+      <section>
+        <h2>Leuchtengruppen</h2>
+        <div id="gruppen"></div>
+      </section>
+      <p class="hinweis" id="hinweis"></p>
+    </aside>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const zahl = (n, d = 0) => n.toLocaleString("de-DE", { maximumFractionDigits: d, minimumFractionDigits: d });
+const MAXN = 32;                      // höchstens so viele Leuchtengruppen je Variante
+const LUX_MAX = 750, LUX_RICHT = 500;
+
+let M = null;                         // Beschreibung aller Varianten (daten/manifest.json)
+const Z = { v: 0, a: null, tz: null, stimmung: null, an: {}, dim: {}, kelvin: {}, opt: {}, bel: 3.4, wb: 6500, nurBestand: false };
+let gl, prog, U = {}, texTeile = null, texMaske = null, texLut = null, fbo = null, ladeNr = 0, bereit = false, offen = false;
+
+const variante = () => M.varianten[Z.v];
+const tageszeit = () => M.tageszeiten.find((t) => t.id === Z.tz) || M.tageszeiten[0];
+const regelbar = (g) => g.art === "bestand" || g.art === "neu";
+/* Leuchten, die selbst nicht smart sind, gibt es mit verschiedenen Lampen: Kennzahlen der gewählten Lampe. */
+const lampe = (g) => (g.optionen ? g.optionen[Z.opt[g.id] || 0] : g);
+
+function fehler(text) { const l = $("#lade"); l.hidden = false; l.textContent = text; }
+
+/* ---------- Lichtfarbe: Farbort eines Temperaturstrahlers, gleiche Helligkeit (Y = 1), lineares sRGB ---------- */
+function planck(T) {
+  T = Math.min(Math.max(T, 1700), 25000);
+  let x, y;
+  if (T <= 4000) x = -0.2661239e9 / T ** 3 - 0.2343589e6 / T ** 2 + 0.8776956e3 / T + 0.179910;
+  else x = -3.0258469e9 / T ** 3 + 2.1070379e6 / T ** 2 + 0.2226347e3 / T + 0.240390;
+  if (T <= 2222) y = -1.1063814 * x ** 3 - 1.34811020 * x ** 2 + 2.18555832 * x - 0.20219683;
+  else if (T <= 4000) y = -0.9549476 * x ** 3 - 1.37418593 * x ** 2 + 2.09137015 * x - 0.16748867;
+  else y = 3.0817580 * x ** 3 - 5.87338670 * x ** 2 + 3.75112997 * x - 0.37001483;
+  const X = x / y, Zz = (1 - x - y) / y;
+  const rgb = [3.2406 * X - 1.5372 - 0.4986 * Zz, -0.9689 * X + 1.8758 + 0.0415 * Zz, 0.0557 * X - 0.2040 + 1.0570 * Zz].map((c) => Math.max(c, 0));
+  const hell = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  return rgb.map((c) => c / hell);
+}
+/* Farbänderung, wenn eine mit kAlt gerechnete Gruppe die Lichtfarbe kNeu bekäme (Lichtstrom bleibt gleich). */
+function toenung(kNeu, kAlt) {
+  if (!kAlt || !kNeu || kNeu === kAlt) return [1, 1, 1];
+  const a = planck(kNeu), b = planck(kAlt);
+  return a.map((c, i) => (b[i] > 1e-4 ? c / b[i] : 1));
+}
+function wbMatrix(k) {
+  const t = M.weissabgleich;
+  k = Math.min(Math.max(k, t[0].k), t[t.length - 1].k);
+  let i = 0;
+  while (i < t.length - 2 && t[i + 1].k <= k) i++;
+  const f = (k - t[i].k) / (t[i + 1].k - t[i].k);
+  return t[i].m.map((x, j) => (1 - f) * x + f * t[i + 1].m[j]);
+}
+
+/* ---------- WebGL ---------- */
+const VS = `#version 300 es
+void main() {
+  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`;
+const FS = `#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2DArray;
+uniform sampler2DArray uTeile;     // je Ebene: oben Mantissen, unten Exponent
+uniform sampler2D uMaske;          // 1 = Blick durchs Fensterglas
+uniform sampler2D uLut;            // Bildwirkung aus Blender, N Scheiben nebeneinander
+uniform vec3 uGew[${MAXN}];
+uniform int uN, uHimmel, uH, uLutN, uModus;
+uniform float uAussicht, uBel, uLutLo, uLutHi;
+uniform vec2 uSkala;
+uniform mat3 uWB;
+out vec4 farbe;
+
+vec3 teil(int i, ivec2 p) {
+  vec3 m = texelFetch(uTeile, ivec3(p, i), 0).rgb * 255.0;
+  float e = texelFetch(uTeile, ivec3(p.x, p.y + uH, i), 0).r * 255.0;
+  return e < 0.5 ? vec3(0.0) : (m + 0.5) * exp2(e - 136.0);
+}
+vec3 holen(int r, int g, int b) { return texelFetch(uLut, ivec2(b * uLutN + r, g), 0).rgb; }
+vec3 tabelle(vec3 v) {
+  vec3 t = clamp((log2(max(v, vec3(1e-10))) - uLutLo) / (uLutHi - uLutLo), 0.0, 1.0) * float(uLutN - 1);
+  ivec3 i = min(ivec3(floor(t)), ivec3(uLutN - 2));
+  vec3 f = t - vec3(i);
+  vec3 c00 = mix(holen(i.r, i.g, i.b), holen(i.r + 1, i.g, i.b), f.r);
+  vec3 c10 = mix(holen(i.r, i.g + 1, i.b), holen(i.r + 1, i.g + 1, i.b), f.r);
+  vec3 c01 = mix(holen(i.r, i.g, i.b + 1), holen(i.r + 1, i.g, i.b + 1), f.r);
+  vec3 c11 = mix(holen(i.r, i.g + 1, i.b + 1), holen(i.r + 1, i.g + 1, i.b + 1), f.r);
+  return mix(mix(c00, c10, f.g), mix(c01, c11, f.g), f.b);
+}
+void main() {
+  ivec2 p = ivec2(int(gl_FragCoord.x * uSkala.x), uH - 1 - int(gl_FragCoord.y * uSkala.y));
+  float maske = texelFetch(uMaske, p, 0).r;
+  vec3 s = vec3(0.0);
+  for (int i = 0; i < ${MAXN}; i++) {
+    if (i >= uN) break;
+    vec3 g = uGew[i];
+    if (g.r + g.g + g.b <= 0.0) continue;
+    vec3 t = teil(i, p) * g;
+    if (i == uHimmel) t *= mix(1.0, uAussicht, maske);
+    s += t;
+  }
+  if (uModus == 1) {               // nur Helligkeit, logarithmisch – für "Belichtung anpassen"
+    float l = log2(max(dot(s, vec3(0.2126, 0.7152, 0.0722)), 1e-9));
+    farbe = vec4(vec3(clamp((l + 24.0) / 32.0, 0.0, 1.0)), 1.0);
+    return;
+  }
+  farbe = vec4(tabelle(uWB * (s * uBel)), 1.0);
+}`;
+
+function glAufbau() {
+  const sh = (typ, src) => {
+    const s = gl.createShader(typ);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  for (const n of ["uTeile", "uMaske", "uLut", "uGew", "uN", "uHimmel", "uH", "uLutN", "uModus", "uAussicht", "uBel", "uLutLo", "uLutHi", "uSkala", "uWB"]) U[n] = gl.getUniformLocation(prog, n);
+  gl.bindVertexArray(gl.createVertexArray());
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.uniform1i(U.uTeile, 0); gl.uniform1i(U.uMaske, 1); gl.uniform1i(U.uLut, 2);
+  // kleines Bild zum Auslesen der Helligkeit
+  const t = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, 80, 60);
+  fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+}
+const nah = (ziel) => { for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(ziel, p, gl.NEAREST); for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(ziel, p, gl.CLAMP_TO_EDGE); };
+const bildLaden = (url) => new Promise((ok, nein) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => nein(new Error(url)); im.src = url; });
+
+async function lutLaden() {
+  const im = await bildLaden("daten/" + M.lut.datei + "?m=" + M.marke);
+  texLut = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texLut);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, im);
+  nah(gl.TEXTURE_2D);
+  gl.uniform1i(U.uLutN, M.lut.n); gl.uniform1f(U.uLutLo, M.lut.lo); gl.uniform1f(U.uLutHi, M.lut.hi);
+}
+
+async function bilderLaden() {
+  const nr = ++ladeNr, v = variante(), basis = `daten/${v.id}/${Z.a}/`, namen = v.gruppen.map((g) => g.id);
+  const W = v.bild.breite, H = v.bild.hoehe;
+  bereit = false;
+  const lade = $("#lade");
+  lade.hidden = false;
+  let fertig = 0;
+  const mitZaehler = (name) => bildLaden(basis + name + ".png?m=" + M.marke).then((im) => { if (nr === ladeNr) lade.textContent = `Lade Teilbilder … ${++fertig} von ${namen.length + 1}`; return im; });
+  let bilder, maske;
+  try {
+    [bilder, maske] = await Promise.all([Promise.all(namen.map(mitZaehler)), mitZaehler("maske")]);
+  } catch (e) {
+    if (nr === ladeNr) fehler("Für diese Variante und Ansicht fehlen Teilbilder. Bitte Blender/licht_rendern.py ausführen.");
+    return;
+  }
+  if (nr !== ladeNr) return;                           // inzwischen wurde etwas anderes gewählt
+  if (bilder.some((b) => b.width !== W || b.height !== 2 * H)) { fehler("Die Teilbilder passen nicht zur Bildgröße im Manifest. Bitte diese Variante neu rechnen."); return; }
+  const c = $("#bild");
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  if (texTeile) gl.deleteTexture(texTeile);
+  texTeile = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, texTeile);
+  gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.RGB8, W, 2 * H, namen.length);
+  bilder.forEach((im, i) => gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, W, 2 * H, 1, gl.RGB, gl.UNSIGNED_BYTE, im));
+  nah(gl.TEXTURE_2D_ARRAY);
+  if (texMaske) gl.deleteTexture(texMaske);
+  texMaske = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texMaske);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, maske);
+  nah(gl.TEXTURE_2D);
+  gl.uniform1i(U.uH, H); gl.uniform1i(U.uN, namen.length); gl.uniform1i(U.uHimmel, v.gruppen.findIndex((g) => g.art === "himmel"));
+  bereit = true;
+  lade.hidden = true;
+  zeichnen();
+}
+
+/* Reglerstellung -> Faktor je Teilbild (Rot, Grün, Blau) und als Zahl für Lux und Leistung */
+function faktoren() {
+  const tz = tageszeit();
+  return variante().gruppen.map((g) => {
+    if (g.art === "himmel") return { rgb: tz.himmel_farbe.map((c) => c * tz.himmel), hell: tz.himmel * (0.2126 * tz.himmel_farbe[0] + 0.7152 * tz.himmel_farbe[1] + 0.0722 * tz.himmel_farbe[2]) };
+    if (g.art === "aussen") return { rgb: [tz.aussen_nacht, tz.aussen_nacht, tz.aussen_nacht], hell: tz.aussen_nacht };
+    if (g.art === "fest") return { rgb: [1, 1, 1], hell: 1 };
+    if (Z.nurBestand) { const w = g.art === "bestand" ? 1 : 0; return { rgb: [w, w, w], hell: w, an: w }; }
+    const w = Math.max(Z.an[g.id] ? Z.dim[g.id] : 0, autoWert(g.id)), fk = lampe(g).faktor ?? 1;   // andere Lampe, anderer Lichtstrom
+    return { rgb: toenung(Z.kelvin[g.id], g.kelvin).map((c) => c * w * fk), hell: w * fk, an: w };
+  });
+}
+
+/* ---------- Bewegungsmelder: Vorführung. Jede Automation blendet ihre Gruppen ein, hält sie und blendet wieder aus. ---------- */
+const AUTO = {};                        // je Automation: phase ("aus" | "ein" | "halten" | "ab"), p = 0..1, t0, p0
+const DEMO_NACHLAUF = 6, DEMO_AUS = 3;  // Sekunden in der Vorführung
+let autoLaeuft = false;
+function autoWert(gid) {
+  let w = 0;
+  for (const a of variante().automationen || []) {
+    const s = AUTO[a.id];
+    if (s && s.p > 0) w = Math.max(w, s.p * (a.gruppen[gid] || 0));
+  }
+  return w;
+}
+function autoLos(a) {
+  const s = AUTO[a.id] || (AUTO[a.id] = { phase: "aus", p: 0 });
+  s.phase = s.p >= 1 ? "halten" : "ein";               // erneute Bewegung startet den Nachlauf neu
+  s.t0 = performance.now(); s.p0 = s.p;
+  if (!autoLaeuft) { autoLaeuft = true; requestAnimationFrame(autoTakt); }
+}
+function autoTakt(jetzt) {
+  let aktiv = false;
+  for (const a of variante().automationen || []) {
+    const s = AUTO[a.id];
+    if (!s || s.phase === "aus") continue;
+    const dt = (jetzt - s.t0) / 1000;
+    if (s.phase === "ein") { s.p = Math.min(1, s.p0 + dt / Math.max(a.einblenden_s, 0.05)); if (s.p >= 1) { s.phase = "halten"; s.t0 = jetzt; } }
+    else if (s.phase === "halten") { s.rest = Math.max(0, DEMO_NACHLAUF - dt); if (dt >= DEMO_NACHLAUF) { s.phase = "ab"; s.t0 = jetzt; } }
+    else if (s.phase === "ab") { s.p = Math.max(0, 1 - dt / DEMO_AUS); if (s.p <= 0) s.phase = "aus"; }
+    aktiv = aktiv || s.phase !== "aus";
+  }
+  autoStatus();
+  zeichnen();
+  autoLaeuft = aktiv;
+  if (aktiv) requestAnimationFrame(autoTakt);
+}
+function autoStatus() {
+  for (const a of variante().automationen || []) {
+    const el = document.getElementById("auto_" + a.id), s = AUTO[a.id];
+    if (!el) continue;
+    const phase = s ? s.phase : "aus";
+    el.className = "status" + (phase === "aus" ? "" : " an");
+    el.textContent = phase === "ein" ? "Bewegung erkannt – Licht geht an" : phase === "halten" ? `an – Nachlauf noch ${Math.ceil(s.rest ?? DEMO_NACHLAUF)} s (im Betrieb ${zahl(a.nachlauf_min)} min)` : phase === "ab" ? "keine Bewegung mehr – Licht geht aus" : "wartet auf Bewegung";
+  }
+}
+function autoZeigen() {
+  const v = variante(), liste = v.automationen || [], el = $("#automationen");
+  for (const k of Object.keys(AUTO)) delete AUTO[k];
+  $("#autoBereich").hidden = liste.length === 0;
+  el.innerHTML = "";
+  liste.forEach((a) => {
+    const name = (gid) => (v.gruppen.find((g) => g.id === gid) || { name: gid }).name;
+    const was = Object.entries(a.gruppen).map(([gid, w]) => `${name(gid)} ${Math.round(w * 100)} %`).join(", ");
+    const d = document.createElement("div");
+    d.className = "auto";
+    d.innerHTML = `<span class="titel">${a.name}</span><button type="button">Bewegung auslösen</button>
+      <span class="was">${a.ausloeser} · schaltet: ${was}</span><span class="status" id="auto_${a.id}">wartet auf Bewegung</span>`;
+    d.querySelector("button").addEventListener("click", () => autoLos(a));
+    el.appendChild(d);
+  });
+}
+function malen(modus) {
+  const f = faktoren(), gew = new Float32Array(MAXN * 3);
+  f.forEach((x, i) => gew.set(x.rgb, i * 3));
+  gl.uniform3fv(U.uGew, gew);
+  gl.uniform1f(U.uAussicht, tageszeit().aussicht);
+  gl.uniform1f(U.uBel, 2 ** Z.bel);
+  gl.uniformMatrix3fv(U.uWB, true, new Float32Array(wbMatrix(Z.wb)));
+  gl.uniform1i(U.uModus, modus);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  return f;
+}
+function zeichnen() {
+  if (offen) return;
+  offen = true;
+  requestAnimationFrame(() => {
+    offen = false;
+    if (!bereit) return;
+    const c = $("#bild");
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, c.width, c.height);
+    gl.uniform2f(U.uSkala, 1, 1);
+    kennzahlen(malen(0));
+  });
+}
+function belichtungAnpassen() {
+  if (!bereit) return;
+  const c = $("#bild");
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.viewport(0, 0, 80, 60);
+  gl.uniform2f(U.uSkala, c.width / 80, c.height / 60);
+  malen(1);
+  const px = new Uint8Array(80 * 60 * 4);
+  gl.readPixels(0, 0, 80, 60, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const l = [];
+  for (let i = 0; i < 80 * 60; i++) l.push(px[i * 4] / 255 * 32 - 24);
+  l.sort((a, b) => a - b);
+  const mitte = l.slice(Math.floor(l.length * 0.05), Math.floor(l.length * 0.95));
+  const mittel = mitte.reduce((a, b) => a + b, 0) / mitte.length;      // log2 der mittleren Helligkeit
+  Z.bel = Math.min(9, Math.max(-1, Math.round((Math.log2(M.auto_ziel) - mittel) * 10) / 10));
+  kameraZeigen();
+  zeichnen();
+}
+
+/* ---------- Kennzahlen ---------- */
+function kennzahlen(f) {
+  const v = variante();
+  $("#lux").innerHTML = M.regionen.map((r) => {
+    const lx = v.gruppen.reduce((s, g, i) => s + f[i].hell * ((g.lux || {})[r.id] || 0), 0);
+    return `<div class="messer"><span>${r.name}</span><div class="spur" role="img" aria-label="${zahl(lx)} Lux von ${LUX_RICHT} Lux Richtwert"><div class="fuell" style="width:${Math.min(100, lx / LUX_MAX * 100)}%"></div><div class="richt" style="left:${LUX_RICHT / LUX_MAX * 100}%"></div></div><span class="zahl">${zahl(lx)} lx</span></div>`;
+  }).join("");
+  let watt = 0, wattFehlt = false, bestandAn = false;
+  v.gruppen.forEach((g, i) => {
+    if (g.art === "neu" && f[i].hell > 0) { const o = lampe(g); if (o.leistung_w == null) wattFehlt = true; else watt += o.leistung_w * (f[i].an ?? f[i].hell); }
+    if (g.art === "bestand" && f[i].hell > 0) bestandAn = true;
+  });
+  const neu = v.gruppen.filter((g) => g.art === "neu");
+  $("#leistung").textContent = neu.length ? zahl(watt) + " W" : "–";
+  $("#leistung2").textContent = (wattFehlt ? "ohne Gruppen ohne Angabe · " : "") + (bestandAn ? "Bestand kommt hinzu (Leistung nicht bekannt)" : neu.length ? "bei dieser Reglerstellung" : "keine neuen Leuchten");
+  const gewaehlt = neu.filter((g) => Z.an[g.id]);      // Anschaffung nur für die eingeschalteten Leuchten
+  // Zubehör mit "wenn_smart" zählt nur, wenn eine eingeschaltete Leuchte diesen Funkstandard nutzt
+  const zub = (v.zubehoer || []).filter((z) => !z.wenn_smart || gewaehlt.some((g) => z.wenn_smart.includes(lampe(g).smart)));
+  const posten = gewaehlt.length ? gewaehlt.map((g) => lampe(g).preis_eur).concat(zub.map((z) => (z.preis_eur == null ? null : z.preis_eur * (z.anzahl || 1)))) : [];
+  const ohnePreis = posten.filter((x) => x == null).length;
+  const summe = posten.reduce((s, x) => s + (x || 0), 0);
+  $("#preis").textContent = !neu.length ? "–" : !posten.length ? zahl(0, 2) + " €" : ohnePreis === posten.length ? "offen" : zahl(summe, 2) + " €";
+  $("#preis2").textContent = !neu.length ? "nichts anzuschaffen" : !posten.length ? "keine neue Leuchte eingeschaltet" : ohnePreis ? `${ohnePreis} von ${posten.length} Posten ohne Preis` :
+    `${gewaehlt.length} von ${neu.length} neuen Leuchtengruppen eingeschaltet` + (zub.length ? ", mit Zubehör" : "");
+  $("#zubehoer").innerHTML = zub.length ? "Zubehör: " + zub.map((z) => `${z.anzahl || 1} × ` + (z.bezugsquelle ? `<a href="${z.bezugsquelle}" target="_blank" rel="noopener">${z.name}</a>` : z.name) + (z.preis_eur == null ? "" : ` (${zahl(z.preis_eur * (z.anzahl || 1), 2)} €)`)).join(", ") : "";
+}
+
+/* ---------- Bedienung ---------- */
+function knoepfe(ziel, eintraege, aktiv, wahl) {
+  const el = $(ziel);
+  el.innerHTML = "";
+  eintraege.forEach((e) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = e.name; b.setAttribute("aria-pressed", String(e.id === aktiv));
+    b.addEventListener("click", () => wahl(e.id));
+    el.appendChild(b);
+  });
+}
+function leisteZeigen() {
+  const v = variante();
+  knoepfe("#varianten", M.varianten.map((x, i) => ({ id: i, name: x.name })), Z.v, varianteSetzen);
+  knoepfe("#ansichten", M.ansichten.filter((a) => v.ansichten.includes(a.kamera)).map((a) => ({ id: a.kamera, name: a.name })), Z.a, (a) => { Z.a = a; merken(); leisteZeigen(); bilderLaden(); });
+  knoepfe("#tageszeiten", M.tageszeiten, Z.tz, (t) => { tageszeitSetzen(t); leisteZeigen(); zeichnen(); });
+  knoepfe("#stimmungen", v.stimmungen.concat([{ id: "_aus", name: "Alles aus" }]), Z.stimmung, (s) => {
+    stimmungSetzen(s);
+    const st = v.stimmungen.find((x) => x.id === s);   // Stimmungen ohne Deckenlicht bringen eine hellere Belichtung mit, alle anderen den Standard der Tageszeit
+    Z.bel = st && st.belichtung != null ? st.belichtung : tageszeit().belichtung; kameraZeigen();
+    gruppenZeigen(); leisteZeigen(); zeichnen();
+  });
+  setupsZeigen();
+  $("#beschreibung").textContent = v.beschreibung || "";
+  const platzhalter = v.gruppen.some((g) => g.art === "neu" && !g.echt);
+  $("#hinweis").textContent = (platzhalter ? "Die neuen Leuchten dieser Variante sind Platzhalter mit angenommenen Werten, keine Produkte. " : "") +
+    "Die Helligkeit des Bestands ist geschätzt; ein Vergleichswert mit einem Luxmeter auf dem Tisch würde sie absichern.";
+}
+function tageszeitSetzen(id) {
+  Z.tz = id;
+  const t = tageszeit();
+  Z.bel = t.belichtung; Z.wb = t.weissabgleich_k;
+  kameraZeigen(); merken();
+}
+function stimmungSetzen(id) {
+  const v = variante(), s = v.stimmungen.find((x) => x.id === id);
+  Z.stimmung = id;
+  v.gruppen.filter(regelbar).forEach((g) => {
+    const w = s ? (s.gruppen[g.id] || 0) : 0;
+    Z.an[g.id] = w > 0;
+    Z.dim[g.id] = w > 0 ? w : 1;
+    Z.kelvin[g.id] = g.kelvin;
+    if (s) Z.opt[g.id] = (s.optionen && s.optionen[g.id]) || 0;      // welche Lampe die Stimmung vorsieht
+  });
+  merken();
+}
+function varianteSetzen(i) {
+  Z.v = i;
+  Z.opt = {};
+  const v = variante();
+  if (!v.ansichten.includes(Z.a)) Z.a = v.ansichten[0];
+  const s = v.stimmungen.find((x) => x.id === Z.stimmung) || v.stimmungen[0];
+  stimmungSetzen(s ? s.id : "_aus");
+  if (!Z.tz) tageszeitSetzen(s ? s.tageszeit : M.tageszeiten[0].id);
+  leisteZeigen(); gruppenZeigen(); autoZeigen(); kameraZeigen();
+  bilderLaden();
+}
+function gruppenZeigen() {
+  const el = $("#gruppen"), v = variante(), liste = v.gruppen.filter(regelbar);
+  const rubrik = (g) => (g.art === "bestand" ? "Bestand" : g.hersteller || "Sonstige");
+  let letzte = null;
+  el.innerHTML = "";
+  liste.forEach((g) => {
+    if (v.rubriken && rubrik(g) !== letzte) {            // Überschrift je Firma
+      letzte = rubrik(g);
+      const h = document.createElement("h3");
+      h.className = "rubrik";
+      h.innerHTML = `${letzte} <span>${liste.filter((x) => rubrik(x) === letzte).length} Gruppen</span>`;
+      el.appendChild(h);
+    }
+    const d = document.createElement("div"), o = lampe(g);
+    d.className = "gruppe";
+    const teile = [];
+    if (o.anzahl != null) teile.push(`${zahl(o.anzahl, o.einheit === "m" ? 1 : 0)} ${o.einheit}`);
+    if (o.lichtstrom_lm) teile.push(`${zahl(o.lichtstrom_lm)} lm`);
+    if (o.leistung_w != null) teile.push(`${zahl(o.leistung_w)} W`);
+    if (o.montage) teile.push(o.montage);
+    if (o.preis_eur != null) teile.push(zahl(o.preis_eur, 2) + " €");
+    const quellen = [].concat(o.bezugsquelle || []);
+    const links = quellen.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">Produktseite${quellen.length > 1 ? " " + (i + 1) : ""}</a>`).join(" · ");
+    const marken = (g.art === "bestand" ? '<span class="marke">Bestand</span>' : "") + (g.art === "neu" && !o.echt ? '<span class="marke">Platzhalter</span>' : "") +
+      (g.kandidat ? '<span class="marke">zur Auswahl</span>' : "") +
+      (o.smart ? `<span class="marke">${o.lampe_kurz ? "Smart über die Lampe" : "Smart Home"}: ${o.smart}</span>` : o.smart === false ? '<span class="marke">nicht smart</span>' : "");
+    const auswahl = g.optionen ? `<div class="zeile immer"><label for="lampe_${g.id}">Lampe</label><select id="lampe_${g.id}">` +
+      g.optionen.map((x, i) => `<option value="${i}"${i === (Z.opt[g.id] || 0) ? " selected" : ""}>${x.lampe_kurz || x.leuchte} · ${zahl(x.lichtstrom_lm)} lm · ${zahl(x.preis_eur, 2)} €</option>`).join("") + "</select></div>" : "";
+    d.innerHTML = `<div class="kopf"><input type="checkbox" id="an_${g.id}"><label for="an_${g.id}">${g.name}</label></div>
+      <div class="zusatz">${o.leuchte ? o.leuchte + " · " : ""}${teile.join(" · ")}${marken}${links ? "<br>" + links : ""}</div>${auswahl}
+      <div class="zeile"><label for="dim_${g.id}">Helligkeit</label><input type="range" id="dim_${g.id}" min="0" max="100" step="5"><output></output></div>
+      <div class="zeile"><label for="k_${g.id}">Lichtfarbe</label><input type="range" id="k_${g.id}" min="2200" max="6500" step="100"><output></output></div>`;
+    if (o.annahmen) d.querySelector(".zusatz").title = "Annahmen: " + o.annahmen;
+    const [an, dim, k] = d.querySelectorAll("input"), [dimW, kW] = d.querySelectorAll("output"), sel = d.querySelector("select");
+    const zeigen = () => { an.checked = Z.an[g.id]; d.classList.toggle("aus", !Z.an[g.id]); dim.value = Math.round(Z.dim[g.id] * 100); k.value = Z.kelvin[g.id]; dimW.textContent = dim.value + " %"; kW.textContent = zahl(Z.kelvin[g.id]) + " K"; };
+    zeigen();
+    const frei = () => { if (Z.stimmung) { Z.stimmung = null; leisteZeigen(); } zeigen(); merken(); zeichnen(); };
+    an.addEventListener("change", () => { Z.an[g.id] = an.checked; frei(); });
+    dim.addEventListener("input", () => { Z.dim[g.id] = dim.value / 100; Z.an[g.id] = dim.value > 0; frei(); });
+    k.addEventListener("input", () => { Z.kelvin[g.id] = Number(k.value); frei(); });
+    k.addEventListener("dblclick", () => { Z.kelvin[g.id] = g.kelvin; frei(); });
+    k.title = "Doppelklick: zurück auf " + zahl(g.kelvin) + " K (so gerechnet)";
+    if (sel) sel.addEventListener("change", () => { Z.opt[g.id] = Number(sel.value); if (Z.stimmung) { Z.stimmung = null; leisteZeigen(); } gruppenZeigen(); merken(); zeichnen(); });
+    el.appendChild(d);
+  });
+}
+/* ---------- Eigene Setups: benannte Einstellungen, gespeichert in diesem Browser, verschickbar als Link ---------- */
+const SETUP_SPEICHER = "mischpult_setups";
+const setupHinweis = (text) => { $("#setupHinweis").textContent = text; };
+/* Ein Setup kann aus einem fremden Link stammen: nur bekannte Felder übernehmen, Zahlen begrenzen. */
+function setupPruefen(s) {
+  if (!s || typeof s !== "object" || typeof s.v !== "string") return null;
+  const zahlIn = (x, lo, hi, sonst) => (typeof x === "number" && isFinite(x) ? Math.min(hi, Math.max(lo, x)) : sonst);
+  const g = {};
+  for (const [id, e] of Object.entries(s.g && typeof s.g === "object" ? s.g : {}).slice(0, 64)) {
+    if (Array.isArray(e)) g[id] = [zahlIn(e[0], 0.05, 1, 1), zahlIn(e[1], 2200, 6500, null), Math.floor(zahlIn(e[2], 0, 8, 0))];
+  }
+  return { n: String(s.n || "Setup").slice(0, 60), v: s.v, tz: typeof s.tz === "string" ? s.tz : null, a: typeof s.a === "string" ? s.a : null,
+           bel: zahlIn(s.bel, -1, 9, null), wb: zahlIn(s.wb, 2500, 8000, null), g };
+}
+function setupsLesen() {
+  try { const l = JSON.parse(localStorage.getItem(SETUP_SPEICHER) || "[]"); return Array.isArray(l) ? l.map(setupPruefen).filter(Boolean) : []; } catch (e) { return []; }
+}
+function setupsSchreiben(liste) {
+  try { localStorage.setItem(SETUP_SPEICHER, JSON.stringify(liste)); return true; } catch (e) { return false; }
+}
+/* Aktuelle Einstellung: Variante, Tageszeit, Kamera und je eingeschalteter Gruppe Helligkeit, Lichtfarbe, Lampenwahl. */
+function setupAufnehmen(name) {
+  const v = variante(), g = {};
+  v.gruppen.filter(regelbar).forEach((x) => { if (Z.an[x.id]) g[x.id] = [Math.round(Z.dim[x.id] * 100) / 100, Z.kelvin[x.id], Z.opt[x.id] || 0]; });
+  return { n: name, v: v.id, tz: Z.tz, a: Z.a, bel: Z.bel, wb: Z.wb, g };
+}
+function setupAnwenden(roh, ausLink) {
+  const s = setupPruefen(roh), i = s ? M.varianten.findIndex((x) => x.id === s.v) : -1;
+  if (i < 0) { setupHinweis("Dieses Setup passt zu keiner Variante dieser Seite."); return false; }
+  const neuLaden = i !== Z.v || !bereit, altA = Z.a;
+  Z.v = i; Z.opt = {};
+  const v = variante();
+  if (s.tz && M.tageszeiten.some((t) => t.id === s.tz)) Z.tz = s.tz;
+  if (!Z.tz) Z.tz = M.tageszeiten[0].id;
+  Z.a = v.ansichten.includes(s.a) ? s.a : v.ansichten.includes(Z.a) ? Z.a : v.ansichten[0];
+  v.gruppen.filter(regelbar).forEach((x) => {
+    const e = s.g[x.id];
+    Z.an[x.id] = !!e;
+    Z.dim[x.id] = e ? e[0] : 1;
+    Z.kelvin[x.id] = e && e[1] ? e[1] : x.kelvin;
+    Z.opt[x.id] = e && x.optionen && x.optionen[e[2]] ? e[2] : 0;
+  });
+  Z.bel = s.bel != null ? s.bel : tageszeit().belichtung;
+  Z.wb = s.wb != null ? s.wb : tageszeit().weissabgleich_k;
+  Z.stimmung = "eigen:" + s.n;
+  leisteZeigen(); gruppenZeigen(); autoZeigen(); kameraZeigen(); merken();
+  if (neuLaden || Z.a !== altA) bilderLaden(); else zeichnen();
+  if (ausLink) { $("#setupName").value = s.n; setupHinweis(`Setup „${s.n}“ aus dem Link geladen. Mit „Speichern“ behältst du es in diesem Browser.`); }
+  return true;
+}
+function setupSpeichern() {
+  const name = $("#setupName").value.trim();
+  if (!name) { setupHinweis("Bitte erst einen Namen eingeben."); $("#setupName").focus(); return; }
+  const liste = setupsLesen().filter((s) => s.n !== name);          // gleicher Name ersetzt das alte Setup
+  liste.push(setupAufnehmen(name));
+  if (!setupsSchreiben(liste)) { setupHinweis("Speichern geht hier nicht: Der Browser stellt dieser Seite keinen Speicher bereit."); return; }
+  Z.stimmung = "eigen:" + name;
+  $("#setupName").value = "";
+  setupHinweis(`„${name}“ gespeichert.`);
+  leisteZeigen();
+}
+function setupLink(s) {
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(s)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const link = location.origin + location.pathname + "#setup=" + code;
+  const zeigen = () => { const f = $("#setupLink"); f.hidden = false; f.value = link; f.focus(); f.select(); setupHinweis("Der Link ist markiert und lässt sich jetzt kopieren."); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => setupHinweis(`Link zu „${s.n}“ kopiert.`), zeigen); else zeigen();
+}
+function setupAusLink() {
+  const m = location.hash.match(/setup=([A-Za-z0-9_-]+)/);
+  if (!m) return null;
+  try { return JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) { return null; }
+}
+function setupsZeigen() {
+  const el = $("#setups"), liste = setupsLesen();
+  el.innerHTML = "";
+  liste.forEach((s) => {
+    const d = document.createElement("div"), laden = document.createElement("button"), link = document.createElement("button"), weg = document.createElement("button"), klein = document.createElement("small");
+    d.className = "setup";
+    laden.type = link.type = weg.type = "button";
+    laden.className = "name";
+    laden.textContent = s.n;
+    klein.textContent = (M.varianten.find((x) => x.id === s.v) || { name: "Variante fehlt" }).name;
+    laden.appendChild(klein);
+    laden.setAttribute("aria-pressed", String(Z.stimmung === "eigen:" + s.n));
+    laden.addEventListener("click", () => setupAnwenden(s));
+    link.textContent = "Link";
+    link.title = "Link zu diesem Setup kopieren, zum Verschicken";
+    link.addEventListener("click", () => setupLink(s));
+    weg.textContent = "Löschen";
+    weg.addEventListener("click", () => {                              // zweiter Klick bestätigt
+      if (weg.dataset.sicher) { setupsSchreiben(setupsLesen().filter((x) => x.n !== s.n)); setupHinweis(`„${s.n}“ gelöscht.`); setupsZeigen(); return; }
+      weg.dataset.sicher = "1"; weg.textContent = "Wirklich?";
+      setTimeout(() => { delete weg.dataset.sicher; weg.textContent = "Löschen"; }, 3000);
+    });
+    d.append(laden, link, weg);
+    el.appendChild(d);
+  });
+}
+function kameraZeigen() {
+  $("#bel").value = Z.bel; $("#belw").textContent = (Z.bel >= 0 ? "+" : "") + zahl(Z.bel, 1);
+  $("#wb").value = Z.wb; $("#wbw").textContent = zahl(Z.wb) + " K";
+}
+function merken() {
+  try { localStorage.setItem("mischpult", JSON.stringify({ v: variante().id, a: Z.a, tz: Z.tz })); } catch (e) { /* ohne Speicher geht es auch */ }
+}
+
+async function start() {
+  try {
+    M = await (await fetch("daten/manifest.json?" + Date.now())).json();
+  } catch (e) {
+    fehler("Die Daten (daten/manifest.json) lassen sich nicht laden. Die Seite braucht einen lokalen Webserver – bitte über „Mischpult starten.command“ öffnen.");
+    return;
+  }
+  gl = $("#bild").getContext("webgl2", { antialias: false });
+  if (!gl) { fehler("Dieser Browser unterstützt WebGL 2 nicht. Bitte einen aktuellen Browser verwenden."); return; }
+  try { glAufbau(); await lutLaden(); } catch (e) { fehler("Die Grafik lässt sich nicht einrichten: " + e.message); return; }
+  $("#stand").textContent = `Daten vom ${M.stand} · Bildwirkung ${M.lut.name}`;
+  let alt = {};
+  try { alt = JSON.parse(localStorage.getItem("mischpult") || "{}"); } catch (e) { /* egal */ }
+  const i = M.varianten.findIndex((v) => v.id === alt.v);
+  Z.a = alt.a || null;
+  if (alt.tz && M.tageszeiten.some((t) => t.id === alt.tz)) tageszeitSetzen(alt.tz);
+  $("#bel").addEventListener("input", (e) => { Z.bel = Number(e.target.value); kameraZeigen(); zeichnen(); });
+  $("#wb").addEventListener("input", (e) => { Z.wb = Number(e.target.value); kameraZeigen(); zeichnen(); });
+  $("#auto").addEventListener("click", belichtungAnpassen);
+  $("#belStandard").addEventListener("click", () => { Z.bel = tageszeit().belichtung; kameraZeigen(); zeichnen(); });
+  const vg = $("#vergleich"), halten = (an) => { if (Z.nurBestand !== an) { Z.nurBestand = an; vg.setAttribute("aria-pressed", String(an)); zeichnen(); } };
+  vg.addEventListener("pointerdown", () => halten(true));
+  for (const e of ["pointerup", "pointerleave", "pointercancel", "blur"]) vg.addEventListener(e, () => halten(false));
+  vg.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") halten(true); });
+  vg.addEventListener("keyup", () => halten(false));
+  $("#setupSpeichern").addEventListener("click", setupSpeichern);
+  $("#setupName").addEventListener("keydown", (e) => { if (e.key === "Enter") setupSpeichern(); });
+  window.addEventListener("hashchange", () => { const s = setupAusLink(); if (s) setupAnwenden(s, true); });
+  const ausLink = setupAusLink();
+  if (!(ausLink && setupAnwenden(ausLink, true))) varianteSetzen(i >= 0 ? i : 0);
+}
+start();
+</script>
+</body>
+</html>
