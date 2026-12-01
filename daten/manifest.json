@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-01 13:42",
- "marke": 1796128920,
+ "stand": "2026-12-01 21:28",
+ "marke": 1796156910,
  "auto_ziel": 0.08897,
  "lut": {
   "datei": "lut.png",
@@ -610,7 +610,9 @@
       "Bestand_Mittelreihe": 1.0,
       "Bestand_Fensterreihe": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     },
     {
      "id": "abend",
@@ -620,7 +622,9 @@
      "gruppen": {
       "Bestand_Fensterreihe": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     }
    ],
    "automationen": [],
@@ -632,7 +636,8 @@
     "K1"
    ],
    "rubriken": false,
-   "blatt": true
+   "blatt": true,
+   "testphase": false
   },
   {
    "id": "A_stecker",
@@ -845,7 +850,8 @@
         0.4
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_regal_band",
@@ -886,7 +892,8 @@
         7.6
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_voute",
@@ -921,7 +928,8 @@
         6.12
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_tischleuchten",
@@ -966,7 +974,8 @@
         6.03
        ]
       ]
-     }
+     },
+     "farbig": false
     }
    ],
    "stimmungen": [
@@ -982,7 +991,9 @@
       "K_voute": 1.0,
       "K_regal_band": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     },
     {
      "id": "abend",
@@ -995,7 +1006,9 @@
       "K_voute": 0.7,
       "K_tischleuchten": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     }
    ],
    "automationen": [
@@ -1030,7 +1043,8 @@
     "K1"
    ],
    "rubriken": false,
-   "blatt": true
+   "blatt": true,
+   "testphase": true
   },
   {
    "id": "C_smart",
@@ -1246,7 +1260,8 @@
         0.28
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_wandstrahler",
@@ -1302,7 +1317,8 @@
         6.9
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_stuetzenstrahler",
@@ -1358,7 +1374,8 @@
         7.3
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_klemmspots",
@@ -1432,7 +1449,8 @@
         7.0
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_regal_band",
@@ -1475,7 +1493,8 @@
         7.6
        ]
       ]
-     }
+     },
+     "farbig": true
     }
    ],
    "stimmungen": [
@@ -1492,7 +1511,9 @@
       "K_wandstrahler": 1.0,
       "K_stuetzenstrahler": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     },
     {
      "id": "abend",
@@ -1506,7 +1527,9 @@
       "K_klemmspots": 0.7,
       "K_regal_band": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     }
    ],
    "automationen": [
@@ -1555,12 +1578,13 @@
     "K1"
    ],
    "rubriken": false,
-   "blatt": true
+   "blatt": true,
+   "testphase": true
   },
   {
    "id": "D_hue",
    "name": "D · Hue-Akzente",
-   "beschreibung": "Zwölf Akzentleuchten ohne Montage am Gebäude, jede einzeln schaltbar: Philips Hue und Hue-Lampen in einfachen Steh- und Klemmleuchten (Listenpreise vom 01.12.2026). Die ersten sechs bilden den Vorschlag, die sechs mit der Marke „zur Auswahl“ sind zum Ausprobieren eingebaut. Stimmungslicht – zum Arbeiten bleibt die Deckenbeleuchtung nötig. Gerechnet in Warmweiß; farbiges Licht zeigt das Mischpult nicht.",
+   "beschreibung": "Zwölf Akzentleuchten ohne Montage am Gebäude, jede einzeln schaltbar: Philips Hue und Hue-Lampen in einfachen Steh- und Klemmleuchten (Listenpreise vom 01.12.2026). Die ersten sechs bilden den Vorschlag, die sechs mit der Marke „zur Auswahl“ sind zum Ausprobieren eingebaut. Stimmungslicht – zum Arbeiten bleibt die Deckenbeleuchtung nötig. Gerechnet in Warmweiß; bei den Leuchten mit Farbwechsel lässt sich im Mischpult eine Farbe zuschalten.",
    "bild": {
     "breite": 1280,
     "hoehe": 960
@@ -1762,7 +1786,8 @@
         3.19
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_lichtsaeule",
@@ -1797,7 +1822,8 @@
         4.28
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_spots",
@@ -1853,7 +1879,8 @@
         0.0
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_fluter",
@@ -1889,7 +1916,8 @@
         0.4
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_bloom",
@@ -1932,7 +1960,8 @@
         7.96
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_regal_band",
@@ -1975,7 +2004,8 @@
         7.6
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_iris",
@@ -2018,7 +2048,8 @@
         5.85
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_signe",
@@ -2053,7 +2084,8 @@
         0.2
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_play_tisch",
@@ -2088,7 +2120,8 @@
         0.22
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_go",
@@ -2123,7 +2156,8 @@
         6.03
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_bodenspot",
@@ -2166,7 +2200,8 @@
         7.72
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_klemmspot",
@@ -2210,7 +2245,8 @@
         2.15
        ]
       ]
-     }
+     },
+     "farbig": true
     }
    ],
    "stimmungen": [
@@ -2230,7 +2266,9 @@
       "K_bloom": 1.0,
       "K_regal_band": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     },
     {
      "id": "abend",
@@ -2245,7 +2283,9 @@
       "K_bloom": 1.0,
       "K_regal_band": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     },
     {
      "id": "abend_alle",
@@ -2266,7 +2306,9 @@
       "K_bodenspot": 1.0,
       "K_klemmspot": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     }
    ],
    "automationen": [
@@ -2310,12 +2352,13 @@
     "K1"
    ],
    "rubriken": false,
-   "blatt": true
+   "blatt": true,
+   "testphase": true
   },
   {
    "id": "E_katalog",
    "name": "Katalog · frei wählen",
-   "beschreibung": "Alle kaufbaren Leuchten aus den Varianten C und D und dazu günstige IKEA-Leuchten in einem Raum, nach Firma sortiert und einzeln schaltbar. Bei den IKEA-Leuchten wählst du die Lampe – auch eine Birne, die ihr schon habt: Die Leuchte selbst ist nicht smart, smart ist nur die Lampe darin. Alle Leuchten stehen gleichzeitig im Raum – ausgeschaltete sieht man als dunkle Körper. Wo C und D denselben Platz nutzten, stehen die Leuchten hier nebeneinander.",
+   "beschreibung": "Alle kaufbaren Leuchten aus den Varianten C und D und dazu günstige IKEA-Leuchten in einem Raum, nach Firma sortiert und einzeln schaltbar. Bei den IKEA-Leuchten wählst du die Lampe – auch eine Birne, die ihr schon habt: Die Leuchte selbst ist nicht smart, smart ist nur die Lampe darin. Alle Leuchten stehen gleichzeitig im Raum – ausgeschaltete sieht man als dunkle Körper. Wo C und D denselben Platz nutzten, stehen die Leuchten hier nebeneinander. Leuchten mit Farbwechsel haben Farbtupfer: Wie sich farbiges Licht im Raum verteilt, stimmt; wie hell es ist, ist geschätzt.",
    "bild": {
     "breite": 1280,
     "hoehe": 960
@@ -2517,7 +2560,8 @@
         3.19
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_hue_play_floor",
@@ -2552,7 +2596,8 @@
         4.28
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_hue_signe",
@@ -2587,7 +2632,8 @@
         0.18
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_hue_iris",
@@ -2630,7 +2676,8 @@
         5.85
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_hue_bloom",
@@ -2673,7 +2720,8 @@
         7.96
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_hue_play_tisch",
@@ -2708,7 +2756,8 @@
         0.22
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_hue_go",
@@ -2743,7 +2792,8 @@
         6.03
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_hue_flux",
@@ -2786,7 +2836,8 @@
         7.6
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_ikea_fluter_display",
@@ -2824,6 +2875,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -2845,6 +2897,7 @@
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -2867,6 +2920,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -2889,6 +2943,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -2911,6 +2966,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert).",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -2933,7 +2989,8 @@
         0.4
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_fluter_tuer",
@@ -2971,6 +3028,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -2992,6 +3050,7 @@
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3014,6 +3073,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3036,6 +3096,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3058,6 +3119,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert).",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3080,7 +3142,8 @@
         0.3
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_fluter_fenster_links",
@@ -3118,6 +3181,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3139,6 +3203,7 @@
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3161,6 +3226,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3183,6 +3249,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3205,6 +3272,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert).",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3227,7 +3295,8 @@
         8.02
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_fluter_fenster_rechts",
@@ -3265,6 +3334,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3286,6 +3356,7 @@
         "https://www.ikea.com/de/de/p/tagarp-deckenfluter-schwarz-weiss-20404095/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3308,6 +3379,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3330,6 +3402,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3352,6 +3425,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-a67-smarte-lampe-e27-1600/8720169364226"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne; der Schalter der Leuchte muss eingeschaltet bleiben. Wirkungsgrad der Leuchte 0,8 angenommen (IKEA nennt keinen). Höchstleistung nicht nachgelesen. 1600 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert).",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -3374,7 +3448,8 @@
         8.02
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_spots_flurwand",
@@ -3412,6 +3487,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
        ],
        "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 3,
        "einheit": "Stück",
@@ -3434,6 +3510,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
        ],
        "annahmen": "345 lm (bei 2700 K und 4000 K gleich) und Abstrahlwinkel 36° laut Hersteller; die Leuchte erlaubt laut IKEA höchstens 8,5 W je Lampe",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 3,
        "einheit": "Stück",
@@ -3476,7 +3553,8 @@
         0.0
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_spots_betonwand",
@@ -3514,6 +3592,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
        ],
        "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 3,
        "einheit": "Stück",
@@ -3536,6 +3615,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
        ],
        "annahmen": "345 lm (bei 2700 K und 4000 K gleich) und Abstrahlwinkel 36° laut Hersteller; die Leuchte erlaubt laut IKEA höchstens 8,5 W je Lampe",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 3,
        "einheit": "Stück",
@@ -3578,7 +3658,8 @@
         6.9
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_spots_stuetze",
@@ -3616,6 +3697,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
        ],
        "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 3,
        "einheit": "Stück",
@@ -3638,6 +3720,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
        ],
        "annahmen": "345 lm (bei 2700 K und 4000 K gleich) und Abstrahlwinkel 36° laut Hersteller; die Leuchte erlaubt laut IKEA höchstens 8,5 W je Lampe",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 3,
        "einheit": "Stück",
@@ -3680,7 +3763,8 @@
         7.3
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_klemmspots_display",
@@ -3718,6 +3802,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
        ],
        "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 2,
        "einheit": "Stück",
@@ -3740,6 +3825,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
        ],
        "annahmen": "345 lm und Abstrahlwinkel 36° laut Hersteller der Lampe",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 2,
        "einheit": "Stück",
@@ -3780,7 +3866,8 @@
         2.8
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_klemmspots_fenster",
@@ -3818,6 +3905,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
        ],
        "annahmen": "Abstrahlwinkel 38° angenommen (IKEA nennt für diese Lampe keinen)",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 2,
        "einheit": "Stück",
@@ -3840,6 +3928,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
        ],
        "annahmen": "345 lm und Abstrahlwinkel 36° laut Hersteller der Lampe",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 2,
        "einheit": "Stück",
@@ -3880,7 +3969,8 @@
         7.0
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_ormanas",
@@ -3923,7 +4013,8 @@
         7.6
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_ikea_gennaker_schrank",
@@ -3959,6 +4050,7 @@
         "https://www.ikea.com/de/de/p/gennaker-tischleuchte-weiss-10613278/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Welche Birnenleistung die Leuchte höchstens erlaubt, habe ich nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 2,
        "einheit": "Stück",
@@ -3981,6 +4073,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Welche Birnenleistung die Leuchte höchstens erlaubt, habe ich nicht nachgelesen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 2,
        "einheit": "Stück",
@@ -4003,6 +4096,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Welche Birnenleistung die Leuchte höchstens erlaubt, habe ich nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 2,
        "einheit": "Stück",
@@ -4025,6 +4119,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Welche Birnenleistung die Leuchte höchstens erlaubt, habe ich nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 2,
        "einheit": "Stück",
@@ -4051,7 +4146,8 @@
         3.19
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_mittled_schrank",
@@ -4095,7 +4191,8 @@
         3.49
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_ormanas_schrank",
@@ -4138,7 +4235,8 @@
         3.76
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_ikea_kabbleka_schrank",
@@ -4175,7 +4273,8 @@
         3.75
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_fado_tisch",
@@ -4211,6 +4310,7 @@
         "https://www.ikea.com/de/de/p/fado-tischleuchte-weiss-80096372/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 75 % des Lichts dringen durch das Opalglas, gleichmäßig nach allen Seiten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4233,6 +4333,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 75 % des Lichts dringen durch das Opalglas, gleichmäßig nach allen Seiten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4255,6 +4356,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 75 % des Lichts dringen durch das Opalglas, gleichmäßig nach allen Seiten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4277,6 +4379,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 75 % des Lichts dringen durch das Opalglas, gleichmäßig nach allen Seiten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4299,7 +4402,8 @@
         2.17
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_tvaerhand_elektronik",
@@ -4335,6 +4439,7 @@
         "https://www.ikea.com/de/de/p/tvaerhand-tischleuchte-schwarz-bambus-90510894/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Höchstleistung nicht nachgelesen. Welche Birnen im Labor vorhanden sind, weiß ich nicht; angenommen ist eine Hue-Birne E27 mit 806 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4357,6 +4462,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-a60-smarte-lampe-e27-810-lm/8720169363649"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Höchstleistung nicht nachgelesen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4379,6 +4485,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-a60-e27-smarte-lampe-806-lm-8-w-3er-pack/8721103055255"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Höchstleistung nicht nachgelesen. Preis je Birne aus dem 3er-Pack zu 59,99 €.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4401,6 +4508,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e27-1521-lm-smart-weissspektrum-rund-opalweiss-10611302/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Offene Birne, strahlt rundum. Höchstleistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4423,7 +4531,8 @@
         7.62
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_lampan_fenster",
@@ -4461,6 +4570,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 65 % des Lichts verlassen die Leuchte, davon der größte Teil durch den weißen Schirm (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4482,6 +4592,7 @@
         "https://www.ikea.com/de/de/p/lampan-tischleuchte-weiss-20046988/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 65 % des Lichts verlassen die Leuchte, davon der größte Teil durch den weißen Schirm (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Ob im Labor Hue-Birnen mit E14 vorhanden sind, weiß ich nicht; angenommen sind 500 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4504,6 +4615,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e14-806-lm-smart-farb-und-weissspektrum-rund-opalweiss-40608572/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 65 % des Lichts verlassen die Leuchte, davon der größte Teil durch den weißen Schirm (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Leistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4526,7 +4638,8 @@
         8.46
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_groenoe_fenster",
@@ -4564,6 +4677,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts dringen durch das Frostglas, gleichmäßig über Seiten und Oberseite. Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4585,6 +4699,7 @@
         "https://www.ikea.com/de/de/p/groenoe-tischleuchte-frostglas-weiss-20373225/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts dringen durch das Frostglas, gleichmäßig über Seiten und Oberseite. Höchstleistung nicht nachgelesen. Ob im Labor Hue-Birnen mit E14 vorhanden sind, weiß ich nicht; angenommen sind 500 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4607,6 +4722,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e14-806-lm-smart-farb-und-weissspektrum-rund-opalweiss-40608572/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts dringen durch das Frostglas, gleichmäßig über Seiten und Oberseite. Höchstleistung nicht nachgelesen. Leistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4629,7 +4745,8 @@
         8.46
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_blasverk_fenster",
@@ -4667,6 +4784,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Form aus dem Produktfoto: gelbe Kappe, darunter ein weißes Band, durch das das Licht austritt. Angenommen: 60 % des Lichts verlassen die Leuchte. Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4688,6 +4806,7 @@
         "https://www.ikea.com/de/de/p/blasverk-tischleuchte-gelb-60547974/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Form aus dem Produktfoto: gelbe Kappe, darunter ein weißes Band, durch das das Licht austritt. Angenommen: 60 % des Lichts verlassen die Leuchte. Höchstleistung nicht nachgelesen. Ob im Labor Hue-Birnen mit E14 vorhanden sind, weiß ich nicht; angenommen sind 500 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4710,6 +4829,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e14-806-lm-smart-farb-und-weissspektrum-rund-opalweiss-40608572/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Form aus dem Produktfoto: gelbe Kappe, darunter ein weißes Band, durch das das Licht austritt. Angenommen: 60 % des Lichts verlassen die Leuchte. Höchstleistung nicht nachgelesen. Leistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4732,7 +4852,8 @@
         8.46
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_barlast_tisch",
@@ -4770,6 +4891,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-ambiance-b39-kerze-smarte-e14-led-lampe/8721103099426"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts verlassen die Leuchte – durch den Schirm, nach oben und nach unten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. 500 lm laut Hersteller bei 4000 K (für 2700 K nennt er keinen Wert). Preis je Birne aus dem 2er-Pack zu 49,99 €; einzeln 34,99 €.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4791,6 +4913,7 @@
         "https://www.ikea.com/de/de/p/barlast-tischleuchte-schwarz-weiss-00504557/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts verlassen die Leuchte – durch den Schirm, nach oben und nach unten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Ob im Labor Hue-Birnen mit E14 vorhanden sind, weiß ich nicht; angenommen sind 500 lm.",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4813,6 +4936,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-e14-806-lm-smart-farb-und-weissspektrum-rund-opalweiss-40608572/"
        ],
        "annahmen": "Die Leuchte selbst ist nicht smart, smart ist die Birne. Angenommen: 70 % des Lichts verlassen die Leuchte – durch den Schirm, nach oben und nach unten (IKEA nennt keinen Wert). Höchstleistung nicht nachgelesen. Leistung nicht nachgelesen. Ob IKEA-Birnen an einer Hue-Bridge laufen, ist unsicher; ein Fachblog berichtet von Einschränkungen.",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4835,7 +4959,8 @@
         6.03
        ]
       ]
-     }
+     },
+     "farbig": false
     },
     {
      "id": "K_ikea_varmblixt_tisch",
@@ -4870,7 +4995,8 @@
         2.17
        ]
       ]
-     }
+     },
+     "farbig": true
     },
     {
      "id": "K_bodenspot",
@@ -4906,6 +5032,7 @@
         "https://www.philips-hue.com/de-de/p/hue-white-color-ambiance-essential-gu10-smarter-spot-345-lm-4-7-w-3er-pack/8721103055330"
        ],
        "annahmen": "345 lm und Abstrahlwinkel 36° laut Hersteller der Lampe; der Bodenstrahler selbst ist ein Beispiel ohne bestimmtes Produkt, sein Preis (etwa 20 €) ist nicht nachgeprüft",
+       "farbig": true,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4927,6 +5054,7 @@
         "https://www.ikea.com/de/de/p/kajplats-led-leuchtmittel-gu10-575-lm-smart-weissspektrum-50611442/"
        ],
        "annahmen": "575 lm laut IKEA, Abstrahlwinkel 38° angenommen (IKEA nennt keinen); der Bodenstrahler selbst ist ein Beispiel ohne bestimmtes Produkt, sein Preis (etwa 20 €) ist nicht nachgeprüft",
+       "farbig": false,
        "kandidat": false,
        "anzahl": 1,
        "einheit": "Stück",
@@ -4957,7 +5085,8 @@
         7.72
        ]
       ]
-     }
+     },
+     "farbig": true
     }
    ],
    "stimmungen": [
@@ -4971,11 +5100,13 @@
       "Bestand_Mittelreihe": 1.0,
       "Bestand_Fensterreihe": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     },
     {
      "id": "wie_d",
-     "name": "Wie D am Abend",
+     "name": "Abend mit Hue-Akzenten",
      "tageszeit": "abend",
      "belichtung": 5.4,
      "gruppen": {
@@ -4989,11 +5120,13 @@
      "optionen": {
       "K_ikea_spots_flurwand": 1,
       "K_ikea_fluter_display": 4
-     }
+     },
+     "farben": {},
+     "kelvin": {}
     },
     {
      "id": "wie_c",
-     "name": "Wie C am Abend",
+     "name": "Abend mit IKEA-Leuchten",
      "tageszeit": "abend",
      "belichtung": 5.4,
      "gruppen": {
@@ -5007,7 +5140,9 @@
       "K_ikea_klemmspots_fenster": 0.7,
       "K_ikea_ormanas": 1.0
      },
-     "optionen": {}
+     "optionen": {},
+     "farben": {},
+     "kelvin": {}
     },
     {
      "id": "guenstig",
@@ -5029,7 +5164,49 @@
       "K_ikea_lampan_fenster": 1,
       "K_ikea_groenoe_fenster": 1,
       "K_ikea_barlast_tisch": 1
-     }
+     },
+     "farben": {},
+     "kelvin": {}
+    },
+    {
+     "id": "weihnachten",
+     "name": "Weihnachten (Beispiel)",
+     "tageszeit": "abend",
+     "belichtung": 7.4,
+     "gruppen": {
+      "K_ikea_ormanas_schrank": 1.0,
+      "K_ikea_gennaker_schrank": 0.7,
+      "K_ikea_fado_tisch": 0.6,
+      "K_ikea_barlast_tisch": 0.8,
+      "K_ikea_lampan_fenster": 1.0,
+      "K_ikea_groenoe_fenster": 1.0,
+      "K_ikea_ormanas": 1.0,
+      "K_bodenspot": 1.0,
+      "K_ikea_fluter_display": 0.8,
+      "K_ikea_fluter_tuer": 0.6
+     },
+     "optionen": {
+      "K_ikea_gennaker_schrank": 2,
+      "K_ikea_fado_tisch": 2,
+      "K_ikea_barlast_tisch": 2,
+      "K_ikea_lampan_fenster": 2,
+      "K_ikea_groenoe_fenster": 2,
+      "K_ikea_fluter_display": 3,
+      "K_ikea_fluter_tuer": 3
+     },
+     "farben": {
+      "K_ikea_ormanas_schrank": 5.0,
+      "K_ikea_gennaker_schrank": 36.0,
+      "K_ikea_fado_tisch": 36.0,
+      "K_ikea_barlast_tisch": 22.0,
+      "K_ikea_lampan_fenster": 5.0,
+      "K_ikea_groenoe_fenster": 125.0,
+      "K_ikea_ormanas": 36.0,
+      "K_bodenspot": 125.0,
+      "K_ikea_fluter_display": 22.0,
+      "K_ikea_fluter_tuer": 36.0
+     },
+     "kelvin": {}
     }
    ],
    "automationen": [],
@@ -5060,7 +5237,8 @@
     "Ansicht_Fensterecke",
     "K4",
     "K1"
-   ]
+   ],
+   "testphase": false
   }
  ],
  "grundriss": {
