@@ -12,8 +12,9 @@
   Die Daten erzeugt Blender/licht_rendern.py. Die Seite braucht einen lokalen Webserver, z. B. über
   "Licht/Mischpult starten.command" – direkt als Datei geöffnet darf der Browser die Bilder nicht auslesen.
   Die Oberfläche ist bewusst immer dunkel: Helligkeit lässt sich nur vor ruhigem, dunklem Umfeld beurteilen.
-  Aufbau: links Variante, Lageplan mit den Kamerastandorten und Kamera; in der Mitte Bild und Kennzahlen;
-  rechts Stimmungen und Leuchten; oben der Regler für die Tageszeit. Schmal steht alles untereinander.
+  Aufbau: links Variante und Lageplan mit den Kamerastandorten; in der Mitte das Bild, darunter aufklappbar
+  Kennzahlen und Kamera; rechts Stimmungen und Leuchten; oben der Regler für die Tageszeit. Schmal steht
+  alles untereinander.
 -->
 <style>
 :root {
@@ -197,10 +198,11 @@ input.farbe { --bahn: linear-gradient(90deg, #ffab5e 0%, #ffd9b0 38%, #fff3e6 62
 /* ---------- Kamera ---------- */
 .zeile { display: grid; grid-template-columns: 74px minmax(0, 1fr) 58px; align-items: center; gap: 10px; margin-top: 7px; font-size: 12px; color: var(--text2); }
 .zeile output { font-variant-numeric: tabular-nums; text-align: right; color: var(--text); }
-.kamera .zeile { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; margin-top: 8px; }
-.kamera .zeile:first-of-type { margin-top: 0; }
+/* Die Kamera liegt mit den Kennzahlen im Kasten „Zusätzliche Infos“: zum Feinabstimmen, nicht für den Anfang. */
+.kamera { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 24px; }
+.kamerakopf { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.kamera .zeile { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; margin-top: 0; }
 .kamera .zeile input { grid-column: 1 / -1; }
-.kamera .knoepfe { margin-top: 12px; }
 .kamera .knoepfe button { font-size: 12px; padding: 4px 10px; }
 
 /* ---------- Mitte: Bild und Kennzahlen ---------- */
@@ -313,7 +315,7 @@ select { font: inherit; font-size: 12px; color: var(--text); background: rgba(0,
   .pult > :first-child { order: 5; }          /* Beschreibung der Variante gleich unter der Auswahl */
   .plan { order: 6; }
   .pult > * { order: 8; }
-  .kamera { order: 9; }
+  .kamera { grid-template-columns: minmax(0, 1fr); }
   .zeit { flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 14px 12px; background: linear-gradient(180deg, rgba(255, 246, 235, .05), rgba(255, 246, 235, .022)); border: 1px solid var(--rand); border-radius: 16px; }
   .zeittext { position: static; transform: none; width: auto; max-width: none; flex-direction: row; justify-content: space-between; align-items: baseline; text-align: left; gap: 10px; }
   .zeitbahn { flex: none; max-width: none; width: 100%; }
@@ -359,15 +361,6 @@ select { font: inherit; font-size: 12px; color: var(--text); background: rgba(0,
         <button id="ansichtVor" type="button" aria-label="nächste Ansicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5"/></svg></button>
       </div>
     </section>
-    <section class="karte kamera" aria-label="Kamera">
-      <h2 title="Akzentlicht allein ist viel dunkler als das Deckenlicht. Stimmungen ohne Deckenlicht sind deshalb heller belichtet, so wie sich auch das Auge an die Dunkelheit gewöhnt.">Kamera</h2>
-      <div class="zeile"><label for="bel">Belichtung</label><output id="belw" for="bel"></output><input id="bel" type="range" min="-1" max="9" step="0.1"></div>
-      <div class="zeile"><label for="wb">Weißabgleich</label><output id="wbw" for="wb"></output><input id="wb" type="range" min="2500" max="8000" step="50"></div>
-      <div class="knoepfe">
-        <button id="auto" type="button">Ans Bild anpassen</button>
-        <button id="belStandard" type="button">Zurücksetzen</button>
-      </div>
-    </section>
   </div>
 
   <div class="buehne">
@@ -386,6 +379,17 @@ select { font: inherit; font-size: 12px; color: var(--text); background: rgba(0,
             <div class="kachel"><div class="kname">Leistung</div><div class="kzahl" id="leistung">–</div><div class="kunter" id="leistung2"></div></div>
             <div class="kachel"><div class="kname">Anschaffung</div><div class="kzahl" id="preis">–</div><div class="kunter" id="preis2"></div></div>
             <div class="legende" id="zubehoer"></div>
+            <div class="kachel kamera" role="group" aria-label="Kamera">
+              <div class="kamerakopf">
+                <div class="kname" title="Akzentlicht allein ist viel dunkler als das Deckenlicht. Stimmungen ohne Deckenlicht sind deshalb heller belichtet, so wie sich auch das Auge an die Dunkelheit gewöhnt.">Kamera</div>
+                <div class="knoepfe">
+                  <button id="auto" type="button">Ans Bild anpassen</button>
+                  <button id="belStandard" type="button">Zurücksetzen</button>
+                </div>
+              </div>
+              <div class="zeile"><label for="bel">Belichtung</label><output id="belw" for="bel"></output><input id="bel" type="range" min="-1" max="9" step="0.1"></div>
+              <div class="zeile"><label for="wb">Weißabgleich</label><output id="wbw" for="wb"></output><input id="wb" type="range" min="2500" max="8000" step="50"></div>
+            </div>
           </div>
         </div>
       </div>
